@@ -1,0 +1,2556 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[textwidth=157mm,textheight=234mm,centering,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+
+\colorlet{ink}{black}
+\colorlet{navy}{black}
+\colorlet{teal}{black!78}
+\colorlet{rust}{black!65}
+\colorlet{slate}{black!65}
+
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}\nolimits}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\DeclareMathOperator{\atanh}{arctanh}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Reg}{Reg}
+
+% Figure 1: Real affine curve y = -1/2 +/- sqrt(x^3 + x^2 - 2x + 1/4)
+% with secant lines y = 0 and y = -1.
+% Certified 7-decimal roots of f(x) = x^3 + x^2 - 2x + 1/4:
+%   r1 = -2.0403022, r2 = 0.1354092, r3 = 0.9048930
+%   r2 - r1 = 2.1757114, r3 - r1 = 2.9451952, r3 - r2 = 0.7694837
+\newcommand{\SecantFigure}{%
+  \begin{tikzpicture}[
+    x=2.90cm,
+    y=1.32cm,
+    font=\footnotesize,
+    >=Stealth,
+    dot/.style={circle, inner sep=0pt, minimum size=3.8pt},
+    leader/.style={slate!75, line width=0.45pt, shorten >=2.6pt, shorten <=1.5pt}
+  ]
+    % Horizontal lines y = 0 (solid teal) and y = -1 (dashed rust)
+    \draw[teal, line width=0.8pt] (-2.30, 0) -- (1.74, 0)
+      node[right=3pt, text=teal] {$y = 0$};
+    \draw[rust, dashed, line width=0.8pt] (-2.30, -1) -- (1.74, -1)
+      node[right=3pt, text=rust] {$y = -1$};
+
+    % Left oval: x = r1 + (r2 - r1)*sin^2(t), y = -1/2 + (r2 - r1)*sin(t)*cos(t)*sqrt(r3 - x)
+    \draw[navy, line width=1.05pt]
+      plot[smooth cycle, domain=0:177.5, samples=72, variable=\t]
+      ({-2.0403022 + 2.1757114*sin(\t)*sin(\t)},
+       {-0.5 + 2.1757114*sin(\t)*cos(\t)*sqrt(2.9451952 - 2.1757114*sin(\t)*sin(\t))});
+
+    % Right unbounded component: x = r3 + u^2, y = -1/2 + u*sqrt((r3 - r2 + u^2)*(r3 - r1 + u^2))
+    \draw[navy, line width=1.05pt, line cap=round]
+      plot[smooth, domain=-0.83:0.83, samples=67, variable=\u]
+      ({0.9048930 + (\u)*(\u)},
+       {-0.5 + (\u)*sqrt((0.7694837 + (\u)*(\u))*(2.9451952 + (\u)*(\u)))});
+
+    % Intersections with y = -1 (rust dots, unlabeled)
+    \node[dot, fill=rust] at (-2, -1) {};
+    \node[dot, fill=rust] at (0, -1) {};
+    \node[dot, fill=rust] at (1, -1) {};
+
+    % Intersections with y = 0 (teal dots with offset labels and thin leader lines)
+    \node[dot, fill=teal] (ptT3) at (-2, 0) {};
+    \node[dot, fill=teal] (ptP)  at (0, 0) {};
+    \node[dot, fill=teal] (ptQ)  at (1, 0) {};
+
+    \node[text=teal, inner sep=1pt] (lblT3) at (-2.22, 0.56) {$T_3$};
+    \node[text=teal, inner sep=1pt] (lblP)  at (0.26, 0.56)  {$P$};
+    \node[text=teal, inner sep=1pt] (lblQ)  at (0.76, 0.56)  {$Q$};
+
+    \draw[leader] (lblT3.south east) -- (ptT3.center);
+    \draw[leader] (lblP.south west)  -- (ptP.center);
+    \draw[leader] (lblQ.south east)  -- (ptQ.center);
+  \end{tikzpicture}%
+}
+
+% Figure 2: Centered oblique fundamental cell inside dashed circle of radius 2.04
+\newcommand{\CellFigure}{%
+  \begin{tikzpicture}[
+    x=1.24cm,
+    y=1.24cm,
+    font=\footnotesize,
+    dot/.style={circle, inner sep=0pt, minimum size=3.6pt},
+    leader/.style={slate!75, line width=0.45pt, shorten >=2.5pt, shorten <=1.5pt}
+  ]
+    % Corners (+/-p +/-q)/2 for p = (2.3, 0), q = (0.4, 2.65)
+    \coordinate (O)   at (0, 0);
+    \coordinate (vpp) at (1.35, 1.325);
+    \coordinate (vmp) at (-0.95, 1.325);
+    \coordinate (vmm) at (-1.35, -1.325);
+    \coordinate (vpm) at (0.95, -1.325);
+
+    % Enclosing dashed circle of radius 2.04
+    \draw[slate, dashed, line width=0.7pt] (O) circle[radius=2.04];
+
+    % Tinted oblique parallelogram
+    \filldraw[fill=navy!10, draw=navy, line width=0.95pt]
+      (vmm) -- (vpm) -- (vpp) -- (vmp) -- cycle;
+
+    % Origin O
+    \node[dot, fill=ink, minimum size=3.0pt] at (O) {};
+    \node[below left=2pt and 2pt of O, inner sep=1pt] {$O$};
+
+    % Four vertex dots
+    \node[dot, fill=teal] at (vpp) {};
+    \node[dot, fill=teal] at (vmp) {};
+    \node[dot, fill=teal] at (vmm) {};
+    \node[dot, fill=teal] at (vpm) {};
+
+    % Vertex labels with leader lines
+    \node[anchor=west, inner sep=1.5pt] (lblPP) at (1.80, 1.64) {$(P+Q)/2$};
+    \node[anchor=east, inner sep=1.5pt] (lblMP) at (-1.60, 1.64) {$(Q-P)/2$};
+    \draw[leader] (lblPP.west) -- (vpp);
+    \draw[leader] (lblMP.east) -- (vmp);
+
+    % Side labels P and Q without overlap
+    \node[below=3pt, text=navy, inner sep=1pt] at ($(vmm)!0.5!(vpm)$) {$P$};
+    \node[right=3.5pt, text=navy, inner sep=1pt] at ($(vpm)!0.5!(vpp)$) {$Q$};
+  \end{tikzpicture}%
+}
+
+% Figure 3: Rectangular fundamental domain [0, a] x [0, b] with real circles,
+% quarter lines, 2-torsion points, and conjugation arrow
+\newcommand{\TorusFigure}{%
+  \begin{tikzpicture}[
+    x=8.0cm,
+    y=4.0cm,
+    font=\footnotesize,
+    >=Stealth
+  ]
+    % Vertical boundaries of [0, a] x [0, b]
+    \draw[slate!55, line width=0.65pt] (0, 0) -- (0, 1);
+    \draw[slate!55, line width=0.65pt] (1, 0) -- (1, 1);
+
+    % Horizontal quarter lines b/4 and 3b/4 (teal dashed)
+    \draw[teal, dashed, line width=0.85pt] (0, 0.25) -- (1, 0.25);
+    \draw[teal, dashed, line width=0.85pt] (0, 0.75) -- (1, 0.75);
+
+    % Horizontal real circles 0, b/2, b (navy solid)
+    \draw[navy, line width=1.1pt] (0, 0)   -- (1, 0);
+    \draw[navy, line width=1.1pt] (0, 0.5) -- (1, 0.5);
+    \draw[navy, line width=1.1pt] (0, 1)   -- (1, 1);
+
+    % Left ticks: 0, b/4, b/2, 3b/4, b
+    \foreach \ypos/\ylab in {0/{$0$}, 0.25/{$b/4$}, 0.5/{$b/2$}, 0.75/{$3b/4$}, 1/{$b$}} {
+      \draw[slate, line width=0.6pt] (0, \ypos) -- ++(-5pt, 0)
+        node[left=2pt, text=ink] {\ylab};
+    }
+
+    % Bottom ticks: a/2 and a
+    \draw[slate, line width=0.6pt] (0.5, 0) -- ++(0, -5pt)
+      node[below=2pt, text=ink] {$a/2$};
+    \draw[slate, line width=0.6pt] (1, 0) -- ++(0, -5pt)
+      node[below=2pt, text=ink] {$a$};
+
+    % Origin O at bottom left as hollow circle
+    \filldraw[fill=white, draw=navy, line width=0.95pt] (0, 0) circle[radius=2.5pt];
+    \node[below=7pt, text=navy, inner sep=1pt] at (0, 0) {$O$};
+
+    % Three nonzero 2-torsion points as rust dots (no extra copies)
+    \fill[rust] (0.5, 0)   circle[radius=2.5pt];
+    \fill[rust] (0, 0.5)   circle[radius=2.5pt];
+    \fill[rust] (0.5, 0.5) circle[radius=2.5pt];
+
+    % Two-way arrow to right connecting both quarter lines
+    \draw[teal, line width=0.75pt,
+      {Stealth[length=4.5pt, width=3.4pt]}-{Stealth[length=4.5pt, width=3.4pt]}]
+      (1.03, 0.25) to[bend right=24]
+      node[right=4pt, text=teal] {conjugation}
+      (1.03, 0.75);
+  \end{tikzpicture}%
+}
+
+% Figure 4: Schematic area comparison between s = X = a*t and s = Y_1
+% in compactified normalized coordinates (s/a, t) in [0, 1] x [0, 1].
+% Y_1 is modeled for illustration as s/a = 2t - t^2 via the exact
+% degree-elevated cubic Bezier with controls (2/3, 1/3) and (1, 2/3).
+\newcommand{\AreaFigure}{%
+  \begin{tikzpicture}[x=9.4cm, y=2.85cm, font=\footnotesize, >=Stealth]
+    % Light-teal lens fill and thin gray dashed top/right guides
+    \fill[teal!14]
+      (0, 0) .. controls ({2/3}, {1/3}) and (1, {2/3}) .. (1, 1) -- cycle;
+    \draw[slate!45, dashed, line width=0.5pt] (0, 1) -- (1, 1);
+    \draw[slate!45, dashed, line width=0.5pt] (1, 0) -- (1, 1);
+
+    % Horizontal s axis and left vertical t axis with small arrow tips
+    \draw[slate, line width=0.75pt, -{Stealth[length=4.5pt, width=3.2pt]}]
+      (0, 0) -- (1.07, 0) node[right=2.5pt, text=ink, inner sep=1pt] {$s$};
+    \draw[slate, line width=0.75pt, -{Stealth[length=4.5pt, width=3.2pt]}]
+      (0, 0) -- (0, 1.13) node[right=3pt, text=ink, inner sep=1pt] {$t$};
+
+    % Axis ticks and labels: 0, s_0, a on horizontal axis; 1 on vertical axis
+    \foreach \xpos/\xlab in {0/{$0$}, 0.64/{$s_0$}, 1/{$a$}} {
+      \draw[slate, line width=0.6pt] (\xpos, 0) -- ++(0, -3.5pt)
+        node[below=1.5pt, text=ink, inner sep=1pt, text height=1.5ex, text depth=0.35ex] {\xlab};
+    }
+    \draw[slate, line width=0.6pt] (0, 1) -- ++(-3.5pt, 0)
+      node[left=2pt, text=ink, inner sep=1pt] {$1$};
+
+    % Dashed extension to s axis, curves X and Y_1 (no endpoint dots), and rust vertical slice
+    \draw[rust!60, dashed, line width=0.55pt] (0.64, 0) -- (0.64, 0.40);
+    \draw[navy, line width=1.05pt] (0, 0) -- (1, 1);
+    \draw[teal, line width=1.05pt]
+      (0, 0) .. controls ({2/3}, {1/3}) and (1, {2/3}) .. (1, 1);
+    \draw[rust, line width=1.15pt] (0.64, 0.40) -- (0.64, 0.64);
+    \fill[rust] (0.64, 0.40) circle[radius=2.1pt];
+    \fill[rust] (0.64, 0.64) circle[radius=2.1pt];
+
+    % Labels X and Y_1 on opposite outer sides of the curves
+    \node[above left=2pt and 3pt, text=navy, inner sep=1pt] at (0.42, 0.42) {$X$};
+    \node[below right=2pt and 3pt, text=teal, inner sep=1pt] at (0.75, 0.50) {$Y_1$};
+  \end{tikzpicture}%
+}
+% Standalone TikZ figure macro \StarGeometry (requires tikz libraries: calc, arrows.meta)
+\newcommand{\StarGeometry}{%
+\begin{tikzpicture}[
+  x=1.3cm, y=1.3cm,
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt,width=2.8pt]}, line width=0.5pt, black!75},
+  geod/.style={line width=0.9pt, black},
+  aux/.style={line width=0.55pt, dashed, dash pattern=on 3pt off 2.2pt, black!75},
+  ext/.style={line width=0.6pt, densely dotted, black!75},
+  ang/.style={line width=0.55pt, black},
+  pt/.style={circle, fill=black, inner sep=0pt, minimum size=3pt},
+  ideal/.style={circle, draw=black, fill=white, line width=0.6pt, inner sep=0pt, minimum size=3.2pt},
+  lbl/.style={font=\small, inner sep=1.5pt}
+]
+  % Left panel: two-step geodesic z -> v -> h and return geodesic z -> h
+  \begin{scope}
+    \draw[axis] (-0.85,0) -- (2.95,0);
+    \coordinate (zL) at (0,1);
+    \coordinate (vL) at (0,2);
+    \coordinate (hL) at (2,2);
+
+    \draw[geod] (zL) -- (vL);
+    \draw[geod] (vL) arc[start angle=116.565051, end angle=63.434949, radius={sqrt(5)}];
+    \draw[aux]  (zL) arc[start angle=150.255119, end angle=82.874984, radius={sqrt(65)/4}];
+
+    \coordinate (vUp)  at (0,2.85);
+    \coordinate (vTan) at ($(vL)!0.380132!(2,3)$);
+    \draw[ext] (vL) -- (vUp);
+    \draw[ext] (vL) -- (vTan);
+    \draw[ang] (vL) ++(90:0.42) arc[start angle=90, end angle=26.565051, radius=0.42];
+    \node[font=\footnotesize, inner sep=1pt] at ($(vL)+(58.282526:0.64)$) {$\theta$};
+
+    \node[pt] at (zL) {};
+    \node[pt] at (vL) {};
+    \node[pt] at (hL) {};
+    \node[lbl, left=2pt]  at (zL) {$z$};
+    \node[lbl, left=2pt]  at (vL) {$v$};
+    \node[lbl, right=2pt] at (hL) {$h$};
+  \end{scope}
+
+  % Right panel: visual angle theta_Q from z=(0,2.55) to geodesic (beta,alpha)
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[axis] (-2.35,0) -- (1.45,0);
+    \coordinate (betaR)  at (-2,0);
+    \coordinate (alphaR) at (1,0);
+    \coordinate (zR)     at (0,2.55);
+
+    \draw[geod] (alphaR) arc[start angle=0, end angle=180, radius=1.5];
+    \draw[aux]  (zR) -- (betaR);
+    \draw[aux]  (zR) -- (alphaR);
+
+    \draw[ang] (zR) ++(231.892423:0.42) arc[start angle=231.892423, end angle=291.412969, radius=0.42];
+    \coordinate (mL) at ($(zR)!0.29!(betaR)$);
+    \coordinate (mR) at ($(zR)!0.29!(alphaR)$);
+    \node[font=\footnotesize, inner sep=1pt] at ($(mL)!0.5!(mR)$) {$\theta_Q$};
+
+    \node[ideal] at (betaR) {};
+    \node[ideal] at (alphaR) {};
+    \node[pt]    at (zR) {};
+    \node[lbl, below=2pt] at (betaR)  {$\beta$};
+    \node[lbl, below=2pt] at (alphaR) {$\alpha$};
+    \node[lbl, above=2pt] at (zR)     {$z$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\hypersetup{pdfauthor={zhong haoyu},pdftitle={The Birch and Swinnerton-Dyer Formula for the Elliptic Curve 389a1}}
+\title[The Birch and Swinnerton-Dyer formula for 389a1]{The Birch and Swinnerton-Dyer Formula\\ for the Elliptic Curve \(389\mathrm{a}1\)}
+\author{zhong haoyu}
+\date{December 27, 2026}
+\subjclass[2020]{11G40, 11G50, 11G18, 11F67}
+\keywords{Birch and Swinnerton-Dyer conjecture, canonical heights, Green functions, complex multiplication, modular symbols}
+\begin{document}
+\begin{abstract}
+For the elliptic curve \(389\mathrm{a}1\) we prove a second-order
+formula of Gross--Zagier type for two pairs of marked CM divisors.
+In one pair the finite contribution is \(\log 3\log 5\). In the other
+it vanishes. We express the archimedean terms by a Green star product,
+pass to a common limit and identify the resulting periods by modular
+symbols. On the Mordell--Weil side we compute the exterior square of
+the global height pairing by integrating a logarithmic function on a
+translated real circle. We deduce the leading coefficient formula and
+the vanishing of the Tate--Shafarevich group using the relative comparison,
+twist formulas and finiteness results of the preprints cited in
+Section~\ref{sec:comparison}.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Consider the minimal elliptic curve
+\begin{equation}\label{eq:curve}
+ E\colon y^2+y=x(x-1)(x+2),\qquad
+ P=(0,0),\quad Q=(1,0),\quad \omega=\frac{dx}{2y+1}.
+\end{equation}
+Let \(a\) be the \(|\omega|\)-length of the identity component of
+\(E(\R)\). The two real components have total length \(\Omega=2a\).
+We use the height \(h\) with \(h(T,T)=\widehat h_{2[O]}(T)\). Put
+\[
+ A=\frac{L''(E,1)}{2\Omega},\qquad
+ R=\langle P\wedge Q,P\wedge Q\rangle_{\wedge^2 h}.
+\]
+The classical formula of Gross and
+Zagier \cite{GrossZagier} pairs Heegner points for a first derivative.
+Yun and Zhang \cite{YZ} use cycles on moduli of shtukas for higher
+derivatives over function fields. Here the field is \(\Q\) and we
+work with two specified pairs of discriminant sums.
+
+Let \([m]\) denote the full CM marking of discriminant \(-m\).
+We use
+\[
+ C=[148]-[88],\qquad D=[163]-[43],\qquad D'=[23]-[107].
+\]
+On the left of each pairing we keep the same two discriminants.
+The change from \(D\) to \(D'\) removes the only finite intersection
+and makes the period primitive. For the marked pairing defined in
+Section~\ref{sec:star} we shall obtain
+\begin{equation}\label{eq:introGZ}
+ \mathcal J(C,D)=11\,\mathcal J(C,D')=11A .
+\end{equation}
+The coefficient \(11\) comes from a finite count of oriented edges.
+The two factors \(\log 3\) and \(\log 5\) arise at different primes.
+The two-disc identity of Lemma~\ref{lem:star} and the quaternionic
+count of Proposition~\ref{prop:orbits} express the remaining terms
+as Green star products. Theorem~\ref{thm:GZ} evaluates the limit.
+
+There is a separate description of the arithmetic side. The secant
+\(y=0\) meets the curve at \(P,Q,-P-Q\). The three translations by
+these points have product the identity. In Section~\ref{sec:secant}
+we use this relation to recover the negative term in
+\(R=h(P,P)h(Q,Q)-h(P,Q)^2\) from a mean of logarithms. On a translate
+by a quarter of the imaginary period the integrand is smooth.
+
+In Theorem~\ref{thm:main} we deduce \(A=R\) and the vanishing
+of \(\Sha(E/\Q)\) under the external inputs stated there.
+The corresponding result for this curve
+is also stated in \cite[Prop.~22.1]{Rel}. We use earlier results of
+that preprint in Section~\ref{sec:comparison}. In particular the
+identification of the absolute scale of the two pairings depends on
+an external theorem about a quotient of \(L\)-functions. We separate
+this step from the proof of \eqref{eq:introGZ}. The latter is a
+formula for a specified trace sum with a common normalization. Its
+interpretation on integral models is stated separately, with its
+hypotheses.
+
+\section{Two-descent and the rational lattice}\label{sec:descent}
+\begin{lemma}\label{lem:sel}
+The conductor is \(389\), all finite Tamagawa numbers are one,
+\(E(\Q)[2]=0\), and \(\dim_{\mathbf F_2}\Sel_2(E/\Q)\le2\).
+\end{lemma}
+\begin{proof}
+
+Here \(b_2=4,\ b_4=-4,\ b_6=1,\ b_8=-3\), so \(c_4=112\) and
+\(\Delta=389\). The discriminant is prime. The equation is minimal, and
+the sole bad fibre is multiplicative of type \(I_1\). Thus the conductor
+is \(N=389\) and every finite Tamagawa number is one by Tate's algorithm
+\cite{Silverman}. Put
+\[
+ Y=y+\tfrac12,\qquad Y^2=f(x)=x^3+x^2-2x+\tfrac14,\qquad
+ g(t)=8f(t/2)=t^3+2t^2-8t+2 .
+\]
+Let \(K=\Q(\theta)\), \(g(\theta)=0\). Eisenstein at \(2\) proves
+irreducibility, hence \(E(\Q)[2]=0\). Since \(\operatorname{disc}(g)=4\cdot389\),
+\(K\) is totally real and no odd prime divides the index of \(\Z[\theta]\).
+At \(2\) normalize \(v(\theta)=1,\ v(2)=3\). The nonzero terms of
+\(a+b\theta+c\theta^2\) have distinct valuations modulo \(3\), so integrality
+requires all three coefficients to be \(2\)-integral. Thus
+\(\mathcal O_K=\Z[\theta]\).
+
+Minkowski's bound is \(2\sqrt{1556}/9<9\). The only prime above \(2\)
+is \((\theta)\). Modulo \(3\) we have \(g=(t-1)(t^2+1)\), with
+\((\theta-1)\) of norm \(3\) and the other prime of norm \(9\). Modulo
+\(5,7\) there is no root. This proves that \(K\) has class number one.
+
+\smallskip\noindent
+Under cubic two-descent \cite[\S1]{Descent}, a Selmer class is a square
+class in \(K^\times\) of square norm, locally represented at each finite
+prime \(\ell\) by \(x-\theta/2\) for a point over \(\Q_\ell\). One may avoid
+the origin and two-torsion since each coset modulo doubling is infinite.
+The norm of this local representative is \(Y^2\).
+
+At \(2\) the unique prime has residue degree one, so its valuation is even.
+At an odd \(\ell\), if \(v_\ell(x)<0\), the leading term in \(f(x)\) forces
+\(v_\ell(x)\) even. All valuations above \(\ell\) are then even. For integral
+\(x\), a positive valuation requires \(\theta\equiv 2x\) in the residue
+field. Since \(\theta\) generates the integer ring, this specifies at most
+one prime, of residue degree one, even at \(389\). The norm again forces
+even valuation. Parities are unchanged by local squares.
+
+The ideal of a global representative is therefore a square. Principality
+reduces the class to a unit of norm \(+1\). Dirichlet's unit theorem gives
+three dimensions over \(\mathbf F_2\) modulo squares, and norm removes
+one since \(N_{K/\Q}(-1)=-1\). Hence \(\dim\operatorname{Sel}_2(E/\Q)\le2\).
+\end{proof}
+
+In the exact sequence
+\begin{equation}\label{eq:sel}
+ 0\longrightarrow E(\Q)/2E(\Q)\longrightarrow\operatorname{Sel}_2(E/\Q)
+ \longrightarrow\Sha(E/\Q)[2]\longrightarrow0
+\end{equation}
+the left term has dimension equal to the rank. This proves the rank
+upper bound without any finiteness assertion about \(\Sha\).
+
+\subsection{Height bounds}\label{sec:lattice}
+For a rational point \(U\) with \(x(U)=[A:D]\) in primitive coordinates
+put \(M(U)=\max(|A|,|D|)\), using \([1:0]\) at \(O\). Write
+\begin{equation}\label{eq:height}
+ H(U)=\lim_{k\to\infty}4^{-k}\log M(2^k U),\qquad
+ h(U,V)=\frac{H(U+V)-H(U)-H(V)}{2}.
+\end{equation}
+This is the N\'eron--Tate normalization \(h(U,U)=H(U)=\widehat h_{2[O]}(U)\).
+In particular \(H\) is a positive quadratic form modulo torsion
+\cite[Chap.~VIII]{AEC}. Write \(H_E=(h(P_i,P_j))_{i,j=1}^2\) with
+\(P_1=P,\ P_2=Q\), so \(R=\det H_E\).
+
+\begin{lemma}\label{lem:dup}
+For every \(U\in E(\Q)\),
+\(\log M(U)\le H(U)\le \log M(U)+\tfrac13\log17\).
+Every \(U\ne O\) satisfies \(H(U)\ge\tfrac14\log3\).
+\end{lemma}
+\begin{proof}
+The duplication map on \(x\)-coordinates is the pair
+\begin{align*}
+ F(A,D)&=A^4+4A^2D^2-2AD^3+3D^4,\\
+ G(A,D)&=4A^3D+4A^2D^2-8AD^3+D^4 .
+\end{align*}
+No common prime divides \(D\). At a candidate prime with \(D\) a unit,
+both \(x,y\) are integral locally. We have \(G(x,1)=(2y+1)^2\) and
+\(F(x,1)=f'(x)^2-(2x+1)G(x,1)\). A common zero would give singular
+reduction, impossible since all local component indices are one.
+Thus the output remains primitive.
+
+The numerator is at least \(M(U)^4\), as one sees from
+\[
+ F(A,D)=A^4+D^2\bigl(4(A-D/4)^2+11D^2/4\bigr).
+\]
+Both coordinates have absolute value at most \(17M(U)^4\). Iterate,
+divide logarithms by \(4^k\), and sum \(\sum_{j\ge1}4^{-j}=1/3\).
+If \(M(U)\ge2\), the lower estimate suffices. For \(M(U)=1\) and
+\(U\ne O\), the possible \(x\)'s are \(-1,0,1\), giving
+\(M(2U)=10,3,6\) respectively. Now use \(4H(U)=H(2U)\).
+\end{proof}
+
+\begin{proposition}\label{prop:lattice}
+We have \(E(\Q)=\Z P\oplus\Z Q\), \(\Sha(E/\Q)[2]=0\), and \(R>129/1000\).
+\end{proposition}
+\begin{proof}
+The lemma rules out rational torsion. The chord law gives
+\(S=P+Q=(-2,-1)\) and \(D_0=P-Q=(-1,-2)\). Applying the homogeneous
+pair twice gives the following table. Every decimal endpoint here and below
+denotes an exact rational number.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(U\) & \(x(U)\) & \(x(2U)\) & \(x(4U)\) & interval for \(H(U)\)\\
+\midrule
+\(P\)   & \(0\) & \(3\) & \(114/121\) & \((.29,.36)\)\\
+\(Q\)   & \(1\) & \(6\) & \(1431/961\) & \((.45,.52)\)\\
+\(D_0\) & \(-1\) & \(10/9\) & \(47503/16641\) & \((.67,.74)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the last column apply Lemma~\ref{lem:dup} to \(4U\) and
+divide by \(16\). Reduce each logarithm to \(k\log 2+\log t\) with
+\(1\le t\le2\). For \(v=(t-1)/(t+1)\) the geometric series gives
+\[
+ 0\le\log t-2\sum_{j=0}^5\frac{v^{2j+1}}{2j+1}
+ \le \frac{2v^{13}}{13(1-v^2)} .
+\]
+For instance \(16H(P)\) lies between \(\log 121\) and
+\(\log 121+(\log 17)/3\). Write \(p=H(P), q=H(Q), d=H(D_0)\).
+The three strict triangle inequalities hold throughout the open box
+in the table. Each partial derivative of
+\(pq-(p+q-d)^2/4\) is therefore positive. Evaluation at the lower
+corner gives
+\begin{equation}\label{eq:reg}
+ R=pq-\tfrac14(p+q-d)^2>\frac{5171}{40000}>\frac{129}{1000}.
+\end{equation}
+Thus \(P,Q\) are independent. The rank is two and \eqref{eq:sel}
+gives \(\Sha(E/\Q)[2]=0\).
+
+\smallskip\noindent
+In \(E(\Q)\otimes\R\) subtract the nearest integers from the two
+coordinates of an arbitrary rational point in the basis \(P,Q\).
+The remainder \(V\) is still a rational point. Convexity on the
+centered parallelogram gives
+\[
+ H(V)\le\tfrac14\max\{H(S),H(D_0)\},\qquad
+ H(S)=2p+2q-d<1.09<\log3.
+\]
+Thus \(V=O\) by the uniform lower bound. This proves saturation at
+every prime and identifies \(R\) with the regulator.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\CellFigure
+\caption{Saturation in the height norm, schematically. The four vertices
+lie strictly inside the circle \(H=\log(3)/4\). Only \(O\) in the rational
+point lattice can lie in this cell.}\label{fig:cell}
+\end{figure}
+
+\section{The global height pairing and the real periods}\label{sec:global}
+\subsection{The two real components}\label{sec:torus}
+The signs of \(f\) at \(-3,-2,0,1/2,1\) are \(-,+,+,-,+\).
+Write its roots as \(\alpha<\beta<\gamma\). The oval over
+\([\alpha,\beta]\) and the component through \(O\) are translates,
+so each carries the same \(|\omega|\)-length \(a\). In particular
+\begin{equation}\label{eq:period}
+ \Omega=2a=2\int_\alpha^\beta
+ \frac{dx}{\sqrt{(x-\alpha)(\beta-x)}\sqrt{\gamma-x}} .
+\end{equation}
+Indeed \(dx/(2Y)\) on each branch contributes half of the oval length.
+The arcsine probability measure
+\(dx/(\pi\sqrt{(x-\alpha)(\beta-x)})\) has mean
+\((\alpha+\beta)/2\). By convexity of \((\gamma-x)^{-1/2}\),
+\begin{equation}\label{eq:periodbound}
+ \Omega\ge\frac{2\pi}{\sqrt{(3\gamma+1)/2}}>\sqrt2\,\pi>\frac{22}{5},
+\end{equation}
+since \(\alpha+\beta+\gamma=-1\) and \(\gamma<1\).
+
+\subsection{Heights as means of logarithms}
+Uniformize by \(w=\int_O^U\omega\). The period lattice is rectangular,
+\(a\Z+ib\Z\) with \(b>0\). Indeed conjugation preserves the lattice.
+For a second generator \(c+ib\), we may take \(c=0\) or \(a/2\).
+The latter would give just one real circle, since \(2i\Im w\) would
+have to be a multiple of \(2ib\). Thus the real circles sit at
+imaginary coordinates \(0,b/2\). Write \(\mu\) for Haar probability
+on the complex torus. For \((A,D)\ne(0,0)\) set
+\[
+ \mathcal V(A,D)=\int_{E(\C)}\log|A-Dx(U)|\,d\mu(U).
+\]
+We will prove \(\mathcal V(A,D)=H(T)\) when \([A:D]\) is the
+primitive integral \(x\)-coordinate of \(T\in E(\Q)\). Primitivity
+matters because scaling the pair by \(c\) adds \(\log|c|\).
+
+\begin{lemma}\label{lem:mean}
+For a finite rational point \(T\) with \(x(T)=A/D\) in lowest terms,
+\[
+ \int_{E(\C)}\log|A-Dx(U)|\,d\mu(U)=H(T).
+\]
+\end{lemma}
+\begin{proof}
+For generic \(U\) the monic polynomial in \(A\) on the left below
+has as its four roots the \(x\)-coordinates of the four halves of \(U\)
+when \(D=1\). Homogenizing gives
+\[
+ F(A,D)-x(U)G(A,D)=\prod_{2V=U}(A-Dx(V)).
+\]
+Indeed for \(U\ne -U\) the four halves have distinct \(x\)-coordinates.
+Integration of logarithms gives
+\(\mathcal V(F(A,D),G(A,D))=4\mathcal V(A,D)\), since the average over
+the four inverse branches preserves Haar probability. This uses the
+complex torus. Doubling on the disconnected real group misses one component.
+
+For completeness, \(\mathcal V(A,D)-\log\max(|A|,|D|)\) is bounded.
+On \(\max(|A|,|D|)=1\) the positive part is bounded in integral by
+\(\int\log(1+|x|)\,d\mu\). For continuity of the integral, write \(x\)
+locally as a quotient of two holomorphic functions without a common
+zero. The denominator contributes a fixed integrable logarithm.
+Near a zero of the numerator of \(A-Dx\), local factorization gives a
+nonvanishing factor and at most two linear factors, counted with
+multiplicity, since \(x\) has degree two. Their roots vary continuously
+as an unordered set, and translates of \(\log|w|\) are continuous in
+local \(L^1\). Compactness now gives the bound. Iterating the displayed
+identity on primitive pairs and using Lemma~\ref{lem:dup} for
+primitivity proves the assertion by \eqref{eq:height}.
+\end{proof}
+
+\subsection{The Green function and its translates}
+Let \(g_E\) be the real mean-zero Green function for the flat torus,
+with \(\Delta_{\rm flat}=\partial_s^2+\partial_t^2\), \(w=s+it\), and
+\begin{equation}\label{eq:green}
+ \Delta_{\rm flat}g_E=2\pi\bigl((ab)^{-1}-\delta_O\bigr),\qquad
+ g_E(w)=-\log|w|+c_E+o(1).
+\end{equation}
+Existence follows by cutting off \(-\log|w|\) near \(O\) and solving
+the remaining smooth mean-zero Poisson equation by Fourier series.
+Uniqueness implies invariance under negation and conjugation.
+For a nonzero meromorphic function \(r\) with divisor
+\(\sum n_V[V]\), the function
+\[
+ \log|r(U)|+\sum_V n_V g_E(U-V)
+\]
+is constant. The logarithmic poles cancel and the remaining function is
+harmonic on a compact torus. Its constant is the complex mean of
+\(\log|r|\). All logarithms here have square-integrable restrictions
+to translated real circles, including circles through their singularities.
+
+\subsection{Local functions and the determinant pairing}
+For \(U\ne O\), let \(x(U)=A_U/D_U\) be reduced, with \(D_U>0\).
+We use the local functions
+\[
+ \lambda_\infty(U)=g_E(U)-c_E,\qquad
+ \lambda_p(U)=\tfrac12\log\max(1,|x(U)|_p),\qquad |p|_p=p^{-1}.
+\]
+At \(O\) the logarithmic singularity is understood in the parameter
+\(w\) of \eqref{eq:green}. This fixes the additive constant at infinity.
+
+\begin{proposition}\label{prop:global}
+For \(U,V,U+V\ne O\) put
+\(h_v(U,V)=\lambda_v(U+V)-\lambda_v(U)-\lambda_v(V)\).
+Then
+\begin{equation}\label{eq:localheight}
+ H(U)=2\sum_v\lambda_v(U),\qquad h(U,V)=\sum_v h_v(U,V).
+\end{equation}
+For \(M=E(\Q)\) the induced integral-lattice pairing with real values is
+\begin{equation}\label{eq:wedge}
+ \langle U_1\wedge U_2,V_1\wedge V_2\rangle_{\wedge^2 h}
+ =\det\bigl(h(U_i,V_j)\bigr)_{1\le i,j\le 2}.
+\end{equation}
+In particular it takes value \(R\) on the square of the primitive
+generator \(P\wedge Q\) of \(\bigwedge^2 M\).
+\end{proposition}
+\begin{proof}
+The divisor of \(x-x(U)\) is \([U]+[-U]-2[O]\). Comparison at \(O\),
+where \(x(w)\sim w^{-2}\), gives
+\[
+ \log|x(T)-x(U)|=2g_E(T)-g_E(T-U)-g_E(T+U)
+                  +2g_E(U)-2c_E .
+\]
+Take its mean on \(E(\C)\) and apply Lemma~\ref{lem:mean} to the
+primitive pair \((A_U,D_U)\). We get
+\(H(U)=2(g_E(U)-c_E)+\log D_U\).
+The finite terms sum to \(\tfrac12\log D_U\), including the prime
+\(389\) since duplication is primitive there. Polarizing proves the
+second formula. Bilinearity of the global form extends it to every
+pair, including pairs excluded by the local logarithms. Alternation
+in each pair of variables gives \eqref{eq:wedge} by the universal
+property of the exterior square. Proposition~\ref{prop:lattice}
+proves primitivity.
+\end{proof}
+
+The order of these operations matters. For example \(2Q=(6,-16)\)
+and the line from \(P\) has slope \(-8/3\). Hence \(x(P+2Q)=1/9\).
+We have \(h_3(P,Q)=0\) but \(h_3(P,2Q)=\log 3\).
+Only after summing over places do we obtain \(h(P,2Q)=2h(P,Q)\).
+For the basis \(P_1,P_2\) the determinant contains mixed products
+\[
+ \sum_{v,w}\bigl(h_v(P,P)h_w(Q,Q)-h_v(P,Q)h_w(P,Q)\bigr).
+\]
+An exterior square taken at each place separately would discard them.
+
+\subsection{The Poincar\'e line and the intersection interpretation}
+Let \(\mathcal L=\mathcal O_E([O])\) be rigidified at \(O\).
+Use \(\lambda_{\mathcal L}(V)=t_V^*\mathcal L\otimes\mathcal L^{-1}\)
+to identify \(E\) with its dual, where \(t_V(U)=U+V\).
+On \(E\times E\), with addition map \(\mu_+\) and projections \(p_i\),
+the pullback of the normalized Poincar\'e line is
+\[
+ \mathcal P=\mu_+^*\mathcal L\otimes p_1^*\mathcal L^{-1}
+                              \otimes p_2^*\mathcal L^{-1}.
+\]
+Indeed its restriction to the first factor at \(V\) represents
+\(\lambda_{\mathcal L}(V)\), and the rigidifications trivialize
+both axes. This characterizes the Poincar\'e line.
+The canonical height for \(\mathcal L\) is \(H/2\), by additivity
+and \(\mathcal L^{\otimes2}=\mathcal O_E(2[O])\). Applying the
+displayed tensor identity to the canonical heights, or taking
+the three limits in \eqref{eq:height}, gives
+\[
+ \widehat h_{\mathcal P}(U,V)=
+ \tfrac12\bigl(H(U+V)-H(U)-H(V)\bigr)=h(U,V).
+\]
+This fixes the sign and factor in the passage from a line on the
+product to the determinant in \eqref{eq:wedge}.
+
+For comparison, let \(Y/\Q\) be a smooth projective geometrically
+connected curve of positive genus. For disjoint degree-zero divisors
+\(U,V\) on \(Y\) write \(\bar U,\bar V\) for their closures on a
+proper regular model. At \(p\) let \(\Gamma_i\) be the irreducible
+components and let \(M_p=((\Gamma_i\cdot\Gamma_j)_p)\) be the
+intersection matrix without the logarithm. Put
+\[
+ u_i=(\bar U\cdot\Gamma_i)_p,\quad v_i=(\bar V\cdot\Gamma_i)_p,\quad
+ M_p z=-v,\qquad I_p(U,V)=(\bar U\cdot\bar V)_p+u^t z .
+\]
+The vector of multiplicities spans the kernel of \(M_p\) and is
+orthogonal to \(u,v\). Thus \(I_p\) is well defined. The term \(u^tz\)
+accounts for vertical components. At infinity let \(G_Y^0\) have
+mean zero and one negative logarithm on the diagonal. The
+Faltings--Hriljac theorem, in the normalization of
+\cite[Prop.~2.8 and Thm.~3.2]{Mueller}, gives
+\begin{equation}\label{eq:FH}
+ G_Y^0(U,V)+\sum_p I_p(U,V)\log p
+       =-h_{2\Theta}([U],[V]).
+\end{equation}
+Here \(h_{2\Theta}\) is the bilinear form with diagonal the canonical
+height for twice a symmetric theta divisor. Changing a representative
+by a principal divisor changes the local symbols by logarithms of
+the same rational evaluation, which cancel by the product formula.
+For \(Y=E\) move the classes \([P]-[O]\), \([Q]-[O]\) to disjoint
+representatives before applying \eqref{eq:FH}. This yields the pairing
+in \eqref{eq:localheight}. We will also need \eqref{eq:FH} on
+auxiliary curves, where both the vertical correction and the
+normalization of the Green function must be retained.
+
+\section{A secant integral for the height determinant}\label{sec:secant}
+The line \(y=0\) has intersections \(P,Q,T_3=(-2,0)\), where
+\(T_3=-S\). Its negative is the line \(y=-1\), as in Figure~\ref{fig:secant}.
+\begin{figure}[htbp]
+\centering
+\SecantFigure
+\caption{The secant and its negative. The bounded oval carries \(P,T_3\).
+The other component contains \(Q\) and closes through \(O\) in the projective curve.}\label{fig:secant}
+\end{figure}
+
+On \(E(\C)\) define
+\begin{equation}\label{eq:B}
+ B=\log|y|\log|1+y|-\tfrac12\bigl(\log^2|x|+\log^2|x-1|+\log^2|x+2|\bigr).
+\end{equation}
+Set \(T_1=P,\ T_2=Q,\ T_3=-S\), and let \(\tau_i\phi(U)=\phi(U-T_i)\).
+Give the union of the two circles of \(z+E(\R)\) the probability
+measure \(|\omega|/\Omega\), of mass \(1/2\) on each circle. Write
+\(\langle\cdot\rangle_z\) for this mean. Since the \(T_i\) are real,
+each \(\tau_i\) preserves the union and its measure. In particular
+\(\tau_i^*=\tau_i^{-1}\) for the real \(L^2\) inner product there.
+
+Define
+\[
+ \ell_i=\log|x-x(T_i)|,\quad U_+=\log|y|,\quad U_-=\log|1+y|,
+ \quad H_i=H(T_i).
+\]
+The three divisors of \(x-x(T_i)\) are \([T_i]+[-T_i]-2[O]\).
+The divisors of the two secants are \(\sum_i[\pm T_i]-3[O]\).
+Consequently, with \(D_i=2-\tau_i-\tau_i^{-1}\) and
+\(J=3-\tau_1-\tau_2-\tau_3\),
+\begin{equation}\label{eq:center}
+ \ell_i=H_i+D_i g_E,\qquad
+ U_+=m+Jg_E,\qquad U_-=m+J^*g_E,\qquad
+ m=\tfrac12(H_1+H_2+H_3).
+\end{equation}
+Indeed Lemma~\ref{lem:mean} supplies the first constants, as the three
+\(x\)-coordinates are integral. The other constants agree by negation
+on the complex torus, and their sum follows from \(U_++U_-=\sum\ell_i\).
+The differences on the right have zero mean on every translated pair
+of circles. No symmetry under negation of an individual pair is required.
+
+\begin{proposition}\label{prop:secant}
+For every \(z\), \(\langle B\rangle_z=R\).
+\end{proposition}
+\begin{proof}
+The chord law gives \(\tau_1\tau_2\tau_3=1\). Expanding the squares and
+using \(\tau_i\tau_j=\tau_k^{-1}\) for distinct indices gives
+\[
+ J^2+(J^*)^2=\sum_i D_i^2
+ =18-4\sum_i(\tau_i+\tau_i^{-1})+\sum_i(\tau_i^2+\tau_i^{-2}).
+\]
+Pair this identity with \(g_E\) on both sides in real \(L^2\). Adjointness
+gives \(2\langle(Jg_E)(J^*g_E)\rangle_z=
+\sum_i\langle(D_i g_E)^2\rangle_z\). All nonconstant contributions to
+the mean of \eqref{eq:B} thus cancel. What remains is
+\begin{align*}
+ \langle B\rangle_z
+ &=\tfrac14(H_1+H_2+H_3)^2-\tfrac12\sum_i H_i^2\\
+ &=H_1H_2-\tfrac14(H_3-H_1-H_2)^2
+ =H(P)H(Q)-h(P,Q)^2 .
+\end{align*}
+The last step uses \(H_3=H(P+Q)\). This is precisely the pairing in \eqref{eq:wedge}.
+\end{proof}
+The negative cross term comes from the relation among the three
+translations. The proof also explains why both real components occur
+in \(\Omega\). Translation by \(P\) switches the components, so its
+adjoint cannot be computed on one of them in isolation.
+
+\subsection{What can vary on a single circle}
+Put \(m(t)=a^{-1}\int_0^a B(s+it)\,ds\). Conjugation gives \(m(-t)=m(t)\).
+The proposition is exactly the relation
+\[
+ m(t+b/2)-R=-\bigl(m(t)-R\bigr).
+\]
+Thus the nonconstant part changes sign under a half-period shift.
+In particular it has no even Fourier modes. At \(t=b/4\) the shift
+coincides with reflection modulo \(b\), forcing \(m(b/4)=R\).
+
+\subsection{A smooth circle and the three half-periods}\label{sec:half}
+The translate by \(ib/4\) consists of two circles exchanged by complex
+conjugation. Since \(B\) and \(\ell_i\) are invariant under conjugation,
+\eqref{eq:center} and Proposition~\ref{prop:secant} give
+\begin{equation}\label{eq:quarter}
+ \frac1a\int_0^a B(s+ib/4)\,ds=R,\qquad
+ \frac1a\int_0^a \ell_i(s+ib/4)\,ds=H_i .
+\end{equation}
+All zeros and poles defining these logarithms lie on the real locus.
+The integrands in \eqref{eq:quarter} are therefore smooth.
+\begin{figure}[htbp]
+\centering
+\TorusFigure
+\caption{Opposite edges are identified. The solid circles form the
+real locus. The dashed circles have identical integrals by conjugation.
+The filled dots are the three nonzero points of order two.}\label{fig:torus}
+\end{figure}
+
+\subsection{Recovering the same matrix from two-torsion}
+For \(T\notin E[2]\) define
+\[
+ b_2(T)=-\sum_{\xi\in E[2]\setminus\{O\}}g_E(T-\xi)
+        =g_E(T)-g_E(2T).
+\]
+The equality follows because \(\sum_{\xi\in E[2]}g_E(T-\xi)\) and
+\(g_E(2T)\) have the same Laplacian and zero mean. Near \(O\),
+\(x(w)\sim w^{-2}\) and \(y(w)\sim-w^{-3}\). Comparing constant terms
+in the first identity of \eqref{eq:center} gives
+\(H_i=2(g_E(T_i)-c_E)\). The divisor of \(2y+1\) is the sum of the
+three nonzero half-periods minus \(3[O]\). Thus
+\[
+ \log|2y(T)+1|=4g_E(T)-g_E(2T)-3c_E .
+\]
+Indeed both sides have the indicated logarithmic divisor, and at \(O\)
+their leading expansion is \(-3\log|w|+\log2+o(1)\). Since \(2y+1\)
+has absolute value one at \(P,Q,S\), evenness gives
+\(b_2(T)=-3H(T)/2\) for these three points.
+Consequently
+\begin{equation}\label{eq:C2}
+ C_2=\begin{pmatrix}
+ b_2(P)&\tfrac12(b_2(S)-b_2(P)-b_2(Q))\\
+ \tfrac12(b_2(S)-b_2(P)-b_2(Q))&b_2(Q)
+ \end{pmatrix}
+ =-\tfrac32 H_E,\qquad \det C_2=\tfrac94R .
+\end{equation}
+The function \(b_2(T)\) is distinct from the Weierstrass invariant.
+For \(D_0=P-Q\), which is also integral, Lemma~\ref{lem:mean} applied
+at \(x(D_0)=-1\) gives \(b_2(D_0)=-3H(D_0)/2+\log3\).
+
+\section{The logarithmic moment of a modular primitive}\label{sec:mellin}
+We now compute the analytic side independently of the comparison
+theorem. Take the normalized newform
+\(f_E(\tau)=\sum_{n\ge1}a_n e^{2\pi i n\tau}\)
+given by modularity \cite{Mod}. Retain every finite Euler factor and put
+\[
+ \kappa=\frac{\sqrt{389}}{2\pi},\qquad
+ \Lambda(s)=\kappa^s\Gamma(s)L(E,s),\qquad
+ \tau_u=\frac{i e^u}{\sqrt{389}} .
+\]
+At \(389\) the node is \((299,194)\) and its tangent cone in the two
+increments is \(v^2-120u^2\). Since \(148^2\equiv120\bmod389\),
+reduction is split. The local signs at infinity and at \(389\) are
+both \(-1\), so the global sign is \(+1\). By the classical
+Gross--Zagier--Kolyvagin theorem \cite[Thm.~1.4]{Zhang}, analytic
+rank at most one would imply algebraic rank at most one. Hence
+\(L(E,1)=L'(E,1)=0\).
+
+Define the real primitive and its restriction by
+\[
+ V(q)=\sum_{n\ge1}\frac{a_n}{n}q^n,\qquad
+ q(u)=\exp(-e^u/\kappa),\qquad W(u)=V(q(u)).
+\]
+Then \(W'(u)=-e^u f_E(\tau_u)/\kappa\). In the weight-two Fricke
+transformation the eigenvalue is minus the global sign, so
+\(f_E(\tau_{-u})=e^{2u}f_E(\tau_u)\). In particular \(W'\) is even.
+Mellin integration at the center yields
+\(W(-\infty)-W(+\infty)=L(E,1)=0\).
+Since \(W(+\infty)=0\), \(W\) is odd and decays doubly exponentially
+at both ends. This also proves \(V(q(0))=0\).
+
+Changing variables in the Mellin integral and integrating by parts gives
+\[
+ \Lambda(1+z)=-\kappa\int_\R e^{zu}W'(u)\,du
+ =\kappa z\int_\R e^{zu}W(u)\,du .
+\]
+The decay permits differentiation under the integral. Since the lower
+Taylor terms vanish and \(\Gamma(1)=1\), comparison at \(z^2\) gives
+\begin{equation}\label{eq:mellin}
+ L^*(E):=\frac{L''(E,1)}2
+   =\int_\R uW(u)\,du=2\int_0^\infty uW(u)\,du .
+\end{equation}
+
+\subsection{A uniform coefficient bound}
+We record the elementary bound \(|a_n|\le n\), also used in
+\cite[Lem.~22.2]{Rel}. For a good prime, Hasse's inequality and
+integrality imply \(|a_p|\le p\) and \(4p-a_p^2\ge3\). The two
+Frobenius roots have modulus \(\sqrt p\) and distance at least \(\sqrt3\).
+Their difference-of-powers formula gives
+\(
+ |a_{p^j}|\le2p^{(j+1)/2}/\sqrt3\le p^j
+\)
+for \(j\ge2\). At \(389\) all prime-power coefficients equal one.
+Multiplicativity proves the bound. In detail, for the two roots
+\(\lambda_p,\overline{\lambda}_p\) of \(T^2-a_pT+p\) we used
+\[
+ a_{p^j}=\frac{\lambda_p^{j+1}-\overline{\lambda}_p^{\,j+1}}
+                 {\lambda_p-\overline{\lambda}_p},\qquad
+ |\lambda_p-\overline{\lambda}_p|^2=4p-a_p^2 .
+\]
+The latter positive integer is \(0\) or \(3\) modulo four. Thus this
+estimate also covers the primes \(2\) and \(3\) that enter the first
+few terms of the series.
+
+\subsection{A sign estimate and a strict upper bound}\label{sec:sign}
+\begin{proposition}\label{prop:sign}
+For \(u>0\), \(0<W(u)<q(u)\). Consequently
+\[
+ 0<L^*(E)<8/5,\qquad \operatorname{ord}_{s=1}L(E,s)=2 .
+\]
+\end{proposition}
+\begin{proof}
+Set \(q_*=q(0)\) and \(\rho=73/100\). Since \(\pi>3.14\),
+\(\kappa<63/20\), and \(\sum_{j=0}^3(20/63)^j/j!>100/73\).
+Thus \(q_*<\rho\). Counting points, including \(O\), gives
+\[
+\begin{array}{c|rrrrrr}
+ p&2&3&5&7&11&13\\ \hline
+ \#E(\mathbf F_p)&5&6&9&13&16&17
+\end{array}
+\]
+and \(a_{p^j}=a_p a_{p^{j-1}}-p a_{p^{j-2}}\) at these primes.
+In increasing order the first sixteen coefficients are
+\[
+ 1,-2,-2,2,-3,4,-5,0,1,6,-4,-4,-3,10,6,-4 .
+\]
+
+\emph{Lower bound.} For \(0<q<1/2\), \(V(q)\ge q-q^2/(1-q)>0\).
+For \(1/2\le q\le \rho\), bound the tail of \(V'\) from \(n=17\)
+by \(\sum_{n\ge17}nq^{n-1}\). Drop the negative terms at \(11,12,16\)
+and use \(a_{13}\le7\). The resulting bound is
+\begin{align*}
+ V'(q)&\le 1-2q-2q^2(1-q)-q^4(3-4q)+q^6\bigl(J_0(q)-5\bigr),\\
+ J_0(q)&=q^2+6q^3+7q^6+10q^7+6q^8+
+                   \frac{q^{10}(17-16q)}{(1-q)^2}.
+\end{align*}
+The last term is the tail divided by \(q^6\), so \(J_0\) is increasing.
+Substitution gives \(J_0(\rho)<8.66<9\). Hence \(V'(q)<-K(q)\) where
+\[
+ K(q)=2q-1+2q^2(1-q)-4q^6 .
+\]
+Here \(K''=4-12q-120q^4<0\) and \(K(1/2)=3/16,\ K(\rho)>.14\).
+Thus \(V\) decreases strictly on this interval. Since \(V(q_*)=0\),
+it is positive for \(0<q<q_*\).
+
+\emph{Upper bound.} For \(0<q\le3/4\) the first five terms give
+\[
+ V(q)\le q+q^2\left[-1-\tfrac23q+\tfrac12q^2-\tfrac35q^3
+                          +\frac{q^4}{1-q}\right]<q .
+\]
+Indeed \(q^4/(1-q)-3q^3/5\le12q^3/5\le27q/20\) and
+\(q^2/2\le3q/8\). The bracket is at most \(-1+127q/120<0\).
+
+\emph{The moment.} For \(v>0\) use \(v^j e^{-v}\le(j/e)^j\),
+with \(v=e^u/\kappa\). Put \(c=\kappa/e<7/6\). Use \(j=1\)
+up to \(u=3/2\) and \(j=2\) afterwards. By \eqref{eq:mellin},
+\begin{align*}
+ 0<L^*(E)
+ &<2c\int_0^{3/2}u e^{-u}\,du+8c^2\int_{3/2}^{\infty}u e^{-2u}\,du\\
+ &=2\left[c(1-\tfrac52e^{-3/2})+4c^2 e^{-3}\right]\\
+ &<2\left[\tfrac76(1-\tfrac59)+\tfrac4{20}(\tfrac76)^2\right]
+   =\tfrac{427}{270}<\tfrac85 .
+\end{align*}
+Here \(20<e^3<81/4\) follows by summing \(1/j!\) through \(j=5\)
+and bounding the rest by \(7/(6\cdot720)\). The strict positivity
+proves that the order is exactly two.
+\end{proof}
+
+\subsection{A positive area on a real period}\label{sec:area}
+The sign information gives a geometric reading of \eqref{eq:mellin}.
+Parametrize the identity component by \(0\le s<a\) and place two
+increasing paths on its universal cover. Set
+\[
+ d_*=\frac{a(1-q_*)^2}{2q_*},\qquad
+ X(u)=a\left(1-\frac{q(u)}{q_*}\right),\qquad
+ Y_1(u)=X(u)+d_*W(u),\quad u\ge0 .
+\]
+Both paths start at \(0\) and tend to \(a\). The coefficient bound gives
+\(|V'(q)|\le(1-q_*)^{-2}\) on \([0,q_*]\), so
+\(dY_1/dq\le-a/(2q_*)\). As \(q\) decreases, both paths increase,
+and \(Y_1>X\) in the interior. Write \(u_X=X^{-1}\) and \(u_Y=Y_1^{-1}\).
+
+\begin{figure}[htbp]
+\centering
+\AreaFigure
+\caption{The region between the two paths in coordinates
+\(s,t\), where \(t=1-q(u)/q_*\). The drawing exaggerates their separation.
+The slice at \(s_0\) runs from \(u_Y(s_0)\) to \(u_X(s_0)\) in the
+original \(u\)-coordinate.}\label{fig:area}
+\end{figure}
+
+Consider the strip \(X(u)<s<Y_1(u)\) with density \(2u\,ds\,du\).
+A vertical slice at \(s\) has \(u_Y(s)<u<u_X(s)\). Integrating this
+nonnegative density in the two orders gives
+\begin{equation}\label{eq:area}
+ \int_0^a \bigl(u_X(s)^2-u_Y(s)^2\bigr)\,ds
+ =2d_*\int_0^\infty uW(u)\,du=d_* L^*(E).
+\end{equation}
+In particular the improper integral converges. Meanwhile the integral of
+\(B(s+ib/4)\) along the same coordinate is \(aR\).
+The normalization needed to compare these two integrals is now explicit.
+Neither construction so far determines the ratio \(L^*(E)/(\Omega R)\).
+
+\section{The Green star product and the marked pairing}\label{sec:star}
+
+\subsection{Two independently metrized divisors}
+On the hyperbolic plane of curvature \(-1\) use the nonnegative
+Laplacian \(\Delta_{\rm hyp}\), with the opposite sign from
+\(\Delta_{\rm flat}\) in \eqref{eq:green}. A Green function with one
+logarithm has \(g_U=-\log\|s_U\|\) and curvature
+\(\omega_U=\delta_U-\Delta_{\rm hyp}g_U/(2\pi)\).
+For disjoint divisors the integrated star product in this convention is
+\begin{equation}\label{eq:star}
+ [g_U*g_V]=g_U(V)+\int g_V\,\omega_U .
+\end{equation}
+The two summands belong together. Substitution of the curvature
+and integration by parts prove symmetry. This is the archimedean
+term of the arithmetic intersection product, with the factor \(1/2\)
+for squared norms absorbed by using one logarithm.
+
+Put \(\mathcal Q(t)=\tfrac12\log((t+1)/(t-1))\) for \(t>1\).
+For \(A_0>1\) let \(K_{A_0}(z,w)=
+[\mathcal Q(\cosh d(z,w))-\mathcal Q(A_0)]_+\), where \([x]_+=\max(x,0)\).
+Set \(K_{A_0}=0\) for \(A_0\le1\). Write \(\sigma_{z,A_0}\) for
+uniform probability on the circle centered at \(z\) of radius
+\(\operatorname{arcosh} A_0\).
+
+\begin{lemma}[Two-disc identity]\label{lem:star}
+For \(A_0,B_0>1\), let
+\[
+ T=A_0B_0+\sqrt{A_0^2-1}\sqrt{B_0^2-1}\cos\theta,
+ \qquad \theta\ \text{uniform on }[0,2\pi].
+\]
+At distinct points \(z,w\) one has
+\begin{equation}\label{eq:disc}
+ K_{A_0}(z,w)+\int K_{B_0}(v,w)\,d\sigma_{z,A_0}(v)
+       =\mathbf E_\theta K_T(z,w).
+\end{equation}
+On a hyperbolic quotient the identity holds after periodization,
+with the circle measure pushed forward and
+\[
+ K_{A_0,Y}(z,w)=\sum_{\gamma\in\Gamma_Y}
+              K_{A_0}(\tilde z,\gamma\tilde w)
+\]
+for lifts to the upper half-plane and uniformizing group \(\Gamma_Y\).
+\end{lemma}
+\begin{proof}
+The radial flux satisfies
+\(\sinh r\,\frac d{dr}\mathcal Q(\cosh r)=-1\).
+Consequently
+\(\Delta_{\rm hyp}K_{A_0}(z,\cdot)=2\pi(\delta_z-\sigma_{z,A_0})\)
+as distributions. Apply the Laplacian in \(w\) to the left side.
+The intermediate circle cancels, leaving \(2\pi\) times \(\delta_z\)
+minus the distribution after two successive uniform steps, with
+the same factor \(2\pi\). By rotation invariance and the hyperbolic
+cosine rule with exterior turning angle \(\theta\) this distribution is \(\mathbf E_\theta\sigma_{z,T}\).
+The two sides have equal Laplacians and compact support, so their
+difference is harmonic with compact support and vanishes. Now sum over
+deck transformations. Local finiteness follows from the radius bound.
+At elliptic points the same computation on a torsion-free cover uses
+the usual stabilizer weights on descent.
+\end{proof}
+
+A useful normalization check is
+\[
+ \int_{\mathbb H} K_{A_0}(z,w)\,d\mu_{\rm hyp}(w)
+       =2\pi\log\frac{A_0+1}{2}.
+\]
+Indeed the radial integral divided by \(2\pi\) is
+\(\int_1^{A_0}(\mathcal Q(t)-\mathcal Q(A_0))\,dt\). Its derivative
+is \(1/(A_0+1)\) and its value at \(1\) is zero. Thus the constant
+part of a periodized kernel is specified by its metric.
+
+\subsection{CM markings and the common scale}
+Use \(m=148,88\) on the left and \(n=163,43,23,107\) on the right.
+A label \([m]\) specifies the imaginary quadratic order of
+discriminant \(-m\). For the metric we use its complete ideal class
+set. On each auxiliary curve we use all the associated CM points. All six discriminants are fundamental.
+Write \(h_m\) for their class numbers and \(\chi_m=(\frac{-m}{\,\cdot\,})\)
+for the associated primitive quadratic characters. The pairs are
+coprime across the two sides and all six characters take value \(-1\)
+at \(N=389\). The Hodge scale of each column is
+\begin{equation}\label{eq:scale}
+ \lambda_m=\frac1{h_m}\sum_{\operatorname{disc}(\tau)=-m}
+       \log\bigl(\Im\tau\,|\eta(\tau)|^4\bigr),\qquad
+ t_m=\lambda_m+\tfrac12\log m ,
+\end{equation}
+where \(\eta\) is Dedekind's eta function and one representative per
+proper class is used. This expression is invariant under the modular
+group. Fix a smooth probability density compactly supported in
+\((1,2)\) and take two independent variables \(u_0,v_0\) of that law.
+Form the two discs separately with parameters
+\[
+ A_m=\tfrac12 u_0\sqrt X\,e^{\lambda_m},\qquad
+ B_n=\tfrac12 v_0\sqrt X\,e^{\lambda_n}.
+\]
+We take \(X\) large enough for all parameters to exceed one. Averaging
+the two circle measures gives smooth annuli. Write
+\(\mathcal K_{mn,X}(t)=\mathbf E [\mathcal Q(t)-\mathcal Q(T)]_+\)
+for \(t>1\), with \(A_0=A_m,B_0=B_n\) in Lemma~\ref{lem:star}.
+At \(T=1\) the kernel is taken to be zero.
+
+\subsection{Finite rows and archimedean rows}
+The following definition gives a scalar on the free groups of marked
+columns. It makes no choice of a regular model. For a pair \((m,n)\)
+put \(b=mn,\ l=\sqrt b,\ q_b=b/4\), and index the rows by
+\[
+ k>0,\qquad F=(k^2-b)/(4N)\in\Z,\qquad M=|F| .
+\]
+Here \(k\) is even, \(F\ne0\), and \(q_b\) is squarefree and congruent
+to \(2\) or \(3\) modulo \(4\). For \(p\mid M\) put
+\[
+ e_p=\ord_p M,\qquad
+ \epsilon_p=\begin{cases}\chi_n(p)&p\ne n,\\ \chi_m(n)&p=n.\end{cases}
+ \quad
+ \epsilon(d)=\prod_{p\mid M}\epsilon_p^{\ord_p d}\quad(d\mid M).
+\]
+Define the even or odd exponential polynomial
+\[
+ B_k(s)=\sum_{d\mid M}\epsilon(d)(\sqrt M/d)^s
+       =\prod_{p\mid M}\sum_{j=0}^{e_p}\epsilon_p^j
+                                      p^{(e_p/2-j)s}.
+\]
+The bracket \([s^j]\) means Taylor coefficient, including the factorial.
+
+\begin{definition}\label{def:pair}
+The marked pairing at \(X\) is the bilinear extension of
+\begin{align}
+ \mathcal J_X([m],[n])={}&
+ \sum_{F<0}\left\{[s^2]B_k(s)+
+ B_k(0)\left(\frac{\pi^2}{8}+\frac12\atanh^2(k/l)\right)\right\}\notag\\
+ &+\sum_{F>0}\bigl([s]B_k(s)\bigr)\mathcal K_{mn,X}(k/l).
+ \label{eq:JX}
+\end{align}
+We write \(\mathcal J(U,V)=\lim_{X\to\infty}\mathcal J_X(U,V)\)
+when it exists. The same \(X\) is used in every summand before passing
+to the limit.
+\end{definition}
+
+All sums in \eqref{eq:JX} are finite since \(T\ll X\).
+The first coefficient in the first line separates into products
+\(\log p\log r\) with \(p\ne r\) and squares of single logarithms.
+Denote these contributions by \(I_{\rm mix}\) and
+\(\mathcal C_{\rm fin}\), respectively. The remaining part of that
+line is \(\mathcal C_\infty\). Call the second line \(G_X^*\). Thus
+\[
+ \mathcal J_X=I_{\rm mix}+\mathcal C_{\rm fin}
+                        +\mathcal C_\infty+G_X^* .
+\]
+We will use no freedom to adjust the metric after evaluating a pair.
+
+\begin{lemma}\label{lem:rows}
+On the two specified pairs,
+\begin{equation}\label{eq:finite}
+ \mathcal J_X(C,D)=\log 3\log 5+G_X^*(C,D),\qquad
+ \mathcal J_X(C,D')=G_X^*(C,D').
+\end{equation}
+For \(F>0\) the weight is zero unless a unique prime \(p\mid F\)
+has \(\epsilon_p=-1\) and \(e_p\) odd. In that case it is
+\[
+ [s]B_k(s)=\frac{e_p+1}{2}\log p
+                \prod_{\epsilon_r=1}(e_r+1).
+\]
+\end{lemma}
+\begin{proof}
+A local factor with negative sign and odd exponent vanishes at zero.
+Its derivative there is \((e_p+1)\log p/2\), by grouping adjacent
+terms. The other factors are even, with values \(e_r+1\) for positive
+sign and \(1\) for negative sign. This proves the derivative assertion.
+
+For the finite rows the following table gives
+\((\lfloor\sqrt{q_b}\rfloor,j_0)\), where \(j_0\) is the least positive
+root of \(j^2\equiv q_b\bmod N\). The two roots are \(j_0,N-j_0\),
+and \(k=2j\). All entries are checked by squaring.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ \(m\backslash n\)&\(163\)&\(43\)&\(23\)&\(107\)\\
+\midrule
+ 148 & (77,14)& (39,183)& (29,97)& (62,153)\\
+ 88 & (59,181)& (30,107)& (22,163)& (48,172)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only \((m,n,k)=(148,163,28)\) occurs. Here
+\(148\cdot163-28^2=4\cdot389\cdot3\cdot5\).
+Both \(\chi_{163}(3)\) and \(\chi_{163}(5)\) equal \(-1\), so
+\[
+ B_{28}(s)=(3^{s/2}-3^{-s/2})(5^{s/2}-5^{-s/2}).
+\]
+Its constant term vanishes and its quadratic coefficient is
+\(\log 3\log 5\). This row occurs with sign \(+1\) in \(C,D\).
+\end{proof}
+
+\section{Quaternionic orbits and the global arithmetic pairing}
+\label{sec:arithmetic}
+We give a geometric description of the two lines of \eqref{eq:JX}
+on our test pairs. The positive rows come from hyperbolic distances.
+For the unique negative row we use the diagonal at a good prime
+on one specified Shimura curve.
+
+\subsection{The curves and their markings}
+For \(p\ne N\) take a maximal order \(\mathcal O\) in the indefinite
+quaternion algebra of discriminant \(Np\). The bottom complex curve
+is \((\mathcal O^1/\{\pm1\})\backslash\mathbb H\), where the superscript
+denotes reduced norm one. On the trace-zero space use
+\((u,v)=-\operatorname{trd}(uv)/2\). A sheet of its unit hyperboloid
+is \(\mathbb H\), and the inner product of two unit vectors on this
+sheet is the hyperbolic cosine of their distance. A column \([m]\)
+on this curve means all CM points for the order of discriminant
+\(-m\), each once. Thus the ideal classes used in \eqref{eq:scale}
+fix the metric, while the points on each curve are obtained from its
+own embeddings. Choose the embedding sign on the fixed sheet. Units
+in all the quadratic orders here are just \(\{\pm1\}\).
+
+For each \(r\ge1\) take the cover marking an unramified quadratic
+subring modulo \(p^r\mathcal O_p\), with \(\mathcal O_p=
+\mathcal O\otimes\Z_p\). Equivalently take the quotient of
+\(\mathbb H\) times the finite set of such subrings by the diagonal
+action. Each inert CM point selects the subring of its own action.
+A ramified point occurs only at the bottom. Give each level, including
+the bottom, weight \(\log p/4\). For \(p=N\) start instead with
+\(M_2(\Z)\) and use only \(r\ge1\), marking a nonsplit Cartan subring
+modulo \(N^r\), of weight \(\log N\) per level. Marking the subring
+uses the normalizer, since changing its generator keeps the mark.
+This description by finite sets also specifies how to sum over
+components.
+
+For each curve form the integrated star product of the two marked
+divisors with their independently averaged discs. When computing the
+kernel on a cover, a path in the bottom quotient contributes exactly
+when it transports one chosen mark to the other. This follows by
+lifting from the given initial point. Call the sum of the resulting
+weighted products \(G^{\rm geom}_X\).
+
+\begin{proposition}[Positive orbits]\label{prop:orbits}
+For the eight pairs of fundamental discriminants the sum at fixed
+\(X\) is finite and \(G^{\rm geom}_X=G_X^*\).
+\end{proposition}
+\begin{proof}
+Write the two trace-zero vectors as \(2x,v\), with
+\(x^2=-m/4,\ v^2=-n\), and use the integral generators \(x,z=(1+v)/2\).
+For each relative lift set \(k=-\operatorname{trd}(xv)\). Then
+\[
+ k=l\cosh d,\quad xz+zx=x-k/2,\quad
+ J=[x,z]=xv+k/2,\quad J^2=(k^2-b)/4 .
+\]
+In particular \(k\) is even since \(\operatorname{trd}(xz)=-k/2\).
+The fields differ, so \(d>0\). The order with basis \(1,x,z,xz\)
+has reduced discriminant \(|J^2|\), by taking the determinant of
+its reduced trace pairing, whose absolute value is \((J^2)^2\).
+The discriminant is divisible by \(N\) on every division tower.
+In the Cartan case the two generators commute modulo \(N\).
+Thus \(J^2=NF\) with \(F>0\) integral in both cases.
+
+Conversely the displayed relations fix the rational algebra and the
+ordered pair up to conjugation. Indeed \(J\) anticommutes with both
+\(x\) and \(v\), giving presentations \((-m,NF)\) and \((-n,NF)\).
+An isomorphism carrying the generators to one another is inner by
+Skolem--Noether. The sign of \(k\) fixes agreement of sheets and one
+can put both vectors on the chosen sheet. Conjugations preserving it
+have positive norm. The simultaneous centralizer consists of scalars.
+
+At each finite prime \(s\) at least one quadratic order is unramified,
+possibly split. Use it in the norm criterion for the Hilbert symbol.
+A split order imposes no obstruction. For an unramified quadratic
+field the norms are exactly the elements of even valuation.
+When both orders are unramified and \(s\mid NF\), their types
+agree by the square congruence. At \(2\) use the odd discriminant.
+Consequently the finite ramification set is
+\[
+ \{N\}\mathbin{\triangle}\{s\mid F:\epsilon_s=-1,\
+                                           \ord_s F\text{ odd}\}.
+\]
+To occur on the tower at \(p\) the second set must be \(\{p\}\),
+including \(p=N\) for the split algebra.
+
+We count bottom paths first. Fix the abstract ordered pair and
+its order \(\mathcal R\) as above. A conjugate integral in
+\(\mathcal O\) amounts to a locally principal right ideal
+\(I=g\mathcal O\) with \(\mathcal R I\subset I\). Two generators
+of positive norm for the same ideal differ by a norm-one unit.
+The scalar centralizer allows homotheties. The local choices give
+all global classes. Intersect the local lattices in the rational
+algebra, then use Eichler's theorem on ideals in an indefinite
+algebra over \(\Q\) \cite[Ch.~28]{Voight}. Explicitly, choose a
+positive rational reduced norm with the prescribed local valuations,
+realize it by the reduced norm theorem and adjust by strong
+approximation for the norm-one group. This works since norms of
+local maximal-order units surject onto \(\Z_s^\times\). Local scalar
+valuations can all be realized by a single rational scalar. Hence
+each set of local choices gives exactly one orbit. Trivial point
+stabilizers modulo sign identify these orbits with ordered pairs
+of points and a relative deck transformation in the periodized kernel.
+
+At a division prime there are two right-ideal classes modulo local
+scalars, given by valuation parity. Both are stable under the
+integral generators in the unique maximal order. At a split prime
+one counts stable lattices of rank two up to homothety. An unramified
+quadratic field acting by its integers gives a unique such class,
+since all its fractional ideals are powers of the rational prime.
+A stable lattice exists, for instance the sum of the images of
+a lattice by a basis of the order, including the identity.
+For the split quadratic ring its idempotents decompose the lattice
+along the two eigenlines. The second generator has integral diagonal
+entries, as is seen on one stable lattice. The product of its two
+off-diagonal entries has valuation \(\ord_s(NF)\), by taking the
+commutator with the unramified generator whose eigenvalue difference is
+a unit. The relative exponent of the two rank-one lattices therefore
+runs through exactly \(1+\ord_s(NF)\) consecutive integers.
+This gives \(4\nu\) paths for \(p\ne N\) and \(\nu\) for \(p=N\),
+where \(\nu=\prod_{\epsilon_s=1}(1+e_s)\).
+
+For \(p\ne N\) with both columns inert, identify the first local
+ring with \(\mathcal O_L\) for an unramified quadratic field \(L\).
+In \(\mathcal O_p=\mathcal O_L+\mathcal O_L\Pi\), with
+\(\Pi^2=p,\ \Pi a=\bar a\Pi\), write the second generator
+\(c+d\Pi\). Its commutator with the first generator satisfies \(\ord_p(J^2)=1+2\ord_p(d)=e_p\).
+The two subrings agree modulo \(p^r\) precisely if \(p^r\mid d\).
+Containment suffices since each image is free of rank two.
+This accounts for \((e_p+1)/2\) levels including the bottom.
+If a column is ramified at an odd \(p\), squarefreeness of \(q_b\)
+gives \(e_p=1\). If \(p=2\) and \(F\) is even, then
+\((k/2)^2-q_b\equiv2\bmod4\), again giving just the bottom level.
+In the split algebra at \(N\) write
+\(M_2(\Z_N)=\mathcal O_L+\mathcal O_L\sigma\), where
+\(\sigma\) is conjugation, \(\sigma^2=1\). Now
+\(2\ord_N(d)=\ord_N(J^2)=1+e_N\), giving \((e_N+1)/2\)
+positive levels.
+
+Multiplication by the level weights gives precisely
+\(\nu(e_p+1)\log p/2\). A row with no such tower has zero derivative
+weight by Lemma~\ref{lem:rows}. Finally \(k/l\le T\ll X\) on the
+support of a disc product. There are finitely many such \(k\), and
+the count just proved bounds both the primes and levels for each.
+Lemma~\ref{lem:star} now gives the stated equality.
+\end{proof}
+
+\subsection{The good-prime intersection}
+We count the mixed finite contribution in one direction, on the
+bottom curve of discriminant \(5N\) in characteristic \(3\).
+The factor outside this curve is \(\log5/4\). We specify the diagonal
+on a fine cover and divide the intersection by the covering degree.
+At all other finite places the diagonal section will be made a unit
+in the marked pairing below.
+
+\begin{lemma}\label{lem:KR}
+With this convention the normalized horizontal intersection at
+\(3\), before the factor \(\log5/4\), is \(4\log3\) for \(C,D\)
+and zero for \(C,D'\).
+\end{lemma}
+\begin{proof}
+Use Keating--Roberts \cite[Thm.~3.2, (6.2), (7.15)]{KR} with
+\(N^+=1,\ N^-=5N\). The discriminants are coprime and fundamental,
+so their conductor and discriminant conditions (3.2)--(3.3) hold.
+Their auxiliary level may be \(59\cdot61\), prime to \(5N\) with
+both prime factors greater than \(mn/(4\cdot5N)\), as required by
+(2.2). Divide by their covering factor \(\eta(59\cdot61)\).
+An index \(j\) at \(3\) must satisfy
+\(j^2<mn,\ 4\cdot3\cdot5N\mid mn-j^2\).
+By Lemma~\ref{lem:rows} there are only \(j=\pm28\) for \(148,163\).
+
+For either sign the order generated as in the preceding proof has
+reduced discriminant \(3\cdot5N\). The norm criterion gives ramification
+at \(3,5,N,\infty\), since \(\chi_{163}\) is negative at all three
+finite primes and \(J^2=-3\cdot5N\). The order is therefore maximal.
+The weighted count of overorders in (7.15) of \cite{KR} equals one.
+An embedding into a maximal order of this discriminant is an
+isomorphism, leaving one type, and the number of isomorphisms is the
+order of its automorphism group, the denominator in that formula.
+Equivalently one can use the overorder product (7.23) there.
+The local exponents in (6.2) are \((0,0,1)\), since the two
+discriminants are coprime and \(3\) divides the reduced discriminant
+exactly once. The local length is \((1+1)/2=1\).
+There are two prime factors of \(5N\), so the outer factor is
+\(2^{2-1}=2\) per sign. The entry has coefficient \(+1\) in \(C,D\).
+Adding the two signs proves the assertion.
+\end{proof}
+
+The result times \(\log5/4\) equals the quadratic coefficient
+computed from \(B_{28}\). Interchanging \(3\) and \(5\) in this
+calculation gives the same weighted number. Adding the two readings
+would double the single mixed coefficient.
+
+\subsection{Arithmetic degree and the auxiliary Jacobians}
+The preceding construction uses the complex covers and one finite
+diagonal. We record exactly what is needed to put these data on
+metrized lines over number fields.
+
+\begin{hypothesis}[Models for the marked covers]\label{hyp:models}
+The marked covers, with their finite sets of selected points, are
+taken with algebraic models over number fields for which the full
+marked sums are stable under conjugation. At each embedding the
+complex uniformizations and the selected marks give the sets in
+Proposition~\ref{prop:orbits}. On the bottom curve of discriminant
+\(5N\) the diagonal at \(3\) is taken on the fine cover of
+Lemma~\ref{lem:KR}, with every lift included and the degree divided
+out. On the remaining finite fibres use the unit lattice for the
+canonical diagonal section at each disjoint pair.
+\end{hypothesis}
+
+On a marked auxiliary curve \(Y\), take the line
+\(\mathcal O(\Delta_Y)|_{(z,w)}\) for a disjoint pair of CM points
+and its canonical section \(s_\Delta\). Let \(K_0\) be a number field
+splitting the points. Use the finite lattices just specified. At infinity assign minus the logarithm of the
+norm to be the integrated star product \eqref{eq:star} for the pair.
+The normalized degree of this metrized line is
+\begin{equation}\label{eq:line}
+ \frac1{[K_0:\Q]}
+ \left(\sum_{\mathfrak p}\ord_{\mathfrak p}(s_\Delta)
+                       \log\#\kappa(\mathfrak p)
+       -\sum_{\iota:K_0\hookrightarrow\C}\log\|s_\Delta\|_\iota\right).
+\end{equation}
+A change of rational section multiplies it by an element of \(K_0^\times\).
+The product formula cancels the change in \eqref{eq:line}.
+Extension of the splitting field multiplies the unnormalized numerator
+and the denominator by the same degree. Thus the sum over full Galois
+orbits gives a global pairing with the specified markings and lattices.
+
+For the fine cover convention one takes all pairs of lifts and
+divides by the degree. For each lift of the first endpoint a given
+path reaches a unique lift of the second, so this leaves the sum of
+the periodized kernels unchanged.
+
+\begin{proposition}\label{prop:model}
+Under Hypothesis~\ref{hyp:models} the weighted sum of \eqref{eq:line}
+equals \(\mathcal J_X\) on the two pairs. On a compact auxiliary
+curve of positive genus the contribution may be expressed using
+global Jacobian heights, vertical terms and metric corrections.
+\end{proposition}
+\begin{proof}
+The archimedean sum equals \(G_X^*\) by Proposition~\ref{prop:orbits}.
+Lemma~\ref{lem:KR} gives the finite term of \eqref{eq:finite}.
+All other finite terms are zero by the choice of lattices. This proves
+the first assertion. For the Jacobian calculation one can work over
+the field of definition of the divisors, taking the normalized sum
+over its places in \eqref{eq:FH}, or with rational traces over \(\Q\).
+
+Write \(V_Y\) for the hyperbolic area and let \(G_Y^0\)
+be the probability-normalized Green kernel with zero area mean.
+Denote the periodized disc by \(K_{T,Y}\). With the circle measure
+pushed to the quotient,
+\begin{equation}\label{eq:discFH}
+ K_{T,Y}(z,w)=G_Y^0(z,w)-
+       \int G_Y^0(z,u)\,d\sigma_{w,T}(u)
+       +\frac{2\pi}{V_Y}\log\frac{T+1}{2}.
+\end{equation}
+The Laplacians in \(z\) coincide and the mass calculation following
+Lemma~\ref{lem:star} fixes the constant. Average \eqref{eq:discFH}
+over the random \(T\) of that lemma. For divisors \(U,V\) of degrees
+\(d,e\) choose degree-one rational divisors \(E_0,F_0\) with rational
+coefficients and disjoint supports avoiding the inputs. Such divisors
+are obtained by dividing distinct closed points by their degrees.
+Apply \eqref{eq:FH} to \(U^0=U-dE_0,\ V^0=V-eF_0\). Expansion gives
+\begin{align*}
+ G_Y^0(U,V)={}&-h_{2\Theta}([U^0],[V^0])
+             -\sum_p I_p(U^0,V^0)\log p\\
+ &+dG_Y^0(E_0,V)+eG_Y^0(U,F_0)-deG_Y^0(E_0,F_0).
+\end{align*}
+This proves the asserted description, including the corrections for
+nonzero degrees. The dummy divisors cancel in the combined expression.
+\end{proof}
+
+This interpretation retains the specified finite lattices. A
+different choice at a bad fibre could change the pairing. In
+particular, one cannot discard the circle term in \eqref{eq:discFH}
+or sum the separate Jacobian heights over the towers before taking
+the common cutoff. The next sections compute the limit of the
+marked scalar directly.
+
+\section{From local factors to geodesic angles}\label{sec:angles}
+Throughout the CM calculation \(b\) denotes the discriminant product,
+independent of the imaginary period of Section~\ref{sec:torus}.
+We retain \(b=mn\), \(l=\sqrt b\) and the sign convention
+\(F=(k^2-b)/(4N)\). A binary form \([A,B,C_0]\) means
+\(AX^2+BXY+C_0Y^2\). For discriminant \(b\), put
+\(u(Q)=-\chi_n(j)\) for any integer \(j\) represented by \(Q\)
+and prime to \(n\). Indeed \(n\) is prime, \(n\equiv3\bmod4\),
+and \(\chi_n(j)=(\frac jn)\). Modulo \(n\) the form is a nonzero
+multiple of a square. Thus \(u\) is well defined, invariant under
+integral changes of variables, and \(u(-Q)=-u(Q)\).
+
+\begin{lemma}[Complementary divisors]\label{lem:complement}
+For \(d\mid |F|\), put \(Q_d=[Nd,k,F/d]\). Then
+\[
+ u(Q_d)=\epsilon(d),\qquad \epsilon(M)=-\operatorname{sgn}F .
+\]
+Define \(f_0(t)=2\arctan(t)/\pi\) on the real line and
+\(f_{j+1}(t)=\int_0^t f_j(x)\,dx/x\) for \(j=0,1\). Set
+\[
+ H_d(k)=f_2\left(\frac{k+l}{2d\sqrt N}\right)-
+         f_2\left(\frac{k-l}{2d\sqrt N}\right).
+\]
+Then the following identity holds row by row.
+\begin{equation}\label{eq:row}
+ \sum_{d\mid M}u(Q_d)H_d(k)=
+ \begin{cases}
+  \mathcal Q(k/l)[s]B_k(s),&F>0,\\
+  [s^2]B_k(s)+B_k(0)(\pi^2/8+\tfrac12\atanh^2(k/l)),&F<0 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+When \(n\nmid d\), evaluate on \(Nd\) and use \(\chi_n(N)=-1\).
+When \(n\mid d\), necessarily \(n\mid k\) and \(\ord_n F=1\).
+Writing \(d=nd_0\) gives \(F/d\equiv-m/(4Nd_0)\bmod n\).
+Evaluation on this coefficient gives \(\chi_m(n)\chi_n(d_0)\),
+as claimed. Evaluation on the last coefficient \(F/M=\pm1\)
+for \(d=M\) proves the sign assertion.
+
+For positive \(x\),
+\[
+ f_2(x)+f_2(1/x)=\tfrac12\log^2 x+\pi^2/8 .
+\]
+Twice differentiating in \(\log x\) gives \(1\), and the expression
+is even. At \(1\) the arctangent series gives
+\(2f_2(1)=4\sum_{j\ge0}(-1)^j/(\pi(2j+1)^3)=\pi^2/8\)
+by the Fourier sine series of \(t(\pi-t)\) at \(\pi/2\).
+The logarithms of the two absolute arguments in \(H_d\) are
+\(x_d\pm t\), with \(x_d=\log(\sqrt M/d)\) and
+\(t=\mathcal Q(k/l)\) or \(\atanh(k/l)\) according to the sign of \(F\).
+Replacing \(d\) by \(M/d\) negates \(x_d\). For \(F>0\) half the
+difference of the two \(H\)'s is \(x_dt\). For \(F<0\) use oddness
+of \(f_2\), so half the sum is
+\(x_d^2/2+t^2/2+\pi^2/8\).
+Multiplying by \(\epsilon(d)\) and summing proves \eqref{eq:row}.
+\end{proof}
+
+For \(Q=[A,B,C_0]\) with \(A>0\) and roots \(\beta<\alpha\), define
+\[
+ \theta_Q(z)=\int_\beta^\alpha \frac{\Im z}{|z-t|^2}\,dt .
+\]
+This is the Euclidean angle subtended by the endpoints of the
+geodesic of \(Q\), as seen from \(z\). Figure~\ref{fig:star} shows
+both this angle and the turning angle in the star product.
+
+\begin{figure}[htbp]
+\centering
+\StarGeometry
+\caption{On the left the two hyperbolic steps \(z\to v\to h\)
+satisfy \(\cosh d(z,v)=5/4\) and \(\cosh d(v,h)=3/2\).
+The exterior angle has
+\(\cos\theta=1/\sqrt5\), giving \(\cosh d(z,h)=9/4\) in
+\eqref{eq:disc}. On the right the dashed sight lines bound the
+angle \(\theta_Q(z)\) for the geodesic with endpoints \(\beta,\alpha\).}
+\label{fig:star}
+\end{figure}
+
+For all real \(k\) write
+\[
+ D_d(k,w)=f_0\left(\frac{(k+l)e^{-w}}{2d\sqrt N}\right)
+           -f_0\left(\frac{(k-l)e^{-w}}{2d\sqrt N}\right).
+\]
+For integral rows this equals \(2\theta_{Q_d}(ie^w/\sqrt N)/\pi\),
+since the endpoints are \((-k\pm l)/(2Nd)\) and the Poisson kernel
+at a purely imaginary point has an arctangent primitive.
+Moreover
+\begin{equation}\label{eq:primitive}
+ H_d(k)=\int_0^\infty w D_d(k,w)\,dw
+       =\int_{r,s\ge0} D_d(k,r+s)\,dr\,ds .
+\end{equation}
+This follows by integrating \(f_0(xe^{-w})\) twice. It explains why
+a first logarithmic moment appears in an order-two formula.
+
+\subsection{A common hard cutoff}
+For \(V=D,D'\) put \(\alpha_{mn}=C_m V_n\), the product of signed
+coefficients. Use the same \(X\) for all pairs and put
+\[
+ S_V(X)=\sum_{m,n}\alpha_{mn}
+ \sum_{\substack{k>0,\ 2k\le Xe^{t_m+t_n}\\F\in\Z}}
+       \sum_{d\mid M}u(Q_d)H_d(k).
+\]
+We extend this function by zero at \(X=0\). All constants implicit
+in estimates below may depend on the eight fixed discriminant pairs.
+
+\begin{lemma}\label{lem:transfer}
+If \(S_V(X)\) has a finite limit, then \(\mathcal J_X(C,V)\) has
+the same limit.
+\end{lemma}
+\begin{proof}
+For one pair put \(c=e^{\lambda_m+\lambda_n}/2\) and \(t=k/l>1\).
+The hard cutoff is \(t\le cX\). Replace the summand
+\(\mathcal Q(t)\) by \([\mathcal Q(t)-\mathcal Q(cX)]_+\) when
+\(cX>1\), and by zero otherwise. For \(t\le cX\), integration of
+the hard cutoff at \(Xv\) over \(0<v<1\) instead gives
+\(\mathcal Q(t)(1-t/(cX))\).
+Since \(t\) belongs to a discrete set separated from \(1\),
+\(t\mathcal Q(t)=1+O(t^{-2})\). The weights are
+\(O_\eta(k^\eta)\) for every \(\eta>0\) by the divisor bound.
+The summed error is \(O(X^{-1})\) for \(0<\eta<1\).
+The finitely many negative rows are eventually constant, and their
+averaged cutoff differs by \(O(X^{-1})\). Denote the resulting sum
+with one disc threshold and the full negative rows by \(G(X)\).
+Thus \(G(X)=\int_0^1 S_V(Xv)\,dv+o(1)\).
+
+In Lemma~\ref{lem:star} the actual threshold is
+\(T=cXu_0v_0\beta+O(1)\), where \(\beta=(1+\cos\theta)/2\).
+For one column pair the sum as a function of threshold \(t\)
+is continuous and piecewise differentiable, with derivative bounded by
+\(O_\eta((1+t)^{-1+\eta})\). Indeed at most \(O(t)\) terms occur
+and \(\mathcal Q'(t)=-1/(t^2-1)\), with a gap at \(1\).
+The expected error made by removing \(O(1)\) from the threshold is
+\(o(1)\) by bounded convergence, since \(\beta>0\) almost surely.
+Use a single copy of the random variables for all terms by linearity
+of expectation. It follows that
+\(\mathcal J_X(C,V)=\mathbf E G(Xu_0v_0\beta)+o(1)\).
+A locally bounded function with a finite limit is bounded here also
+near zero. Bounded convergence proves the assertion.
+\end{proof}
+
+\section{The common limit}\label{sec:limit}
+This section justifies a change of summation order. The obstruction is
+the horizontal mean of a family of angles. The choice of metrics in
+\eqref{eq:scale} gives two vanishing moments of that mean.
+
+\subsection{Roots of a fixed discriminant}
+Put
+\[
+ \mathcal R_d=\{k\bmod 2Nd:k^2\equiv b\bmod 4Nd\},\qquad
+ c_{mn}(d)=\tfrac12\sum_{k\in\mathcal R_d}u(Q_d).
+\]
+Here and below \(Q_d=Q_d(k)\). The weight is unchanged by a translation
+\(k\mapsto k+2Nd\), which corresponds to an integral substitution.
+
+\begin{lemma}\label{lem:roots}
+For \(\Re s>1\) one has
+\begin{equation}\label{eq:Dir}
+ C_{mn}(s)=\sum_{d\ge1}\frac{c_{mn}(d)}{d^s}
+ =\frac{L(s,\chi_m)L(s,\chi_n)}{\zeta(2s)(1-N^{-s})}.
+\end{equation}
+Moreover \(\sum_{d\le Z}c_{mn}(d)\ll\sqrt Z\log(2Z)\).
+\end{lemma}
+\begin{proof}
+The roots are precisely the square roots of \(q_b\) modulo \(Nd\)
+via \(k=2j\). At \(N\) there are two choices, each lifting uniquely.
+By Lemma~\ref{lem:complement} both have weight \((-1)^{\ord_N d}\)
+at this prime. Write \(x=p^{-s}\). Away from \(bN\) there are two
+roots at every positive exponent if \(\chi_m(p)=\chi_n(p)\), and
+none otherwise. The local series in both cases is
+\((1-x^2)/((1-\chi_m(p)x)(1-\chi_n(p)x))\).
+At a prime of \(b\) there is one root at exponent one and none at
+higher exponents. At \(2\) this follows from \(q_b\bmod 4\).
+The surviving sign is the unramified character, giving the same
+factor. At \(N\) the factor is \(1/(1+x)\) after division by two,
+as in \eqref{eq:Dir}. For the bound, cut the convolution of the
+two characters at the hyperbola \(uv=Z\). In the two rectangles
+\(u\le\sqrt Z\) or \(v\le\sqrt Z\), summing first in the other
+variable costs \(O(1)\) by periodicity. The overlap costs \(O(1)\).
+Convolving with the square-supported M\"obius coefficients costs a
+factor \(\sum_{r\le\sqrt Z}1/r\), and the powers of \(N\) cost
+at most \(\sum_{j\ge0}N^{-j/2}\).
+\end{proof}
+
+\needspace{8\baselineskip}
+\begin{lemma}[Distribution of translates]\label{lem:discrep}
+The number of roots for \(Z<d\le 2Z\) is \(O(Z)\). For an interval
+\(I\subset(Z,2Z]\), a function \(g\) of bounded variation on
+\(\R/\Z\), and weights \(\xi=u(Q_d)\) or \(1\), we have
+\begin{equation}\label{eq:ET}
+ \left|\sum_{d\in I}\sum_{k\in\mathcal R_d}\xi
+ \left(g\left(\frac{k}{2Nd}\right)-\int_0^1g(x)\,dx\right)\right|
+ \ll_\varepsilon \operatorname{Var}(g) Z^{3/4+\varepsilon}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The discriminant \(b\) is fundamental and positive. By reduction of
+indefinite binary forms there are finitely many proper classes, with
+automorphism groups generated modulo sign by a Pell unit. Fix one
+representative \(Q_*\) in each class. Its weight is constant.
+In a change of basis the first column \((x,y)^t\) is primitive and
+\(Q_*(x,y)=Nd\). Completions differ by a translation, giving exactly
+one root class for each first column modulo the automorphism group.
+
+Factor \(Q_*\) over \(\R\). Choose a branch by sign and a half-open
+fundamental interval for the ratio of the linear factors under the
+unit. Both factors are then comparable to \(\sqrt Z\) in absolute
+value. This gives \(O(Z)\) columns. On finitely many sectors a fixed
+unimodular coordinate change gives \(x\asymp\sqrt Z\),
+\(|y|\ll\sqrt Z\). At fixed \(x\) the sector and the two quadratic
+inequalities for \(I\) give a bounded number of intervals, together
+with residue conditions modulo \(N\) and \((x,y)=1\).
+
+For a second column \((s,t)^t=(s/x)(x,y)^t+(0,1/x)^t\) we have
+\[
+ \frac{k}{2Nd}=\frac{s}{x}+O(Z^{-1}),\qquad
+ s\equiv-\bar y\bmod x,\quad y\bar y\equiv1\bmod x .
+\]
+The replacement costs \(O(h)\) over all columns at frequency \(h\).
+Split the intervals into pieces of length at most \(x\), and expand
+the residue restrictions in the finitely many characters
+\(\exp(2\pi i j y/N)\). For each piece the normalized Fourier
+coefficients modulo \(x\) of this exponential times the interval
+indicator have absolute sum \(O_N(\log(2x))\). Indeed the geometric
+sum at frequency \(r\) is bounded after division by \(x\) by
+\(\min(1,(2x\|j/N-r/x\|)^{-1})\), with \(\|\cdot\|\) distance to
+\(\Z\). Completion and the Weil bound for Kloosterman sums
+\cite[Ch.~11]{IK} give \(O_\varepsilon(x^{1/2+\varepsilon}
+(h,x)^{1/2})\) at fixed \(x\). As
+\[
+ \sum_{x\le c\sqrt Z}(h,x)^{1/2}
+ \le\sum_{r\mid h}\sqrt r\,\lfloor c\sqrt Z/r\rfloor
+ \le c\sqrt Z\,\tau(h),
+\]
+the sum at \(1\le h\le Z^{1/4}\) is
+\(O_\varepsilon(Z^{3/4+\varepsilon}+h)\), absorbing divisor bounds.
+Apply the Erd\H os--Tur\'an inequality \cite[Ch.~2]{KN} up to
+\(\lfloor Z^{1/4}\rfloor\) in each class and integrate by parts.
+The interval bound also controls endpoints by one-sided limits.
+This proves \eqref{eq:ET} for both choices of weight.
+\end{proof}
+
+\subsection{Subtracting the mean before taking the limit}
+Define the harmonic functions
+\begin{align}
+ \mathcal H_{mn}(z)&=\frac1\pi\sum_{d\ge1}
+ \sum_{k\in\mathcal R_d}u(Q_d)
+ \left(\sum_{j\in\Z}\theta_{Q_d}(z+j)-\frac{\pi l}{Nd}\right),
+ \label{eq:angles}\\
+ \mathcal H_{CV}(z)&=\sum_{m,n}\alpha_{mn}\mathcal H_{mn}(z).
+ \notag
+\end{align}
+The subtracted term is the integral of the angle over a horizontal
+line. Indeed the Poisson kernel integrates to \(\pi\), and the root
+interval has length \(l/(Nd)\). On \(\Im z\ge y_0>0\) the periodic
+Poisson kernel minus its mean has Fourier coefficients
+\(\pi e^{-2\pi|j|\Im z}\) for \(j\ne0\). Integrate it on the root
+interval by the midpoint rule. The error is
+\(O_{y_0}(d^{-3}e^{-2\pi\Im z})\), also for any fixed number of
+derivatives. Estimate the midpoint term by \eqref{eq:ET} and partial
+summation of \(1/d\). A dyadic block, or any subinterval of it, is
+\(O_{y_0,\varepsilon}(Z^{-1/4+\varepsilon}e^{-2\pi\Im z})\).
+This proves local uniform convergence with derivatives and decay
+at infinity.
+
+For each \((m,n)\) let \(Y=Xe^{t_m+t_n}\). Extend \(k\) to both
+signs and divide by two in \(S_V(X)\). There is no zero root at
+level \(N\), and the two summands agree by evenness. For each residue
+class subtract the continuous integral over the same range
+\([-Y/2,Y/2]\), with density \(1/(2Nd)\). Call the sum of the integrals
+with the original weights \(M_V(X)\).
+
+\begin{lemma}\label{lem:endpoints}
+We have
+\[
+ \lim_{X\to\infty}\bigl(S_V(X)-M_V(X)\bigr)
+ =\int_0^\infty w\,\mathcal H_{CV}(ie^w/\sqrt N)\,dw .
+\]
+\end{lemma}
+\begin{proof}
+Put \(L_d=Y/(4Nd)\), \(g_d(x)=d\int_0^\infty wD_d(2Ndx,w)\,dw\)
+and
+\[
+ P_Lg(\rho)=\sum_{|j+\rho|\le L}g(j+\rho)-\int_{-L}^L g(x)\,dx .
+\]
+The difference per residue is \(P_{L_d}g_d(k/(2Nd))/(2d)\)
+before weighting. The fundamental theorem of calculus gives
+\[
+ g_d(x)=\int_0^\infty w\int_{-l}^l\frac{e^{-w}}{2\sqrt N}
+ f'_0\left(e^{-w}\left(\sqrt N x+\frac{v}{2d\sqrt N}\right)\right)
+ \,dv\,dw .
+\]
+Let \(g\) be the same integral with the shift \(v/(2d\sqrt N)\)
+omitted. For \(j=0,1\) one has
+\[
+ |g^{(j)}(x)|+d|(g_d-g)^{(j)}(x)|
+ \ll \frac{\log(2+|x|)}{(1+|x|)^{1+j}}.
+\]
+Indeed \(f'_0(t)=2/(\pi(1+t^2))\) and its next two derivatives are
+\(O((1+|t|)^{-3})\) and \(O((1+|t|)^{-4})\). For large \(|x|\)
+split at \(w=\log(2+|x|)\). Before the split the integrand for
+\(g^{(j)}\) is \(O(w e^w/|x|^{2+j})\), afterwards it is
+\(O(w e^{-(1+j)w})\). One extra derivative bounds the shift error.
+Bounded \(x\) follows directly.
+
+For an integrable truncation the variation of its periodization is
+bounded by its variation on the line, including both jumps. After
+subtracting the mean this also bounds the supremum. Thus \(P_\infty g\)
+exists by a uniform Cauchy estimate, and the supremum and variation
+of \(P_\infty g-P_Lg\) are \(O(\log(2+L)/(1+L))\).
+For \(g_d-g\) there is an extra \(1/d\), costing \(O(Z^{-1})\) per
+dyadic block with either cutoff. The full block with \(P_\infty g\)
+is \(O_\varepsilon(Z^{-1/4+\varepsilon})\) by \eqref{eq:ET}.
+
+It remains to control the varying endpoint uniformly in \(X\).
+Set \(L=Y/(4NZ)\). If \(L>Z^{1/8}\) the direct tail bound above
+costs \(O(Z^{-1/8}\log(2Z))\) on the block. Otherwise cut it into
+\(J=\lceil Z^{3/16}\rceil\) equal intervals. Freeze \(L_d\) at the
+left endpoint in each. The frozen tails have mean zero and uniformly
+bounded variation, so their sum costs
+\(O_\varepsilon(JZ^{-1/4+\varepsilon})\) by \eqref{eq:ET} and partial
+summation. Moving the endpoint back changes the continuous mean by
+\(O(L/J)\) per root before the factor \(1/(2d)\). In the discrete
+sum only residues in two arcs of length \(O(L/J)\) can be affected.
+Use \eqref{eq:ET} with weight one on each interval. Its main term
+is the actual number of roots there times the length of the arcs.
+The total additional cost is \(O_\varepsilon(L/J+JZ^{-1/4+\varepsilon})\).
+These bounds are summable over dyadic \(Z\) for \(\varepsilon<1/16\).
+On each fixed block the tail tends to zero.
+
+Finally, at fixed \(w\) the variation on the line of
+\(dD_d(2Nd\,\cdot,w)\) is \(O(e^{-w})\) by the same integral formula.
+Hence for each fixed \(d\) the limit of the centered periodization
+may pass through the \(w\)-integral. Now use the block bound following
+\eqref{eq:angles} to sum the resulting integrals. The factor \(1/2\)
+from the two signs cancels the \(2\) in \(D_d=2\theta_{Q_d}/\pi\).
+\end{proof}
+
+\subsection{The two vanishing moments}
+\begin{lemma}\label{lem:meanvanishes}
+For \(V=D,D'\) one has \(M_V(X)\longrightarrow0\).
+\end{lemma}
+\begin{proof}
+By oddness of \(f_0\), at fixed \(w\) the continuous term for \(d\)
+and one pair equals
+\[
+ \frac{c_{mn}(d)}{2Nd}\,2\int_{Y/2-l}^{Y/2+l}
+       f_0\left(\frac{k e^{-w}}{2d\sqrt N}\right)\,dk .
+\]
+For fixed \(X\) the summand is \(O_X(|c_{mn}(d)|e^{-w}/d^2)\).
+Thus the series is absolutely integrable with weight \(w\).
+Replacing the integrand by its midpoint value gives, after summation,
+\[
+ B_0(e^w/X),\qquad
+ B_0(v)=\sum_{m,n}\alpha_{mn}\frac{2l}{N}
+       \sum_{d\ge1}\frac{c_{mn}(d)}d
+           f_0\left(\frac{e^{t_m+t_n}}{4d\sqrt N\,v}\right).
+\]
+For \(Y>4l\) the derivative in \(k\) is
+\(O((e^{-w}/d)/(1+(Xe^{-w}/d)^2))\).
+Its integral against \(w\,dw\) is
+\(O(\log(2+X/d)/(X+d))\), by splitting at \(\max(0,\log(X/d))\).
+Multiplying by \(|c_{mn}(d)|/d\) and summing in dyadic blocks costs
+\(O(X^{-1}\log^2(2X))\).
+
+Write \(\mathfrak m=(N-1)/12\). Dirichlet's class number formula
+\(L(1,\chi_m)=\pi h_m/\sqrt m\) and \eqref{eq:Dir} give
+\[
+ \frac{2l}{N} C_{mn}(1)=\frac{h_mh_n}{\mathfrak m}.
+\]
+In the order \(148,88,163,43,23,107\) the class numbers are
+\(2,2,1,1,3,3\). To check this, enumerate reduced forms
+\([a_0,b_0,c_0]\) with \(|b_0|\le a_0\le c_0\),
+\(a_0\le\sqrt{m/3}\), taking \(b_0\ge0\) on either boundary.
+Each has one principal form. The additional forms are
+\([2,2,19]\) for \(148\), \([2,0,11]\) for \(88\),
+\([2,\pm1,3]\) for \(23\), and \([3,\pm1,9]\) for \(107\).
+Thus both degree sums vanish. For small \(v\) remove the resulting
+constant from \(B_0(v)\) using \(f_0(x)+f_0(1/x)=1\) for \(x>0\).
+Partial summation with Lemma~\ref{lem:roots} gives
+\(B_0(v)\ll\sqrt v\log(2/v)\). In detail the remaining weight
+\(f_0(cdv)/d\), for a fixed \(c>0\), is decreasing and
+\(O(\min(v,1/d))\), so one can sum on either side of \(d=1/v\).
+At infinity \(B_0(v)=O(1/v)\).
+
+Define
+\[
+ R_m(s)=h_m e^{st_m}\frac{L(1+s,\chi_m)}{L(1,\chi_m)},\qquad
+ E_0(s)=\frac{(4\sqrt N)^{-s}\zeta(2)(1-N^{-1})}
+              {\zeta(2+2s)(1-N^{-1-s})}.
+\]
+For \(0<\Re s<1\), absolute convergence and \eqref{eq:Dir} give
+\begin{equation}\label{eq:MT}
+ \int_0^\infty B_0(v)v^s\,\frac{dv}{v}
+ =\frac{E_0(s)}{\mathfrak m s\cos(\pi s/2)}
+     \left(\sum_m C_m R_m(s)\right)\left(\sum_n V_n R_n(s)\right).
+\end{equation}
+Indeed, integration by parts reduces
+\(\int_0^\infty f_0(x)x^{-s-1}dx\) to the beta integral of
+\(2x^{-s}/(\pi s(1+x^2))\).
+
+For the normalization of \eqref{eq:scale} use the Eisenstein series
+\(\mathcal E(\tau,s)=\tfrac12\sum_{(c,d)=1}
+ (\Im\tau)^s/|c\tau+d|^{2s}\). Summing over the ideal classes gives
+\[
+ \sum_{\operatorname{disc}(\tau)=-m}\mathcal E(\tau,s)
+ =(\sqrt m/2)^s\zeta(s)L(s,\chi_m)/\zeta(2s).
+\]
+Indeed, for a lattice \(\mathfrak a=\omega_1(\Z+\Z\tau)\) its
+covolume is \(\sqrt m\,\mathrm N\mathfrak a/2\). The vectors
+\(\alpha\ne0\) up to sign give the ideals
+\((\alpha)\mathfrak a^{-1}\) in the inverse class. Removing integral
+common factors divides the series by \(\zeta(2s)\).
+By the first Kronecker limit formula \cite[(1.1)]{Kron}, the ratio of
+the constant term to the residue of the left side at \(1\) is
+\(2\gamma-2\log 2-2\zeta'(2)/\zeta(2)-\lambda_m\), with \(\gamma\)
+Euler's constant. Comparing the right side gives
+\[
+ t_m=\gamma-\log2-L'(1,\chi_m)/L(1,\chi_m).
+\]
+In particular \(R_m'(0)=(\gamma-\log2)h_m\). Both parenthesized
+factors in \eqref{eq:MT} vanish to order at least two at zero.
+The endpoint estimates justify differentiation there. In particular
+\[
+ \int_{\R} B_0(e^u)\,du=\int_\R u B_0(e^u)\,du=0 .
+\]
+Putting \(u=w-\log X\), extend the lower limit \(-\log X\) to
+\(-\infty\) in the integral of \((u+\log X)B_0(e^u)\). The error is
+\(O(X^{-1/2}\log(2X))\) and the extended integral is zero.
+Together with the midpoint error this proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+For each of the two pairs the common limit exists, is independent of
+the smoothing density in Section~\ref{sec:star}, and equals
+\begin{equation}\label{eq:limit}
+ \mathcal J(C,V)=\int_0^\infty w\,\mathcal H_{CV}(ie^w/\sqrt N)\,dw .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{lem:endpoints} and \ref{lem:meanvanishes} give the limit
+of \(S_V(X)\). Lemma~\ref{lem:transfer} identifies it with the
+two-disc limit. The right side contains no smoothing density.
+\end{proof}
+
+\section{The periods of the angular differential}\label{sec:periods}
+Let \(\Gamma=\Gamma_0(N)\). A rational endpoint is represented by a
+primitive column. The sign of the value of a form at that column is
+independent of sign, and never zero. For rational cusps \(p,q\),
+including infinity, define
+\begin{equation}\label{eq:ms}
+ m_{mn}\{p,q\}=\frac14
+ \sum_{\substack{\operatorname{disc}Q=b\\N\mid A}}
+ u(Q)\bigl(\operatorname{sgn} Q(q)-\operatorname{sgn} Q(p)\bigr),
+ \quad Q=[A,B,C_0].
+\end{equation}
+This sum includes both \(Q\) and \(-Q\). It is additive in paths and
+\(\Gamma\)-invariant. Finiteness follows by dividing a rational path
+into Farey edges. On pulling an edge back to \(0\to\infty\), a sign
+change requires leading and last coefficients of opposite signs.
+Hence \(|B|<\sqrt b\) and only finitely many factorizations occur.
+
+\begin{lemma}\label{lem:harmonic}
+The differential \(d\mathcal H_{mn}\) descends to a real harmonic
+differential on \(X_0(N)\). Its period from \(z\) to \(\gamma z\)
+for \(\gamma\in\Gamma\) is \(-m_{mn}\{\infty,\gamma\infty\}\).
+\end{lemma}
+\begin{proof}
+To justify a change of basis in the angular sum, first take
+\(0<\sigma\le1/2\) and put
+\[
+ T_\sigma(z)=
+ \sum_{\substack{\operatorname{disc}Q=b\\A>0,\ N\mid A}}
+ u(Q) I_\sigma(\theta_Q(z)),\qquad
+ I_\sigma(t)=\int_0^t\sin^\sigma r\,dr .
+\]
+A translation family on a compact subset is \(O(A^{-1-\sigma})\).
+For clarity, write \(P_z(x)=\Im z/|z+x|^2\). Its contribution without
+the sign is
+\[
+ \frac{(l/A)^{1+\sigma}}{1+\sigma}
+ \sum_{j\in\Z}P_z(j+B/(2A))^{1+\sigma}+O(A^{-3-\sigma})
+\]
+uniformly for \(0\le\sigma\le1/2\), also after one derivative in
+\(z\). This follows from symmetric integration over length \(l/A\)
+and \(\sin t/t=1+O(t^2)\). On compact sets the needed derivatives
+of the kernel are bounded by a constant times the kernel, so the
+relative error is \(O(A^{-2})\) for large \(A\).
+Lemma~\ref{lem:discrep} gives absolute convergence for \(\sigma>0\).
+For the limit subtract the horizontal mean of the displayed periodic
+sum. Its variation is bounded uniformly on compacts. The centered
+dyadic blocks are \(O_\varepsilon(Z^{-1/4+\varepsilon})\) by
+\eqref{eq:ET}, while the means are \(O(Z^{-1/2}\log(2Z))\)
+by Lemma~\ref{lem:roots} and partial summation. Thus as
+\(\sigma\downarrow0\), \(T_\sigma/\pi\) tends locally in \(C^1\)
+to \(\mathcal H_{mn}\) plus a constant.
+
+Under \(Q\mapsto Q\circ\gamma\) the leading sign changes precisely
+when \(Q(\gamma\infty)<0\) for \(A>0\). Then replace the transformed
+form by its negative. The character changes sign and the angle is
+supplemented, by invariance of harmonic measure of boundary arcs.
+Since \(I_\sigma(\pi-t)=I_\sigma(\pi)-I_\sigma(t)\), each such
+form contributes \(u(Q)I_\sigma(\pi)\) to
+\(T_\sigma(\gamma z)-T_\sigma(z)\). There are only finitely many
+such forms, and \(I_0(\pi)=\pi\). This gives the stated period
+with the sign of \eqref{eq:ms}.
+
+The decay following \eqref{eq:angles} gives a harmonic extension of
+the primitive at infinity by removability. The Fricke substitution
+\(z\mapsto-1/(Nz)\) acts on forms by \([NC_0,-B,A/N]\).
+Modulo \(n\) the transformed form is \(1/N\) times the original
+under an invertible substitution, so the character is multiplied by
+\(\chi_n(N)=-1\). The same supplement argument shows the differential
+is anti-invariant under Fricke. This gives smooth extension also
+at zero. These are all cusps since \(N\) is prime. At elliptic points
+an invariant local harmonic differential descends by taking a local
+primitive and averaging it over the finite stabilizer.
+\end{proof}
+
+\subsection{A finite calculation on the Manin edges}
+Index the edges \(g0\to g\infty\), \(g\in\mathrm{SL}_2(\Z)\), by
+the projective bottom row \((c,d)\in\mathbb P^1(\mathbf F_N)\).
+Denote the vector of \eqref{eq:ms} by \(m_{mn}(c,d)\). Set
+\[
+ \Delta m_n=m_{148,n}-m_{88,n},\qquad v=-\Delta m_{23}.
+\]
+We use the usual path action of \(T_\ell\) for \(\ell\nmid N\),
+given by the matrices below. The finite proof includes the details
+needed to reproduce the calculation.
+
+\begin{lemma}\label{lem:edges}
+In column order \(163,43,23,107\) the four differences are
+\[
+ (\Delta m_{163},\Delta m_{43},\Delta m_{23},\Delta m_{107})
+ =(-8v,3v,-v,0),\quad v(7,1)=1,\quad v(0,1)=v(1,0)=0 .
+\]
+The real solution space of the following equations is \(\R v\).
+\begin{align*}
+ x(c,d)+x(d,-c)&=0,\\
+ x(c,d)+x(d,-c-d)+x(-c-d,c)&=0,\\
+ x(-c,d)-x(c,d)&=0,\\
+ (T_2+2)x&=0,\qquad (T_7+5)x=0 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Pull a form back by \(g\) and choose its leading coefficient positive.
+It contributes only when its last coefficient is negative. The two
+signs of the form then cancel the denominator four in \eqref{eq:ms}
+together with the difference of signs. The original leading coefficient
+is its value at \((d,-c)\). Thus
+\begin{equation}\label{eq:edge}
+ m_{mn}(c,d)=
+ \sum_{\substack{r^2<q_b,\ A\mid(q_b-r^2),\ A>0\\
+        B=(r^2-q_b)/A,\ Ad^2-2rcd+Bc^2\equiv0\bmod N}}
+       -\left(\frac{j}{n}\right),\qquad
+ j=\begin{cases}A&n\nmid A,\\ B&n\mid A.\end{cases}
+\end{equation}
+Here the pulled-back form is \([A,2r,B]\). If \(n\mid A\) then
+\(n\mid r\), and \(n\nmid B\) by squarefreeness.
+
+For explicit integer arithmetic order the directions by
+\((0,1),(1,0),\ldots,(1,388)\). Start eight zero vectors and run
+\(r=-\lfloor\sqrt{q_b}\rfloor,\ldots,\lfloor\sqrt{q_b}\rfloor\).
+For each positive divisor \(A\) in \eqref{eq:edge} add the indicated
+sign to the following two entries, using \(j_0\) of Lemma~\ref{lem:rows}.
+\[
+ \begin{cases}
+ (1,(r+j_0)/A),\ (1,(r-j_0)/A)&N\nmid A,\\
+ (0,1),\ (1,B/(2r))&N\mid A .
+ \end{cases}
+\]
+All coordinates here are reduced modulo \(N\). This gives the table,
+with the count of forms followed by the number of nonzero entries.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ \(m\backslash n\)&\(163\)&\(43\)&\(23\)&\(107\)\\
+\midrule
+ 148 & \(1948,\ 320\)&\(740,\ 312\)&\(336,\ 204\)&\(808,\ 316\)\\
+ 88 & \(1272,\ 320\)&\(568,\ 284\)&\(248,\ 180\)&\(672,\ 316\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract the rows entrywise. At \((7,1)\) the differences are
+\((-8,3,-1,0)\), and at the first two entries they vanish.
+Summing \((\Delta m_n(c,d)-b_n v(c,d))^2\) over the directions
+for \(b_n=-8,3,-1,0\) gives \(0,0,0,0\), respectively.
+
+For the last two equation blocks take lifts \(g=I\) and
+\(\left(\begin{smallmatrix}0&-1\\1&j\end{smallmatrix}\right)\)
+in the same order. Form each Hecke row by summing the paths
+\(Mg0\to Mg\infty\) with
+\[
+ M=\begin{pmatrix}\ell&0\\0&1\end{pmatrix}
+ \quad\text{or}\quad
+ M=\begin{pmatrix}1&h\\0&\ell\end{pmatrix},\quad 0\le h<\ell .
+\]
+For a path subtract the expansion of the initial endpoint from that
+of the final endpoint, both based at infinity. To expand \(a/c\)
+take the ordinary Euclidean continued fraction with floor quotients,
+starting the convergents at \(p_{-1}/q_{-1}=1/0\).
+For each step append \(x(q_i,q_{i-1})\) if
+\(p_i q_{i-1}-p_{i-1}q_i=1\), and \(-x(q_{i-1},q_i)\) otherwise.
+Infinity itself has empty expansion. Normalize each direction by
+its first nonzero coordinate. Add \(-a_\ell x(c,d)\) to each row.
+
+Here is the elimination with columns ordered as above. In each block
+take directions in order and combine repeated coefficients. Apply
+each row to \(v\) over \(\Z\). For the rank reduce modulo the prime
+\(1000003\). While the first nonzero column has an earlier pivot,
+subtract the multiple of that pivot row that clears it. Store any
+surviving row divided by its leading entry at its new pivot.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Two terms & Three terms & Reflection & \(T_2+2\)& \(T_7+5\)\\
+\midrule
+Nonzero rows &390&390&388&390&390\\
+Nonzero evaluations on \(v\) &0&0&0&0&0\\
+Cumulative rank &196&325&357&389&389\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole missing pivot is \((1,384)\). A nonzero minor modulo the
+prime remains nonzero over \(\R\), while the integral solution \(v\)
+bounds the rank above by \(389\). This proves the lemma.
+\end{proof}
+
+\subsection{The primitive real period}
+\begin{lemma}\label{lem:primitive}
+Let \(\eta_E=2\pi i f_E(z)\,dz\). With the orientation used above,
+\[
+ \Re\int_{g0}^{g\infty}\eta_E=a\,v(c,d).
+\]
+\end{lemma}
+\begin{proof}
+The integrals are invariant under \(\Gamma\). Reversing an edge and
+adding the sides of an ideal triangle give the first two relations in
+Lemma~\ref{lem:edges}. Reflection \(z\mapsto-\bar z\) conjugates the
+primitive, giving the third relation on real parts. The Hecke matrices
+in that proof give the pullbacks of the weight-two differential,
+whose sums are \(a_\ell\eta_E\) for \(\ell=2,7\). These are the last
+two relations, by the counts of Section~\ref{sec:sign}. See also
+\cite[Ch.~II]{Cremona}. Thus the vector is \(t v\) for some real \(t\).
+
+To determine the lattice, we first show that \(E\) is the optimal
+curve of its isogeny class. A rational isogeny of prime degree \(\ell\)
+would give a Frobenius-stable line modulo \(\ell\) for every good
+\(p\ne\ell\). Degree two is excluded by Lemma~\ref{lem:sel}. For all
+odd possibilities from \cite[Thm.~1]{Mazur} the following primes give
+nonsquares \(a_p^2-4p\bmod\ell\).
+\[
+\begin{array}{c|rrrrrrrrrrr}
+\ell &3&5&7&11&13&17&19&37&43&67&163\\ \hline
+p&2&3&2&2&3&5&2&3&2&2&2\\
+(a_p^2-4p)\bmod\ell &2&2&3&7&5&6&15&29&39&63&159
+\end{array}
+\]
+The residues follow from \(-4,-8,-11\) at \(2,3,5\), respectively,
+and the nonsquare tests from Euler's criterion. A nontrivial isogeny
+to a nonisomorphic curve would, after removing full multiplication
+kernels, give a nontrivial cyclic kernel with a characteristic subgroup
+of prime order. Thus the optimal quotient is isomorphic to \(E\).
+
+The semistable Manin constant theorem \cite[Thm.~1.2]{Ces} now gives
+pullback of \(\omega\) equal to \(\pm\eta_E\). The optimal quotient
+has connected kernel, hence is surjective on integral homology by
+the homotopy sequence of complex tori. The Abel--Jacobi map identifies
+the first homology of \(X_0(N)\) with that of its Jacobian. Consequently
+the real parts of the absolute periods generate \(a\Z\), by the
+rectangular lattice. Every edge has endpoints over \(0,\infty\) and
+their connecting integral is zero by \(L(E,1)=0\). Thus its integral
+is an absolute period. Conversely the Farey triangulation generates
+all absolute cycles by edges. Since \(v\) is integral and \(v(7,1)=1\),
+we have \(t\Z=a\Z\).
+
+It remains to determine the sign. The matrix
+\(\left(\begin{smallmatrix}1&0\\7&1\end{smallmatrix}\right)\)
+gives the edge \(0\to1/7\). Put
+\(H_0=\left(\begin{smallmatrix}278&1\\5N&7\end{smallmatrix}\right)
+\in\Gamma\) and \(W_N z=-1/(Nz)\). Then
+\[
+ H_0 W_N z=\frac17-\frac{1}{49N(z-5/7)},\qquad
+ (H_0W_N)^*\eta_E=-\eta_E .
+\]
+Replace the initial cusp by infinity and split the path at
+\((1+i/\sqrt N)/7\), the image of \((5+i/\sqrt N)/7\).
+Expanding each half from infinity gives, with \(q=e^{-2\pi/(7\sqrt N)}\),
+\[
+ t=\sum_{j\ge1}\frac{a_j}{j}q^j
+      \bigl(\cos(2\pi j/7)+\cos(10\pi j/7)\bigr).
+\]
+Here are rational bounds to fix the sign. The floors after multiplication
+by \(10^{12}\) of \(q,\cos(2\pi/7),\cos(4\pi/7),\cos(6\pi/7)\) are
+\[
+ 955510028181,\quad 623489801858,\quad
+ -222520933957,\quad -900968867903 .
+\]
+They follow by squaring bounds for \(\sqrt N\) to twelve places,
+using \(3.14159265358979<\pi<3.14159265358980\)
+(from the alternating series in Machin's formula), bounding the
+exponential by its partial sums of degree \(19,18\), and the degree
+\(24\) cosine polynomial by remainder at most \(x^{26}/26!\).
+For each prime \(p\le180\) compute \(a_p\) by subtracting from \(p\)
+the number of affine solutions, looping over \(0\le x,y<p\) in
+\eqref{eq:curve}. Starting at \(a_1=1\), for \(j=pm\) with \(p\)
+the least prime divisor use \(a_j=a_pa_m-p a_{m/p}\), setting the
+last coefficient to zero for nonintegral subscripts. Multiplying
+the intervals above, rounding powers and summands outwards to twelve
+places, gives \(2.49028<t_{180}<2.49029\) for the first \(180\)
+terms. The remainder is at most \(2q^{181}/(1-q)<0.012\) by
+\(|a_j|\le j\). Thus \(t>0\), as required.
+\end{proof}
+
+\section{A second-order Gross--Zagier formula for two CM pairs}
+\label{sec:GZ}
+\begin{theorem}\label{thm:GZ}
+Let \(C,D,D'\) be the marked sums in Section~\ref{sec:intro} and
+\(\nu_D=11,\ \nu_{D'}=1\). For \(V=D,D'\) one has
+\begin{align}
+ \mathcal H_{CV}(z)&=\frac{\nu_V}{a}
+             \Re\int_{i\infty}^z2\pi i f_E(\tau)\,d\tau ,
+           \label{eq:primitiveGZ}\\
+ \mathcal J(C,V)&=\nu_V\frac{L''(E,1)}{2\Omega}.
+           \label{eq:GZ}
+\end{align}
+These identities use Definition~\ref{def:pair} and are independent
+of Hypothesis~\ref{hyp:models} and of the comparison in
+Section~\ref{sec:comparison}.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:harmonic} computes the periods with a minus sign.
+For \(D\) the edge vector before this sign is
+\(\Delta m_{163}-\Delta m_{43}=-11v\), and for \(D'\) it is
+\(\Delta m_{23}-\Delta m_{107}=-v\), by Lemma~\ref{lem:edges}.
+Hence the periods of \(d\mathcal H_{CV}\) and
+\((\nu_V/a)\Re\eta_E\) agree by Lemma~\ref{lem:primitive}. Indeed
+a loop lifts to a path from \(z\) to \(\gamma z\) away from elliptic
+points and cusps, and the integral of the invariant differential
+equals the integral from \(\infty\) to \(\gamma\infty\) by cancellation
+of the connecting paths. Such loops generate homology.
+The difference of the two harmonic differentials is exact on the
+compact modular curve. Its primitive is a global harmonic function,
+hence constant. Both primitives in \eqref{eq:primitiveGZ} vanish
+at infinity, so they agree.
+
+At \(z=ie^w/\sqrt N\) the real primitive of \(\eta_E\) equals \(W(w)\).
+Use Proposition~\ref{prop:limit}, \eqref{eq:mellin} and \(\Omega=2a\)
+to get
+\[
+ \mathcal J(C,V)=\frac{\nu_V}{a}\int_0^\infty wW(w)\,dw
+ =\frac{\nu_V}{2a}L^*(E)=\nu_V A .
+\]
+This proves \eqref{eq:GZ}.
+\end{proof}
+
+\begin{corollary}\label{cor:star}
+For the archimedean star terms alone,
+\[
+ \lim_{X\to\infty}\bigl(11G_X^*(C,D')-G_X^*(C,D)\bigr)
+ =\log 3\log 5 .
+\]
+\end{corollary}
+\begin{proof}
+Subtract the two identities of Lemma~\ref{lem:rows} with coefficients
+\(1,-11\), and use \eqref{eq:GZ} to cancel the full limits.
+\end{proof}
+
+The second order in this formula comes from the two integrations
+in \eqref{eq:primitive}. They act on the same argument \(r+s\).
+The resulting weight \(w\) differentiates a single Mellin transform.
+In particular the calculation does not square the first derivative.
+The two-disc identity explains how the same limiting scalar arises
+from the two independently chosen Green functions. Proposition~\ref{prop:orbits} supplies
+the weighted hyperbolic terms, and Lemma~\ref{lem:KR} accounts for
+the finite coefficient. For their combined realization by metrized
+diagonal lines we have stated Hypothesis~\ref{hyp:models}.
+
+\subsection{An alternative primitive marking}
+The period calculation explains a second choice of right column.
+We describe the Hecke action at the level of differentials so that
+its scope is explicit. For each basic \(n\) set
+\[
+ \Psi([n])=d(\mathcal H_{148,n}-\mathcal H_{88,n}),\qquad
+ \Psi(P_0(T_7)[n])=P_0(T_7)\Psi([n])
+\]
+on the free polynomial module, for \(P_0\in\Z[T]\).
+Here \(T_7\) on differentials is the sum of pullbacks in the proof
+of Lemma~\ref{lem:edges}.
+
+\begin{corollary}\label{cor:hecke}
+Let \(D_*=2T_7[43]-7[163]-9[43]\). Then
+\[
+ \Psi(D_*)=\Psi(D')=\frac{\Re\eta_E}{a},\qquad
+ \Psi(P_0(T_7)D)=11P_0(-5)\frac{\Re\eta_E}{a}.
+\]
+\end{corollary}
+\begin{proof}
+Apply the closed-period argument in Theorem~\ref{thm:GZ} to each
+of the four individual differences in Lemma~\ref{lem:edges}. Their
+multipliers in this order are \(8,-3,1,0\). Since
+\(T_7\Re\eta_E=-5\Re\eta_E\), the coefficient for \(D_*\) is
+\(2(-5)(-3)-7\cdot8-9(-3)=1\). The same calculation for \(D\)
+gives \(8-(-3)=11\), proving both assertions.
+\end{proof}
+The formula concerns the differentials. To apply it to a new
+finite-cutoff pairing on conductor-seven lifts one would also have to
+check the lift multiplicities and the horizontal means on those lifts.
+The proof of \eqref{eq:GZ} uses only the basic columns \(D,D'\).
+
+\section{The global comparison}\label{sec:comparison}
+For an elliptic curve \(C/\Q\), let \(\Sha_C\) denote the kernel of
+\(H^1(\Q,C)\to\prod_v H^1(\Q_v,C)\), including the real place.
+Put \(r_C=\operatorname{rank}C(\Q)\). When this kernel is finite, write
+\begin{equation}\label{eq:volume}
+ \mathcal B(C)=
+ \Omega_C\,\operatorname{Reg}_C\,\#\Sha_C\,
+ \frac{\prod_p c_p(C)}{\#C(\Q)_{\rm tors}^{\,2}} .
+\end{equation}
+Here \(\Omega_C\) uses a minimal differential on all real components,
+\(c_p(C)\) is the index of the subgroup with nonsingular reduction,
+and the regulator uses \eqref{eq:height} on a free integral basis.
+In rank zero it is one.
+
+\subsection{External results used in this section}
+We use the following statements from the indicated December 2026
+preprints. Their proofs are external to this paper. In particular the
+deduction of \eqref{eq:main} is conditional on their validity.
+\begin{enumerate}
+\item \textbf{Finiteness} \cite[Thm.~1.1]{Fin}.
+For an abelian variety over a number field its Tate--Shafarevich
+group is finite. We need this for three elliptic curves over \(\Q\).
+\item \textbf{Relative comparison} \cite[Thm.~1.8]{Rel}.
+For elliptic curves \(C_i/\Q\) and integers \(n_i\), suppose the
+products formed from positive and negative exponents
+\[
+ A_+=\prod_{n_i>0} C_i^{n_i},\qquad
+ A_-=\prod_{n_i<0} C_i^{-n_i}
+\]
+are isogenous over \(\overline{\Q}\) and have equal rational ranks.
+Then \(\prod_i L(C_i,s)^{n_i}\) extends holomorphically to \(1\)
+with nonzero value \(\prod_i\mathcal B(C_i)^{n_i}\).
+\item \textbf{The two twists} \cite[Lem.~20.1 and Cor.~20.2]{Rel}.
+For
+\begin{align*}
+ F_0&\colon y^2=x^3-2x^2-8x-2,\\
+ F_1&\colon y^2=x^3-4x^2-32x-16 ,
+\end{align*}
+one has \(r_{F_j}=j\) and \(L(F_j,1+z)=\mathcal B(F_j)z^j(1+O(z))\)
+for \(j=0,1\).
+\end{enumerate}
+
+\subsection{Checking the geometric hypotheses}
+In the completed-square equation \(Y^2=f(x)\), the change
+\((x,Y)\mapsto(dx,d\sqrt d\,Y)\) produces
+\[
+ y^2=x^3+dx^2-2d^2x+d^3/4 .
+\]
+The choices \(d=-2,-4\) give \(F_0,F_1\), respectively. In particular
+the second twist has square class \(-1\). Both \(E\times F_0\) and
+\(F_1^2\) become \(E^2\) over \(\overline{\Q}\), and their rational
+ranks agree since \(2+0=1+1\).
+
+\subsection{Fixing the leading coefficient}
+\begin{theorem}[The leading coefficient for \(389\mathrm{a}1\)]\label{thm:main}
+Assume the three external results stated in this section. Then
+\(\operatorname{ord}_{s=1}L(E,s)=\operatorname{rank}E(\Q)=2\),
+\(\Sha(E/\Q)=0\), and
+\begin{equation}\label{eq:main}
+ \frac1{11}\mathcal J(C,D)=\mathcal J(C,D')
+ =\frac{L''(E,1)}{2\Omega}
+ =\langle P\wedge Q,P\wedge Q\rangle_{\wedge^2 h}=R .
+\end{equation}
+In particular \(L^*(E)=\mathcal B(E)\).
+\end{theorem}
+\begin{proof}
+The two ranks were computed in Propositions~\ref{prop:lattice}
+and \ref{prop:sign}.
+The three exponents \(1,1,-2\) satisfy the hypotheses just checked.
+We can therefore evaluate the same quotient in two ways.
+\begin{align}
+ U(s)&=\frac{L(E,s)L(F_0,s)}{L(F_1,s)^2},\notag\\
+ U(1)&=\frac{\mathcal B(E)\mathcal B(F_0)}{\mathcal B(F_1)^2}
+                                  &&\text{by relative comparison},\label{eq:arith}\\
+ U(1)&=\frac{L^*(E)\mathcal B(F_0)}{\mathcal B(F_1)^2}
+                                  &&\text{by Taylor expansion}.\label{eq:analytic}
+\end{align}
+For \eqref{eq:analytic} the powers of \(s-1\) in the numerator and
+denominator are both two. The two remaining twist factors are nonzero.
+Cancelling them and using the integral basis, trivial torsion and
+\(c_p(E)=1\) for every \(p\) gives
+\begin{equation}\label{eq:integer}
+ \frac{L^*(E)}{\Omega R}=\#\Sha_E .
+\end{equation}
+This is the first point in the argument at which the ratio is known
+to be an integer. From \eqref{eq:reg}, \eqref{eq:periodbound} and
+Proposition~\ref{prop:sign},
+\[
+ 0<L^*(E)<\frac85<3\cdot\frac{22}{5}\cdot\frac{129}{1000}
+ =\frac{4257}{2500}<3\Omega R .
+\]
+The group is finite and has no element of order two by \eqref{eq:sel}.
+Its order is an odd positive integer less than three, hence one.
+Substitution into \eqref{eq:integer} gives \(L''(E,1)/2=\Omega R\).
+Theorem~\ref{thm:GZ} gives the first two equalities of
+\eqref{eq:main} and Proposition~\ref{prop:global} supplies the
+exterior-square interpretation of \(R\).
+\end{proof}
+
+More generally let \(\mathfrak o=P\wedge Q\),
+\(L=\Z C\) and \(L'=\Z D+\Z D'\) in the two free groups of markings.
+There are homomorphisms
+\[
+ \rho:L\longrightarrow\bigwedge^2 E(\Q),\quad C\longmapsto\mathfrak o,
+ \qquad
+ \rho':L'\longrightarrow\bigwedge^2 E(\Q),\quad
+ D\longmapsto11\mathfrak o,\quad D'\longmapsto\mathfrak o .
+\]
+For \(U=rC,\ V=sD+tD'\), bilinearity of the finite pairing and
+existence of both limits give
+\[
+ \mathcal J(U,V)=r(11s+t)A
+ =\langle\rho(U),\rho'(V)\rangle_{\wedge^2 h}.
+\]
+Since \(A>0\), the right kernel is exactly \(\Z(D-11D')\).
+These are maps of the indicated lattices, determined by the period
+calculation. We make no assertion of a correspondence on the full
+Chow groups of the auxiliary curves.
+
+\subsection{The role of relative comparison}
+Equal ranks and the Taylor orders explain why the quotient has a
+nonzero finite value. They do not fix that value. For example, the
+three point counts at \(3\) are \(6,6,2\), respectively. The local
+factor of \(U\) at \(s=1\) is \(2^2/(6\cdot6)=1/9\), although the
+two surfaces are geometrically isomorphic. The arithmetic evaluation
+\eqref{eq:arith} is a global assertion.
+
+There is also a simple way to see the role of both twist coefficients.
+Write \(\lambda_C=L^*(C)/\mathcal B(C)\), taking the Taylor coefficient
+of order \(r_C\) on these three curves. Relative comparison gives
+\(\lambda_E\lambda_{F_0}=\lambda_{F_1}^2\). Replacing each
+\(\lambda_C\) by \(u v^{r_C}\lambda_C\) for any positive \(u,v\)
+preserves this relation. Knowing the rank-zero and rank-one values
+separately fixes both freedoms. The comparison of the two surfaces
+and the twist inputs follow \cite[\S\S1,18,20]{Rel}.
+
+\subsection{The integral identity on one circle}\label{sec:conclusion}
+\begin{corollary}\label{cor:final}
+With the external inputs of Section~\ref{sec:comparison}, the analytic
+area, the smooth secant integral and the two-torsion determinant satisfy
+\begin{equation}\label{eq:bridge}
+ \boxed{\displaystyle
+ \frac{1}{2ad_*}\int_0^a\bigl(u_X(s)^2-u_Y(s)^2\bigr)\,ds
+ =\frac1a\int_0^a B(s+ib/4)\,ds
+ =\frac49\det C_2=R .}
+\end{equation}
+For every integer \(n\ge2\) the Kummer images of \(P,Q\) are a
+\(\Z/n\Z\)-basis of \(\operatorname{Sel}_n(E/\Q)\).
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:area} and \(\Omega=2a\) for the first expression,
+\eqref{eq:quarter} for the second, and \eqref{eq:C2} for the third.
+Theorem~\ref{thm:main} identifies their values. The last assertion
+follows from the Kummer sequence, whose cokernel after the injection
+\(E(\Q)/nE(\Q)\hookrightarrow\operatorname{Sel}_n(E/\Q)\) is
+\(\Sha_E[n]=0\).
+\end{proof}
+
+The scope of this identification is precise. On the arithmetic side the
+three-translation identity holds on every translate of the real locus.
+On the analytic side the area comes from the restriction of a modular
+primitive to the imaginary axis. Formula~\eqref{eq:bridge} compares
+their integrals. It supplies no pointwise equality of the densities.
+A direct geometric proof of the first equality independent of the
+global comparison would require an additional argument.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{Descent}
+D. Barrera Salazar, A. Pacetti and G. Tornar\'ia,
+\href{https://arxiv.org/abs/2001.02263}{\emph{On 2-Selmer groups and
+quadratic twists of elliptic curves}}, arXiv:2001.02263, \S1.
+
+\bibitem{Mod}
+C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+\href{https://doi.org/10.1090/S0894-0347-01-00370-8}{\emph{On the modularity of
+elliptic curves over \(\Q\): wild \(3\)-adic exercises}}, J. Amer. Math. Soc. \textbf{14} (2001),
+843--939, Thm.~A.
+
+\bibitem{Ces}
+K. \v{C}esnavi\v{c}ius, \href{https://arxiv.org/abs/1703.02951}{\emph{The Manin constant in the semistable case}},
+arXiv:1703.02951, Thm.~1.2.
+
+\bibitem{Cremona}
+J. E. Cremona, \emph{Algorithms for Modular Elliptic Curves},
+2nd ed., Cambridge University Press, 1997.
+
+\bibitem{GrossZagier}
+B. H. Gross and D. B. Zagier,
+\emph{Heegner points and derivatives of \(L\)-series},
+Invent. Math. \textbf{84} (1986), 225--320.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. 53, Amer. Math. Soc., 2004.
+
+\bibitem{Kron}
+J. Jorgenson, C. O'Sullivan and L. Smajlovi\'c,
+\href{https://arxiv.org/abs/1610.06841}{\emph{Modular Dedekind symbols associated to Fuchsian groups and higher-order Eisenstein series}},
+arXiv:1610.06841.
+
+\bibitem{KR}
+K. Keating and D. P. Roberts,
+\href{https://arxiv.org/abs/math/0607724}{\emph{Intersection numbers of Heegner divisors on Shimura curves}},
+arXiv:math/0607724.
+
+\bibitem{KN}
+L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences},
+Wiley, 1974.
+
+\bibitem{Mazur}
+B. Mazur, \emph{Rational isogenies of prime degree},
+Invent. Math. \textbf{44} (1978), 129--162.
+
+\bibitem{Mueller}
+J. S. M\"uller, \href{https://arxiv.org/abs/1105.1719}{\emph{Computing canonical heights using arithmetic intersection theory}},
+arXiv:1105.1719.
+
+\bibitem{Fin}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{\emph{Finiteness of Tate--Shafarevich
+groups of abelian varieties over number fields}}, preprint, 19 December 2026,
+Thm.~1.1.
+
+\bibitem{Rel}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf}{\emph{The strong Birch and Swinnerton-Dyer conjecture
+for elliptic curves over \(\Q\)}}, preprint, 25 December 2026.
+\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L584-L614}{Thm.~1.8},
+\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L12581-L12720}{Lem.~20.1 and Cor.~20.2},
+\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L13106-L13243}{Prop.~22.1 and Lem.~22.2}.
+
+\bibitem{AEC}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem{Silverman}
+J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer, 1994, Chap.~IV.
+
+\bibitem{Voight}
+J. Voight, \href{https://jvoight.github.io/quat-book.pdf}{\emph{Quaternion Algebras}},
+Graduate Texts in Mathematics 288, Springer, 2021, Chap.~28.
+
+\bibitem{YZ}
+Z. Yun and W. Zhang,
+\href{https://arxiv.org/abs/1512.02683}{\emph{Shtukas and the Taylor expansion of \(L\)-functions}},
+arXiv:1512.02683.
+
+\bibitem{Zhang}
+W. Zhang,
+\href{https://math.mit.edu/~wz2113/math/online/CDM2013\%20final.pdf}{\emph{The Birch--Swinnerton-Dyer conjecture and Heegner points}},
+Current Developments in Mathematics 2013, Thm.~1.4.
+\end{thebibliography}
+\end{document}
