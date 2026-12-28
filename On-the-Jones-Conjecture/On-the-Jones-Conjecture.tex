@@ -6,7 +6,7 @@
 \definecolor{lake}{HTML}{165762}
 \usepackage[unicode,colorlinks,linkcolor=lake,citecolor=lake,urlcolor=lake,bookmarksnumbered]{hyperref}
 \hypersetup{pdfauthor={Zhong Haoyu},pdftitle={On the Jones Conjecture},
- pdfsubject={The Kervaire invariant and the symmetric space EVIII}}
+ pdfsubject={The Kervaire invariant and the three Rosenfeld projective planes}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -61,22 +61,23 @@
 \begin{document}
 \title{On the Jones Conjecture}
 \author{Zhong Haoyu}
-\date{29 December 2026 \enspace$\cdot$\enspace Preprint, version 1}
+\date{29 December 2026 \enspace$\cdot$\enspace Preprint, version 2}
 \subjclass[2020]{Primary 55Q45, 55N15. Secondary 55P25, 57T15}
-\keywords{Kervaire invariant, exceptional symmetric space, half-spin representation,
+\keywords{Kervaire invariant, Rosenfeld plane, half-spin representation,
 James construction, transfer, Moore spectrum}
 \begin{abstract}
-John Jones asked whether six homogeneous spaces explain the dimensions in which
-framed manifolds of Kervaire invariant one exist. We study the last space,
-$P=E_8/\hsp(16)$. The tangent bundle on the complement of a disc gives a
-comparison with the second James stage of $S^{127}$. We prove that no stable
-composite through the attaching map of the top cell of $P$ is detected by
-$h_6^2$. The proof combines Minami's Hurewicz calculation with a sharp
-divisibility theorem for the degree-$128$ Chern character on $P$.
-A transfer from an oriented Grassmann bundle gives a finite spectrum over $P$
-which preserves the top Steenrod square and increases the largest $2$-primary
-denominator from $2^{56}$ to $2^{57}$. The resulting lift in $J$-homology
-has no spherical representative. The obstruction already occurs on
+John Jones asked whether six homogeneous spaces account for the dimensions
+in which the Kervaire invariant can be one. We compare the three Rosenfeld
+planes EIII, EVI and EVIII. In real dimension $2m$, for $m=16,32,64$,
+the largest power of two in a top Chern character denominator is
+$2^{7m/8}$. We prove sharpness using homogeneous bundles and Weyl orbit
+calculations. Minami's Hurewicz class lifts through the dual attaching
+construction for EIII and EVI. For EVIII it fails to lift, excluding
+every Kervaire composite through the full top attaching map.
+A line bundle and two geometric transfers give finite Moore corrections
+that double the denominator and preserve the top Steenrod square.
+For EVIII the correction realizes the full $J$-homology lift, yet
+none of its preimages is spherical. The obstruction occurs on
 $\CP^2$ smashed with the mod-two Moore spectrum.
 \end{abstract}
 \maketitle
@@ -127,92 +128,99 @@ Spanier--Whitehead duality, would turn the dual of $f$ into a map
 $X\to S^1$. Composing with $f$ gives a class of stem $N-2$.
 For the first three rows, the punctured plane retracts to a sphere, $f$ is a
 Hopf map up to sign, and the composites are $\eta^2,\nu^2,\sigma^2$.
-In the last row we can ask for \emph{any} second map out of $X$.
+
+For the last three rows write $P=G/K$, with $G$ simply connected,
+and index by the Adams class. Throughout the paper
+\[
+\begin{array}{c|ccc}
+ P & \mathrm{EIII}&\mathrm{EVI}&\mathrm{EVIII}\\ \hline
+ G&E_6&E_7&E_8\\
+ j&4&5&6\\
+ m=2^j&16&32&64\\
+ N=2m&32&64&128 .
+\end{array}
+\]
+We consider a necessary lifting condition for the following problem.
 
 \begin{question}\label{q:full}
-For $P=E_8/\hsp(16)$, does some stable map $\beta:X\to S^1$
-make $\beta f$ a class detected by $h_6^2$?
+Does some stable map $\beta:X\to S^1$ make $\beta f$ a class detected
+by $h_j^2$?
 \end{question}
 
 We work stably at the prime $2$ unless we specify spaces or integral
 calculations. Write $\st$ for the sphere spectrum and $S^a=\Sigma^a\st$
 in stable formulas. Based spaces in such formulas denote their reduced
 suspension spectra, and cohomology of spectra is reduced. We display the
-extra basepoint explicitly as $P_+$. Write $\theta:S^{127}\to S^1$
-for a representative of a class in $\pi_{126}\st$. No assertion about
+extra basepoint explicitly as $P_+$. Write $\theta:S^{N-1}\to S^1$
+for a representative of a class in $\pi_{N-2}\st$. No assertion about
 the additive order of a Kervaire representative is needed.
 
-For a finite spectrum $R$ with a specified class $[R]\in H_{128}(R;\Zt)$
-and $q_R:R\to S^{128}$ of degree one on that class, put
+For a finite spectrum $R$ with a specified class $[R]\in H_N(R;\Zt)$
+and $q_R:R\to S^N$ of degree one on that class, put
 \begin{equation}\label{eq:den}
- \Dlt(R)=\big\{\ev{\ch_{64}(a)}{R}:a\in\KU^0(R)\big\}\subset\Q,\qquad
- j_R=\Sigma^{128}Dq_R:\st\longrightarrow B_R=\Sigma^{128}DR.
+ \Dlt(R)=\big\{\ev{\ch_m(a)}{R}:a\in\KU^0(R)\big\}\subset\Q,\qquad
+ j_R=\Sigma^N Dq_R:\st\longrightarrow B_R=\Sigma^N DR .
 \end{equation}
-Here $\ch_{64}$ has cohomological degree $128$ and $\KU$ is periodic
-complex $K$-theory localized at $2$. For $P$ we take $q_P=q$.
-Let $\mathfrak k_P=E_8\times_K\mathfrak{so}(16)$ for $K=\hsp(16)$.
+Here $\ch_m$ has cohomological degree $N$ and $\KU$ is periodic complex
+$K$-theory localized at $2$. For $P$ we take $q_P=q$. Section~\ref{sec:minami}
+defines the cofiber comparison $d_R:C_R\to Q$ and the unique lift
+$\bar\theta\in\pi_{N-1}Q$ of $\theta$ under the boundary. We use the
+Hurewicz map $h_J$ for $J=\fib(\psi^3-1:\ku\to\ku)$, where $\ku$
+is connective complex $K$-theory.
 
 \begin{theorem}\label{thm:P}
-For the symmetric space $P$ of type EVIII we have
-$\Dlt(P)=2^{-56}\Zt$. For every $\theta$ detected by $h_6^2$,
+For each of the three planes, $\Dlt(P)=2^{-7m/8}\Zt$.
+Let $\theta$ be detected by $h_j^2$. Then
 \[
-  (\Sigma\theta)q\ne0\quad\text{in }[P,S^2].
+ h_J(\bar\theta)\in(d_P)_* J_{N-1}C_P
+             \quad\Longleftrightarrow\quad P=\mathrm{EIII}
+                         \ \text{or}\ P=\mathrm{EVI}.
 \]
+For EVIII we have $(\Sigma\theta)q\ne0$ in $[P,S^2]$.
 Equivalently the inclusion of a Thom fibre
 $S^{120}\to\Th(\mathfrak k_P)$ carries $\theta$ to a nonzero
-element of $\pi_{246}\Th(\mathfrak k_P)$. Thus Question~\ref{q:full}
-has a negative answer.
+element of $\pi_{246}\Th(\mathfrak k_P)$, where
+$\mathfrak k_P=E_8\times_K\mathfrak{so}(16)$.
 \end{theorem}
 
-There are two distinct geometric issues. First, the tangent bundle gives a
-map from a two-cell complex carrying the Whitehead square into a Thom
-space over $X$. We construct it and show that $\Sq^8$ obstructs both a
-natural extension and the proposed self-duality of $X$ in
-Section~\ref{sec:geometry}. Second, even allowing arbitrary $\beta$
-leaves a divisibility obstruction. Sections~\ref{sec:minami}
-and~\ref{sec:orbits} compute it. The difference between the available
-and the required Chern character denominators is a single factor of two.
-This suggests changing the finite spectrum while keeping the top cell.
+Theorem~\ref{thm:P} answers Question~\ref{q:full} negatively for EVIII.
+For EIII and EVI the $J$-homology test permits the factorization.
+We leave the corresponding spherical problems open. Jones reports that
+B\"okstedt compressed the EIII attaching map to a self-dual subcomplex
+\cite[slide~16]{JonesK}. A second map defined on that subcomplex need
+not extend to all of $X$. Section~\ref{sec:geometry} proves that the
+full punctured space fails the proposed self-duality in all three cases.
 
 Let $M=\cof(2:\st\to\st)$, with bottom map $i$ and top map $p$.
-Set $A_n=\Sigma^\infty\CP^n$ and $W_n=A_n\wedge M$. We construct a
-transfer $t:P\to A_{64}$ and lift $(1\wedge i)t$ through
-$W_{63}\to W_{64}$. Write $v$ for any such lift and set
+Set $A_n=\Sigma^\infty\CP^n$ and $W_n=A_n\wedge M$. We construct
+$t:P\to A_m$ from a character for EIII, a sphere bundle for EVI and a
+Grassmann bundle for EVIII. The composite $(1\wedge i)t$ lifts through
+$W_{m-1}\to W_m$. For any such lift $v$ set
 \[
               \Ps=\fib(v),\qquad r:\Ps\longrightarrow P,\qquad
               q_{\Ps}=qr .
 \]
-The maps in the next theorem are defined in Section~\ref{sec:minami}.
-In particular $J=\fib(\psi^3-1:\ku\to\ku)$ for connective complex
-$K$-theory $\ku$, and $d_R$ compares the cofibres of $j_R$ and of
-the integral Hurewicz unit.
 
 \begin{theorem}\label{thm:sharp}
-For each choice of $v$, the spectrum $\Ps$ has cells in dimensions
-$1$ through $128$ and $r_*[\Ps]=[P]$ for a unique top class. It satisfies
+For each plane and each choice of $v$, the finite spectrum $\Ps$ has
+cells in the range $1$ to $N$, with $r_*[\Ps]=[P]$ for a unique top
+class. With $\nu_m(P)$ the Wu class and $\mu_P$ the mod-two orientation,
 \[
- \Sq^{64}r^*\nu_{64}(P)=r^*\mu_P\ne0,\qquad
- \Dlt(\Ps)=2^{-57}\Zt ,
+ \Sq^m r^*\nu_m(P)=r^*\mu_P\ne0,\qquad
+ \Dlt(\Ps)=2^{-(7m/8+1)}\Zt .
 \]
-where $\nu_{64}(P)$ is the Wu class and $\mu_P$ is the mod-two
-orientation class. For every $\theta$ detected by $h_6^2$ the class
-$h_J(\bar\theta)$ lies in the image of $(d_{\Ps})_*$ on $J$-homology,
-but no element in this preimage is spherical. In particular
-\[
-                        (\Sigma\theta)qr\ne0.
-\]
-On the subgroup of $\KU^0(\Ps)$ fixed by complex conjugation, the
-image of the top Chern character pairing is exactly $2^{-56}\Zt$.
-The same holds for complexifications of real classes.
+On conjugation-fixed classes and on complexifications of real classes
+the top pairing on $\Ps$ has image $2^{-7m/8}\Zt$.
+For every $\theta$ detected by $h_j^2$ the class $h_J(\bar\theta)$
+belongs to $(d_{\Ps})_* J_{N-1} C_{\Ps}$ in all three cases.
+For EVIII no element in this preimage is spherical and $(\Sigma\theta)qr\ne0$.
 \end{theorem}
 
-Theorem~\ref{thm:sharp} isolates a limitation of the proposed correction.
-The square on $\Ps$ accounts for one of the two Steenrod operations in
-the construction discussed by Jones \cite{JonesK}. The other operation
-requires a second mapping cone. The obstruction to the sphere map
-in our construction is already visible on $W_2$.
-Neither theorem rules out a compression $f=b a$ followed by a map
-on the domain of $b$ which does not extend across $b$.
+The square on $\Ps$ accounts for one of the two Steenrod operations
+in the construction discussed by Jones \cite{JonesK}. The other
+requires a second mapping cone. Section~\ref{sec:moore} explains
+how the first two projective cells restrict the sphere map, and
+Section~\ref{sec:scope} discusses the effect of compression.
 
 \section{From a punctured plane to a James stage}\label{sec:geometry}
 
@@ -292,7 +300,7 @@ proposition works for every odd Euler characteristic in these dimensions,
 it cannot by itself distinguish the exceptional spaces.
 
 \subsection{The half-spin bundle and a circle}
-For the rest of the paper let $G$ be the compact group of type $E_8$.
+In this subsection let $G$ be the compact group of type $E_8$.
 Take $K=\Spn(16)/\ker\Delta^+=\hsp(16)$ and $P=G/K$, where
 $\Delta^+$ is the real positive half-spin representation.
 The isotropy decomposition \cite[\S\S7.4, 8.4]{JRT} gives
@@ -392,10 +400,68 @@ $\Sigma^{128}DX_+$ affects neither degree. On the space $X$,
 $\Sq^8$ vanishes on every class of degree two by instability.
 \end{proof}
 
+\subsection{The punctured spaces in dimensions 32 and 64}
+For each of the three planes the same boundary construction applies.
+The tangent representation is the real representation underlying the
+complex half-spin module with a circle twist for EIII. For EVI its
+complexification is a half-spin module tensored with the standard
+two-dimensional module for $\mathrm{Sp}(1)$
+\cite[\S\S8.2--8.3]{JRT}. The torus fields have $27$ and $63$
+zeros respectively, again all of index one. In particular the James
+comparisons have top degrees $27$ and $63$ on the left of
+Proposition~\ref{prop:James}.
+
+\begin{proposition}\label{prop:lowerSq}
+For EIII and EVI there is no stable map $\Th(\xi)\to V_{N-1}$ nonzero
+on the bottom fibre in mod-two homology, and $X\not\simeq\Sigma^N DX$
+stably at $2$.
+\end{proposition}
+
+\begin{proof}
+Let $k$ be the first positive index with $w_k(TP)\ne0$. Such an index
+exists since the Euler characteristic is odd. In fact $k\le m$.
+Otherwise the identity $w=\Sq(\nu)$ would give $\nu_i=0$ for
+$0<i\le m$ recursively. The higher Wu classes vanish by instability
+and Poincar\'e duality, contradicting $w_N\ne0$. The index $k$ is a
+power of two by the Thom identity, since a square of any other positive
+degree is decomposable in the Steenrod algebra. As in
+Proposition~\ref{prop:Sq}, $\Sq^k U_\xi\ne0$ obstructs the map into
+$V_{N-1}$, whose positive cell dimensions are $N-1,N,2N-1$.
+
+For the duality assertion it suffices to find $z\in H^a(P;\F)$ with
+$0<a<k$ and $zw_k\ne0$. Indeed $\Sq^k(zU)=zw_kU$ for the degree-zero
+Thom class of $N-TP$, by minimality of $k$ and instability on $z$.
+This gives a nonzero operation on $\Sigma^N DX$ since
+$1<a<a+k<N$, whereas the same operation is zero on $H^a(X;\F)$.
+
+For EIII, Hoekzema's Theorem~A and the cohomology in
+\cite[\S3]{Hoekzema} give $k=4$, with $H^4$ generated by $t_2^2$
+and $t_2^3\ne0$ for the generator $t_2$ in degree two. Take $z=t_2$.
+For EVI, Theorem~B of \cite{Hoekzema} gives $k\in\{8,16,32\}$.
+Use Nakagawa's presentation \cite{Nakagawa}, also recorded in
+\cite[Theorem~4.1]{Hoekzema}, with generators
+$x,y,a_{12},b_{16},c_{20}$ in degrees $2,3,12,16,20$.
+Through degree $18$ the only relations needed are
+\[
+       y^3=0,\qquad xb_{16}=y^2a_{12}+x^6y^2 .
+\]
+Multiplication by $x$ is injective in degrees eight and sixteen.
+In degree eight the basis is $x^4,xy^2$. In degree sixteen it is
+$x^8,x^5y^2,x^2a_{12},b_{16}$. The last basis element maps to a
+class with nonzero $y^2a_{12}$ coefficient, independent of the first
+three images. Thus $z=x$ suffices in both cases. If $k=32$, a
+middle-dimensional monomial pairs nontrivially with $w_{32}$ by
+duality. Each positive generator has degree less than $32$, so any
+factor of that monomial which is a generator supplies $z$.
+This argument requires no choice of the undetermined Steenrod
+coefficients in the EVI presentation.
+\end{proof}
+
 \section{A Hurewicz obstruction to factorization}\label{sec:minami}
 
 \subsection{Two cofibres}
-Let $R$ be finite with cells in dimensions $1$ through $128$ and with
+Fix $j=4,5,6$ in turn, $m=2^j$ and $N=2m$.
+Let $R$ be finite with cells in dimensions $1$ through $N$ and with
 $[R]$ and $q_R$ as in \eqref{eq:den}. Set $H=H\Zt$.
 Under duality, $[R]$ determines $b_R:B_R\to H$. The condition on $q_R$
 identifies $b_Rj_R$ with the unit of $H$. Complete this square to a
@@ -409,17 +475,17 @@ map of cofiber sequences
  &\xrightarrow{\partial_Q}&\Sigma\st .
 \end{array}
 \end{equation}
-The boundary $\pi_{127}Q\to\pi_{126}\st$ is an isomorphism. Write
+The boundary $\pi_{N-1}Q\to\pi_{N-2}\st$ is an isomorphism. Write
 $\bar\theta$ for the inverse image of $\theta$. Exactness and duality give
 \begin{equation}\label{eq:equiv}
- \bar\theta\in (d_R)_*\pi_{127}C_R
+ \bar\theta\in (d_R)_*\pi_{N-1}C_R
  \quad\Longleftrightarrow\quad
  (j_R)_*\theta=0
  \quad\Longleftrightarrow\quad
  (\Sigma\theta)q_R=0 .
 \end{equation}
 For $R=P$, the last equality is precisely the condition for
-$\theta=\beta f$ by \eqref{eq:attach}. Moreover,
+$\theta=\beta f$ by \eqref{eq:attach}. For EVIII in particular,
 \[
  \Sigma^{128}D P_+\simeq P^{128-TP}\simeq
  \Sigma^{-120}\Th(\mathfrak k_P)
@@ -434,82 +500,82 @@ component there. This identifies the reduced and Thom formulations.
 Use the unshifted fibre $J=\fib(\psi^3-1:\ku\to\ku)$, denoted
 $J_{BP\langle1\rangle}$ at $2$ in \cite{Minami}. In particular the
 operation here has target $\ku$. We use the unit lift to $J$ and write
-$h_J$ for its Hurewicz map. For every spectrum $Z$ we have
+$h_J$ for its Hurewicz map. Put $e=j+2$ and $d_j=m-e+1=m-j-1$.
+For every spectrum $Z$ we have
 \begin{equation}\label{eq:J}
- \ku_{128} Z\xrightarrow{\psi^3-1}\ku_{128} Z
-       \xrightarrow{m_Z} J_{127}Z\longrightarrow\ku_{127} Z .
+ \ku_{N} Z\xrightarrow{\psi^3-1}\ku_{N} Z
+       \xrightarrow{m_Z} J_{N-1}Z\longrightarrow\ku_{N-1} Z .
 \end{equation}
-Normalize the rational coordinate $\ell:\ku_{128}H\to\Q$ by taking
-the image of the $64$th power of the Bott element to $1$. The map
-$\ku_{128}H\to\ku_{128}Q$ is onto since $\ku_{127}\st=0$.
+Normalize the rational coordinate $\ell:\ku_{N}H\to\Q$ by taking
+the image of the $m$th power of the Bott element to $1$. The map
+$\ku_{N}H\to\ku_{N}Q$ is onto since $\ku_{N-1}\st=0$.
 
-\begin{lemma}[Minami, specialized to stem $126$]\label{lem:minami}
+\begin{lemma}[Minami in stems $30,62,126$]\label{lem:minami}
 The rational coordinate modulo $\Zt$ is the projection onto the first
 summand in a decomposition
 \begin{equation}\label{eq:splitting}
- \ku_{128}Q\cong(2^{-64}\Zt/\Zt)\oplus E,\qquad 2E=0.
+ \ku_{N}Q\cong(2^{-m}\Zt/\Zt)\oplus E,\qquad 2E=0.
 \end{equation}
-The operation $\psi^3$ preserves the splitting and acts by $3^{64}$
-on the cyclic summand. For every $\theta$ detected by $h_6^2$,
+The operation $\psi^3$ preserves the splitting and acts by $3^m$
+on the cyclic summand. For every $\theta$ detected by $h_j^2$,
 $h_J(\bar\theta)$ is $m_Q$ of an element of this summand with
-coordinate an odd unit times $2^{-57}$.
+coordinate an odd unit times $2^{-d_j}$.
 \end{lemma}
 
 \begin{proof}
 We translate \cite[\S\S2--3]{Minami}. The spectrum denoted there by
 $\overline{H\Z}_{(2)}$ is the fibre of the Hurewicz unit. Suspending
 once gives $Q$. In the proof of Proposition~3.2 on pp.~259--260 the
-cyclic summand is generated by $(v_1/2)^{64}$, with the complementary
+cyclic summand is generated by $(v_1/2)^m$, with the complementary
 summands of exponent two killed under periodicization. The rational
 embedding used there identifies the cyclic coordinate with the indicated
 quotient. Changing $v_1$ to the Bott generator changes a generator by
 a $2$-local unit. The same proof gives invariance of the splitting
 under the Adams operation.
 
-For clarity, Minami's parameters here are $p=2$, $q_{\rm M}=2(p-1)=2$,
-$j=5$ and $k=3$, so $q_{\rm M}p^{j+1}-2=126$.
-Write $3^{64}-1=2^e u_0$ with $u_0$ odd. Successive squaring gives
-$e=8$. The first part of the proof of Proposition~3.4 computes the
-Hurewicz map into the unshifted fibre in \eqref{eq:J}. By Remark~2.4
-and Proposition~3.2(i), the ambiguity in the Kervaire representative
-does not change this image. Lemma~2.5(ii) and Corollary~2.6 identify
-the distinguished primitive as $v_2^{32}/(2v_1^{32})-v_1^{64}/2^{65}$.
-For this primitive the expression on p.~260 in the proof of
-Proposition~3.2(ii) is
+In Minami's notation set $p=2$, $q_{\rm M}=2(p-1)=2$,
+$j_{\rm M}=j-1$ and $k_{\rm M}=3$. Then $q_{\rm M}p^{j_{\rm M}+1}-2=N-2$.
+Write $3^m-1=2^e u_0$ with $u_0$ odd. Successive squaring starting
+with $3^2-1=8$ gives $e=j+2$. The first part of the proof of
+Proposition~3.4 computes the Hurewicz map into the unshifted fibre in
+\eqref{eq:J}. By Remark~2.4 and Proposition~3.2(i), the ambiguity in
+the Kervaire representative does not change this image. Lemma~2.5(ii)
+and Corollary~2.6 identify the distinguished primitive as
+$v_2^{m/2}/(2v_1^{m/2})-v_1^m/2^{m+1}$. For this primitive the
+expression on p.~260 in the proof of Proposition~3.2(ii) is
 \[
- -u_0\frac{v_1^{\,p^{j+1}}}{2^{p^{j+1}-e+1}}
-      =-u_0\,2^7(v_1/2)^{64}.
+       -u_0\frac{v_1^m}{2^{m-e+1}}=-u_0\,2^{e-1}(v_1/2)^m .
 \]
 Applying $m_Q$ and allowing for the unit in the Bott normalization
 gives the stated result.
 \end{proof}
 
-Define a homomorphism on $\im m_Q\subseteq J_{127}Q$ by
+Define a homomorphism on $\im m_Q\subseteq J_{N-1}Q$ by
 \begin{equation}\label{eq:T}
-  T(m_Q z)= 2^{64}\ell(\tilde z)\pmod {256},\qquad
-  \tilde z\in\ku_{128}H\ \text{lifting }z\in\ku_{128}Q .
+  T(m_Q z)= 2^m\ell(\tilde z)\pmod {2^e},\qquad
+  \tilde z\in\ku_{N}H\ \text{lifting }z\in\ku_{N}Q .
 \end{equation}
-By \eqref{eq:splitting}, $2^{64}\ell(\tilde z)\in\Zt$. A change
-of lift adds a multiple of $2^{64}$, and a change of $z$ by an image
-of $\psi^3-1$ adds a multiple of $3^{64}-1$. This proves
+By \eqref{eq:splitting}, $2^m\ell(\tilde z)\in\Zt$. A change
+of lift adds a multiple of $2^m$, and a change of $z$ by an image
+of $\psi^3-1$ adds a multiple of $3^m-1$. This proves
 well-definedness. On the image under $m_Q$ of the cyclic summand,
-$T$ identifies the cokernel with $\Z/256$. In particular
+$T$ identifies the cokernel with $\Z/2^e$. In particular
 \begin{equation}\label{eq:128}
-                    T(h_J(\bar\theta))=128\pmod {256}
-        \qquad(\theta\ \text{detected by }h_6^2).
+                    T(h_J(\bar\theta))=2^{e-1}\pmod {2^e}
+        \qquad(\theta\ \text{detected by }h_j^2).
 \end{equation}
 This use of $T$ requires no identification of the whole group
-$J_{127}Q$ with a cokernel.
+$J_{N-1}Q$ with a cokernel.
 
 \subsection{Evaluation on the dual spectrum}
 \begin{proposition}\label{prop:test}
-Suppose $\KU^1(R)=0$. Then $(d_R)_*J_{127}C_R$ is contained in
+Suppose $\KU^1(R)=0$. Then $(d_R)_*J_{N-1}C_R$ is contained in
 the image under $m_Q$ of the cyclic summand in \eqref{eq:splitting}.
 Its image under $T$ is exactly
 \[
-                   2^{64}\Dlt(R)\bmod 256 .
+                   2^m\Dlt(R)\bmod 2^e .
 \]
-Consequently if $\Dlt(R)\subseteq 2^{-56}\Zt$, then
+Consequently if $\Dlt(R)\subseteq 2^{-(d_j-1)}\Zt$, then
 $(\Sigma\theta)q_R\ne0$ for every $\theta$ for which
 $T(h_J(\bar\theta))$ is defined and nonzero.
 \end{proposition}
@@ -519,26 +585,26 @@ The comparison $\ku^a(R)\to\KU^a(R)$ is an isomorphism for $a=0,1$,
 since $R$ has only positive cells and $\KU/\ku$ has homotopy only in
 degrees at most $-2$. Thus
 \[
- \ku_{127}B_R=\ku^1(R)=0,\qquad
- \ku_{128}B_R=\ku^0(R)=\KU^0(R).
+ \ku_{N-1}B_R=\ku^1(R)=0,\qquad
+ \ku_{N}B_R=\ku^0(R)=\KU^0(R).
 \]
-The map $\ku_{126}\st\to\ku_{126}B_R$ is injective. Its composite
-to $\ku_{126}H$ is a rational isomorphism and the source is torsion
-free. Exactness now gives $\ku_{127}C_R=0$ and a surjection
-$\ku_{128}B_R\to\ku_{128}C_R$. By \eqref{eq:J}, every class in
-$J_{127}C_R$ therefore comes from some $a\in\KU^0(R)$.
+The map $\ku_{N-2}\st\to\ku_{N-2}B_R$ is injective. Its composite
+to $\ku_{N-2}H$ is a rational isomorphism and the source is torsion
+free. Exactness now gives $\ku_{N-1}C_R=0$ and a surjection
+$\ku_{N}B_R\to\ku_{N}C_R$. By \eqref{eq:J}, every class in
+$J_{N-1}C_R$ therefore comes from some $a\in\KU^0(R)$.
 
 Under \eqref{eq:cofibres} its image is obtained by reducing
-$(b_R)_*a\in\ku_{128}H$ to $\ku_{128}Q$ and applying $m_Q$.
+$(b_R)_*a\in\ku_{N}H$ to $\ku_{N}Q$ and applying $m_Q$.
 The duality evaluation identifies $(b_R)_*a$ with
-$a_*[R]\in H_{128}(\ku;\Zt)$ for $a:R\to\ku$. Rationally, the
-degree-$128$ component of the Chern character of $\ku$ gives
+$a_*[R]\in H_N(\ku;\Zt)$ for $a:R\to\ku$. Rationally, the
+degree-$N$ component of the Chern character of $\ku$ gives
 \begin{equation}\label{eq:evaluation}
-            \ell((b_R)_*a)=\ev{\ch_{64}(a)}{R}.
+            \ell((b_R)_*a)=\ev{\ch_m(a)}{R}.
 \end{equation}
 Indeed the rational splitting into the summands $\Sigma^{2k}H\Q$
 sends the $k$th Bott power to $1$ in that summand. Evaluation on the
-specified homology class selects $k=64$. This computation uses
+specified homology class selects $k=m$. This computation uses
 spectrum duality throughout, so no change of Thom orientation and
 no Todd factor occur.
 
@@ -548,7 +614,7 @@ algebra $\mathcal A$ on its class of degree zero
 \cite[p.~7]{Rognes}. Since $H^0(R;\F)=0$, the map $a$ is zero on
 mod-two cohomology, hence also on mod-two homology. The coefficient
 sequence shows that $a_*[R]$ is divisible by two in
-$H_{128}(\ku;\Zt)$. Its reduction to \eqref{eq:splitting} therefore
+$H_N(\ku;\Zt)$. Its reduction to \eqref{eq:splitting} therefore
 has zero $E$-coordinate. Now \eqref{eq:T} and \eqref{eq:evaluation}
 give equality of the indicated images. Finally a lift in
 \eqref{eq:equiv} would give a lift after $h_J$ by naturality, which
@@ -556,14 +622,18 @@ is impossible if the image under $T$ is zero and the target value
 is nonzero.
 \end{proof}
 
-For a space the Newton class $s_{64}=64!\ch_{64}$ is integral by
-the splitting principle. Since $\ord(64!)=63$, the condition
-$\Dlt(P)\subseteq2^{-56}\Zt$ amounts to divisibility of every
-integrated Newton class by $128$. We next compute the optimal divisor.
+For a space the Newton class $s_m=m!\ch_m$ is integral by the
+splitting principle. Since $\ord(m!)=m-1$, the image of $T(d_R)_*$ for $\KU^1(R)=0$ is
+zero exactly when every integrated Newton class is divisible by
+$2^{e-1}$. If the image is nonzero, it contains $2^{e-1}\bmod 2^e$.
+By injectivity on the image of the cyclic summand, this is equivalent
+to the existence of a full $J$-homology lift of $h_J(\bar\theta)$
+for every $\theta$ detected by $h_j^2$. In terms of the exponent $D$
+defined by $\Dlt(R)=2^{-D}\Zt$, the condition is $D\ge d_j$.
 
-\section{An integral calculation on EVIII}\label{sec:orbits}
+\section{Integrated Newton classes on the three planes}\label{sec:orbits}
 
-The equal-rank theorem of Pittie and Hodgkin, in the form of
+For each of the three planes the equal-rank theorem of Pittie and Hodgkin, in the form of
 \cite[Theorem~1.2.1]{JRT}, applies because $G$ is simply connected
 and $K$ is connected of maximal rank. Before localization it gives
 \begin{equation}\label{eq:pittie}
@@ -574,12 +644,11 @@ dimension. The group in degree zero is free abelian. We may subtract
 ranks without changing any positive Chern character component.
 
 \subsection{Integration of orbit sums}
-Put $W=W(E_8)$ and $W_0=W(D_8)$. In the coordinates \eqref{eq:lattice},
-$W_0$ acts by permutations and even sign changes. Choose positive roots
-by requiring the first nonzero coordinate to be positive. Let $\Phi_G^+$,
-$\Phi_K^+$ be the resulting positive systems and
-$\Psi=\Phi_G^+\setminus\Phi_K^+$. Thus $|\Psi|=64$. Orient the tangent
-representation by these $64$ weights.
+Write $W=W(G)$, $W_0=W(K)$ and let $L$ now denote the character
+lattice of the common torus in the case under consideration. It is the
+full weight lattice of $G$. Choose compatible positive systems
+$\Phi_G^+,\Phi_K^+$ and put $\Psi=\Phi_G^+\setminus\Phi_K^+$.
+The $m$ weights in $\Psi$ specify the real orientation.
 
 For an orbit $\Or=W_0\lambda$ in $L$, the sum of the exponentials of
 its distinct weights is a virtual character of $K$, by the Weyl
@@ -587,7 +656,7 @@ character theorem. Denote the corresponding integrated Newton number by
 $I(\Or)$. The fixed point formula \cite[(3.8)]{AB} gives
 \begin{equation}\label{eq:ABBV}
  I(\Or)=\sum_{w\in W/W_0}
-       \frac{\sum_{\mu\in\Or}(w\mu)^{64}}
+       \frac{\sum_{\mu\in\Or}(w\mu)^m}
             {\prod_{\alpha\in\Psi}w\alpha}.
 \end{equation}
 Both numerator and denominator are elements of the symmetric algebra
@@ -598,33 +667,234 @@ localization and integrality of the Newton class. A character decomposes
 additively into orbit sums, so these integers suffice by \eqref{eq:pittie}.
 
 \begin{lemma}\label{lem:compare}
-Let $\Or$ and $\Or_0$ map to the same orbit $O$ in $L/2L$ and put
-$m=|\Or|/|O|$, $m_0=|\Or_0|/|O|$. If $m_0\mid m$, then
+Suppose $\Or$ and $\Or_0$ map to the same orbit $O$ in $L/2L$.
+Write $h=|\Or|/|O|$, $h_0=|\Or_0|/|O|$. For integers $A,B$ with
+$Ah=Bh_0$ we have
 \[
-                      I(\Or)\equiv (m/m_0)I(\Or_0)\pmod {128}.
+                  A I(\Or)\equiv B I(\Or_0)\pmod {2^{j+1}} .
 \]
 \end{lemma}
 
 \begin{proof}
 In $\operatorname{Sym}_{\Z} L$, successive squaring gives
-$(x+2y)^{64}\equiv x^{64}\pmod{128}$. The fibres over $O$ have constant
-size by transitivity. Thus the numerator of each term in
-\eqref{eq:ABBV} agrees modulo $128$ with $m/m_0$ times its counterpart.
-Multiply both sums by the product $D_*$ of all their common Euler
-denominators, taken once per coset. Every root is primitive in $L$,
-so $D_*$ reduces to a nonzero polynomial in the domain
-$\operatorname{Sym}_{\F}(L/2L)$. The integer difference of the two
-integrals times $D_*$ is divisible by $128$ coefficientwise. Comparing
-one odd coefficient of $D_*$ proves the congruence.
+$(x+2y)^m\equiv x^m\pmod{2^{j+1}}$. The fibres over $O$ have
+constant size by transitivity. The two weighted numerators therefore
+agree modulo $2^{j+1}$ in every term of \eqref{eq:ABBV}.
+Clear denominators by their product, taken once per coset. A root is
+primitive in each of the three weight lattices since it pairs to one
+with some coroot up to sign. The product thus reduces to a nonzero
+polynomial in the domain $\operatorname{Sym}_{\F}(L/2L)$. It has an
+odd coefficient. Comparing that coefficient in the cleared identity
+for the two integer integrals gives the congruence.
 \end{proof}
+
+\subsection{Exact evaluation by the Weyl denominator}
+For $B=G,K$ write
+\[
+  \Delta_B(z)=\prod_{\alpha\in\Phi_B^+}(\alpha,z),\qquad
+  \rho_B=\tfrac12\sum_{\alpha\in\Phi_B^+}\alpha .
+\]
+The following formula replaces the fixed point fractions by polynomial
+multiplication over the integers.
+
+\begin{lemma}\label{lem:alternant}
+For every $W_0$-orbit in $L$,
+\begin{equation}\label{eq:alt}
+ I(\Or)=\frac{m!}{\Delta_G(\rho_G)}
+             [t^m]\sum_{\mu\in\Or}\Delta_G(\rho_K+t\mu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak A_B$ be the signed sum over the Weyl group of $B$.
+At a regular $z$, evaluate the following quotient at $\exp(sz)$,
+where the exponentials are formal.
+\[
+ \frac{\mathfrak A_G(e^{\rho_K}\sum_{\mu\in\Or}e^{t\mu})}
+      {\mathfrak A_G(e^{\rho_G})}.
+\]
+The limit as $s\to0$ is $\sum_\mu\Delta_G(\rho_K+t\mu)/\Delta_G(\rho_G)$.
+Indeed the leading alternating term has degree $|\Phi_G^+|$ and is proportional
+to the product of the discriminants in the weight and in $z$. This
+follows by divisibility by the root hyperplanes in each variable, with
+nonzero constant fixed by the Weyl denominator identity. The computation
+applies coefficientwise in $t$.
+
+Alternatively, group the numerator into cosets modulo $W_0$ and use
+invariance of the orbit sum. The denominator identity for $K$ gives
+leading term $s^{|\Phi_K^+|}\Delta_K(w^{-1}z)$ for the translated alternant.
+The coefficient of $t^m$ in the translated orbit sum is
+$s^m\sum_\mu(w\mu,z)^m/m!$. Since $|\Phi_K^+|+m=|\Phi_G^+|$, the limit of
+this coefficient divided by the denominator is the sum in
+\eqref{eq:ABBV} divided by $m!$. Here
+$\det(w)\Delta_K(w^{-1}z)/\Delta_G(z)=
+1/\prod_{\alpha\in\Psi}(w\alpha,z)$, so all orientation signs agree.
+\end{proof}
+
+For each weight $\mu$ of an orbit initialize $c_0=1$ and
+$c_1=\cdots=c_m=0$. For every positive root of $G$ put
+$a=(\alpha,\rho_K)$, $b=(\alpha,\mu)$ and perform
+\[
+ \begin{aligned}
+ c_k&\gets a c_k+b c_{k-1}&& (k=m,m-1,\ldots,1),\\
+ c_0&\gets a c_0 .
+ \end{aligned}
+\]
+Inductively the $c_k$ are the coefficients of the partial product
+modulo $t^{m+1}$. Sum the final $c_m$ over the orbit, multiply by
+$m!$ and divide by $\Delta_G(\rho_G)$. This integer recurrence
+computes all the entries below.
+
+\subsection{EIII and EVI}\label{sec:lower}
+Use the roots of $E_8$ described in Section~\ref{sec:geometry}
+with the last $8-r$ coordinates equal, where $r=5$ for $E_6$ and
+$r=6$ for $E_7$. These are the systems of types $E_6,E_7$ of ranks
+six and seven with $72,126$ roots respectively. Indeed the integral
+roots give $D_r$ and, for $r=6$, the two roots $\pm(e_7+e_8)$.
+The remaining roots are the half-roots with equal tail coordinates.
+They connect these systems and give irreducible simply laced systems of
+the indicated ranks and sizes. The integral roots are the isotropy roots
+in the models of \cite[\S\S8.2--8.3]{JRT}. We take the common tail
+coordinate first in lexicographic order, then the first $r$ coordinates.
+Thus the positive tangent weights have positive tail. The isotropy
+Weyl group acts on the first $r$ positions by permutations and even
+sign changes. For EVI there is also the independent tail sign change.
+
+For $\lambda=(x_1,\ldots,x_r,c,\ldots,c)$ encode the weight as
+\[
+                Y=(2x_1,\ldots,2x_r,2(8-r)c).
+\]
+The full weight lattice consists of the integral $Y$ with the first
+$r$ entries of one parity and $\sum Y_i\equiv0\pmod4$. Indeed the
+$D_r$ roots give the parity condition. Pairing with the all-positive
+half-root gives the sum condition, and the other positive half-roots
+differ from it by elements of the $D_r$ root lattice. For EVI the sum
+condition also forces $2c$ integral, as required by the $A_1$ root.
+In particular, the integral coordinates
+\begin{equation}\label{eq:key}
+       Y_1,\quad (Y_i-Y_1)/2\ (2\le i\le r),\quad
+                       \textstyle\sum Y_i/4
+\end{equation}
+are unrestricted and recover $Y$ uniquely. Reducing these coordinates
+modulo two detects equality in $L/2L$. This uses the full weight lattice
+of the simply connected group, an important distinction for $E_7$
+whose root lattice has index two.
 
 \begin{table}[ht]
 \centering\small
-\caption{Six lifts and their exact integrals. Here $1^a$ denotes a
-string of $a$ entries equal to one.}\label{tab:orbit}
+\caption{Weights for EIII and EVI in the encoding $Y$.
+A superscript within a tuple indicates repetition.
+The last column is the signed Newton number.}\label{tab:lower}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$P$ & $Y$ & $|O|$ & $|\Or_0|$ & $h_0$ & $I(\Or_0)$\\
+\midrule
+EIII & $(0^5,0)$      & 1 & 1 & 1 & 0\\
+     & $(0^5,4)$      & 1 & 1 & 1 & 78\\
+     & $(2,0^4,2)$    & 10 & 10 & 1 & 78\\
+     & $(2^2,0^3,0)$  & 20 & 40 & 2 & $525\,096$\\
+     & $(1^5,3)$      & 16 & 16 & 1 & $-262\,548$\\
+     & $(1^5,7)$      & 16 & 16 & 1 & $-57\,388\,188$\\
+\midrule
+EVI  & $(0^6,0)$      & 1 & 1 & 1 & 0\\
+     & $(0^6,4)$      & 1 & 2 & 2 & $141\,430\,680$\\
+     & $(2,0^5,2)$    & 12 & 24 & 2 & 0\\
+     & $(2^2,0^4,0)$  & 30 & 60 & 2 & $424\,292\,040$\\
+     & $(2^3,0^3,2)$  & 20 & 320 & 16 & $-6\,862\,999\,553\,844\,480$\\
+     & $(1^6,2)$      & 32 & 64 & 2 & $-565\,722\,720$\\
+     & $(1^5,-1,0)$   & 16 & 32 & 2 & 0\\
+     & $(1^5,-1,4)$   & 16 & 64 & 4 & $1\,715\,749\,888\,461\,120$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For clarity, Table~\ref{tab:lower} is a finite calculation with the
+following verification. For each $Y$ generate all the signed permutations
+described above and discard repetitions. Form a second set by applying
+\eqref{eq:key} modulo two to every element. These second sets are
+pairwise disjoint within each plane and have total sizes $64$ and
+$128$, hence exhaust $L/2L$. To check the last column, the script
+\texttt{check\_lower\_alternant.py} uses Lemma~\ref{lem:alternant} and
+tests residue equality by pairing with all the roots modulo two.
+Independently, \texttt{check\_lower\_localization.py} uses
+\eqref{eq:key} and evaluates \eqref{eq:ABBV} at two regular points with
+first $r$ coordinates $4b^i$ for $0\le i<r$ and tail $4b^r$, for
+$b=2,3$. The orbit of the tail vector for EIII and of its unoriented
+line for EVI has size $27$ and $63$, respectively, by reflection
+enumeration. Since $W_0$ stabilizes the respective marker and these
+sizes equal the Weyl indices, this enumerates all cosets. Changing
+the choice of positive half-roots to positive first coordinate for
+the second EVI check reverses $16$ signs and preserves the orientation.
+
+\begin{proposition}\label{prop:lower}
+The ideals of integrated $s_m$ on EIII and EVI are respectively
+$2\Zt$ and $8\Zt$. The characters attaining these valuations have
+weights
+\[
+   \omega=(0^5,(2/3)^3)\quad\text{on EIII},\qquad
+   \{\alpha,-\alpha\},\quad \alpha=e_7+e_8\quad\text{on EVI}.
+\]
+Here $(2/3)^3$ inside the tuple means three equal entries.
+\end{proposition}
+
+\begin{proof}
+On EIII the character $\omega$ defines a line bundle with first Chern
+class $t_2$. It generates $H^2(P;\Z)$ since the all-positive half-root
+as a cocharacter pairs to one with $\omega$. Indeed the corresponding
+loop in $K$ determines a sphere via $\pi_2(P)\cong\pi_1(K)$, on which
+the Chern number is one up to sign. The group $H^2(P;\Z)$ is cyclic.
+The group $H^4(P;\Z)$ is generated by $t_2^2$
+\cite[\S3]{Hoekzema}. Also $\ev{t_2^{16}}{P}=78$ by the second row
+of Table~\ref{tab:lower}, in agreement with \cite[Lemma~3.3]{Hoekzema}.
+For any complex bundle $a$, $s_{16}(a)\equiv c_1(a)^{16}\bmod2$
+by the splitting principle. Thus every Newton number is even, and
+the line attains valuation one.
+
+On EVI the central inversion belongs to $W_0$. For an orbit over a
+nonzero residue, opposite weights pair up in each fibre, so both $h$
+and $h_0$ in Lemma~\ref{lem:compare} are even. Thus
+\begin{equation}\label{eq:EVI}
+              (h_0/2)I(\Or)\equiv(h/2)I(\Or_0)\pmod{64}.
+\end{equation}
+For every nonzero residue row of EVI put $b=\ord(h_0/2)$. The table
+gives $b\le3$ and $2^{3+b}\mid I(\Or_0)$. In particular the row with
+$h_0=16$ has valuation eight, and the row with $h_0=4$ has valuation
+six. Since $3+b\le6$, equation~\eqref{eq:EVI} implies $8\mid I(\Or)$.
+Over the zero residue Lemma~\ref{lem:compare} gives divisibility by
+$64$ directly. The pair $\pm\alpha$ attains valuation three.
+The passage to all classes follows from \eqref{eq:pittie}.
+\end{proof}
+
+\begin{remark}\label{rem:EIIIreal}
+On EIII the conjugation-fixed subgroup and the image of
+complexification both have top pairing $2^{-13}\Zt$.
+To see the extra divisibility, write the Chern polynomial with alternating
+signs as $\prod_{i\ge1}(1-b_i t^i)$ by successively matching coefficients.
+Its negative logarithmic derivative times $t$ gives
+$s_{16}=\sum_{i\mid16} i b_i^{16/i}$. Since $b_1=c_1$, $b_2=-c_2$,
+\[
+           s_{16}\equiv c_1^{16}+2c_2^8\pmod4.
+\]
+This identity holds for virtual bundles as well. A fixed class has
+$c_1=0$ because $H^2$ is torsion free. Its $c_2$ is a multiple of
+$t_2^2$, so the integrated right side vanishes modulo four. One may
+clear odd denominators first. The sum of the line and its conjugate
+is a complexification and has Newton number $156$, giving equality.
+\end{remark}
+
+\subsection{EVIII}
+We return to \eqref{eq:lattice}, with $W_0=W(D_8)$ acting by
+permutations and even sign changes. Require the first nonzero coordinate
+of a positive root to be positive, so $\rho_K=(7,6,5,4,3,2,1,0)$ and
+$\rho_G=(23,6,5,4,3,2,1,0)$. Here $|\Phi_K^+|=56$, $|\Phi_G^+|=120$.
+Use the same signed permutation enumeration on all eight coordinates.
+
+\begin{table}[ht]
+\centering\small
+\caption{EVIII. Six lifts and their exact integrals.}\label{tab:orbit}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-$\lambda_0$ & $|O|$ & $|\Or_0|$ & $m_0$ & $I(\Or_0)/\NN$\\
+$\lambda_0$ & $|O|$ & $|\Or_0|$ & $h_0$ & $I(\Or_0)/\NN$\\
 \midrule
 $0$ & 1 & 1 & 1 & 0\\
 $2e_1$ & 1 & 16 & 16 & 1\\
@@ -642,7 +912,7 @@ $(3,-1,1^6)/2$ & 64 & 1024 & 16 & $-8$\\
 
 \begin{lemma}\label{lem:mult}
 Table~\ref{tab:orbit} lists all residue orbits. In each row the indicated
-$m_0$ divides the multiplicity of every orbit lying over that row.
+$h_0$ divides the multiplicity of every orbit lying over that row.
 \end{lemma}
 
 \begin{proof}
@@ -674,7 +944,7 @@ nonzero entries. This gives divisibility by $16$ even after dividing
 by $70$.
 
 For either half-integral row all coordinates are nonzero, so the
-sign group gives a factor $128$, hence $2\mid m$. In the last row
+sign group gives a factor $128$, hence $2\mid h$. In the last row
 write the absolute coordinates as $b_i/2$ with $b_i$ positive odd
 integers. The equality $\mathfrak q=0$ reads
 \[
@@ -683,74 +953,11 @@ integers. The equality $\mathfrak q=0$ reads
 Some value $b$ occurs an odd number $n_b$ of times. Put
 $D'=8!/\prod_c n_c!$. The number of arrangements with $b$ in
 the first slot is $n_bD'/8$, an integer. Thus $8\mid D'$, and
-$m=2^7D'/64=2D'$ is divisible by $16$.
+$h=2^7D'/64=2D'$ is divisible by $16$.
 \end{proof}
 
-\subsection{Exact evaluation by the Weyl denominator}
-For $B=G,K$ write
-\[
-  \Delta_B(z)=\prod_{\alpha\in\Phi_B^+}(\alpha,z),\qquad
-  \rho_B=\tfrac12\sum_{\alpha\in\Phi_B^+}\alpha .
-\]
-Thus $\rho_K=(7,6,5,4,3,2,1,0)$ and
-$\rho_G=(23,6,5,4,3,2,1,0)$.
-The following formula replaces the $135$ fractions by polynomial
-multiplication over the integers.
-
-\begin{lemma}\label{lem:alternant}
-For every $W_0$-orbit in $L$,
-\begin{equation}\label{eq:alt}
- I(\Or)=\frac{64!}{\Delta_G(\rho_G)}
-             [t^{64}]\sum_{\mu\in\Or}\Delta_G(\rho_K+t\mu).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Let $\mathfrak A_B$ be the signed sum over the Weyl group of $B$.
-At a regular $z$, evaluate the following quotient at $\exp(sz)$,
-where the exponentials are formal.
-\[
- \frac{\mathfrak A_G(e^{\rho_K}\sum_{\mu\in\Or}e^{t\mu})}
-      {\mathfrak A_G(e^{\rho_G})}.
-\]
-The limit as $s\to0$ is $\sum_\mu\Delta_G(\rho_K+t\mu)/\Delta_G(\rho_G)$.
-Indeed the leading alternating term has degree $120$ and is proportional
-to the product of the discriminants in the weight and in $z$. This
-follows by divisibility by the root hyperplanes in each variable, with
-nonzero constant fixed by the Weyl denominator identity. The computation
-applies coefficientwise in $t$.
-
-Alternatively, group the numerator into cosets modulo $W_0$ and use
-invariance of the orbit sum. The denominator identity for $K$ gives
-leading term $s^{56}\Delta_K(w^{-1}z)$ for the translated alternant.
-The coefficient of $t^{64}$ in the translated orbit sum is
-$s^{64}\sum_\mu(w\mu,z)^{64}/64!$. Since $56+64=120$, the limit of
-this coefficient divided by the denominator is the sum in
-\eqref{eq:ABBV} divided by $64!$. Here
-$\det(w)\Delta_K(w^{-1}z)/\Delta_G(z)=
-1/\prod_{\alpha\in\Psi}(w\alpha,z)$, so all orientation signs agree.
-\end{proof}
-
-For reproducibility we specify the full recurrence used in the last
-column of Table~\ref{tab:orbit}. Generate the orbit of each listed
-weight by adjacent permutations and changing the signs of the first
-two coordinates, discarding repetitions. For each $\mu$ initialize
-$c_0=1$ and $c_1=\dots=c_{64}=0$. For each of the $120$ positive
-roots put $a=(\alpha,\rho_K)$, $b=(\alpha,\mu)$ and perform
-\[
- \begin{aligned}
- c_k&\gets a c_k+b c_{k-1}&& (k=64,63,\ldots,1),\\
- c_0&\gets a c_0 .
- \end{aligned}
-\]
-Inductively the $c_k$ are the coefficients of the partial product
-modulo $t^{65}$. Summing the final $c_{64}$ and multiplying by
-$64!/\Delta_G(\rho_G)$ gives, in row order,
-\[
-                      0,\quad\NN,\quad0,\quad7\NN,\quad0,\quad-8\NN.
-\]
 The accompanying file \texttt{check\_alternant.py} implements exactly
-this recurrence with integer arithmetic. A separate calculation in
+the recurrence of Lemma~\ref{lem:alternant} with integer arithmetic. A separate calculation in
 \texttt{check\_eviii\_newton.py} evaluates \eqref{eq:ABBV} with rational
 arithmetic at $(0,1,2,3,4,5,6,8)$ and $(1,2,4,8,16,32,64,128)$.
 It enumerates distinct translates of the residue of $2e_1$,
@@ -758,52 +965,98 @@ which is fixed by $W_0$. Finding $135$ distinct translates verifies
 that this enumerates all cosets. Both evaluations give the same list.
 
 \begin{proof}[Proof of Theorem~\ref{thm:P}]
-Lemmas~\ref{lem:compare} and~\ref{lem:mult} and the last column of
-Table~\ref{tab:orbit} show that every $I(\Or)$ is divisible by $128$.
-The orbit of $2e_1$ attains valuation seven. By \eqref{eq:pittie}
-and $\ord(64!)=63$, this gives $\Dlt(P)=2^{-56}\Zt$.
-Proposition~\ref{prop:test} and \eqref{eq:128} imply the nonvanishing.
-The duality and exactness assertions follow from \eqref{eq:equiv}.
+For EVIII use $A=1$ and $B=h/h_0$ in Lemma~\ref{lem:compare},
+as allowed by Lemma~\ref{lem:mult}. Table~\ref{tab:orbit}
+then gives $128\mid I(\Or)$ for every orbit and equality in
+valuation for the orbit of $2e_1$. Together with
+Proposition~\ref{prop:lower} the three minimal valuations are
+$1,3,7$, respectively. Subtracting these from $\ord(m!)=m-1$
+gives $D=14,28,56$, that is $D=7m/8$ in the three cases.
+
+For each plane let $x$ denote the virtual class of rank zero obtained
+from the extremal orbit by subtracting its cardinality. The next table
+uses $T$ from \eqref{eq:T}. The last column gives a representative
+in $\KU^0(P)$ of a $J$-homology preimage, when one exists.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+$P$ & $D$ & $d_j$ & $2^e$ & $T(h_J(\bar\theta))$ &
+$\im T(d_P)_*$ in $\Z/2^e$ & Class\\
+\midrule
+EIII &14&11&64&32&$\langle4\rangle$&$8x$\\
+EVI &28&26&128&64&$\langle16\rangle$&$4x$\\
+EVIII &56&57&256&128&$0$&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the image is generated by $2^{m-D}$ by Proposition~\ref{prop:test}.
+Multiplication of $x$ by $2^{D-d_j}$ in the first two rows gives the
+required value up to an odd factor, immaterial on the element of
+order two. In the last row \eqref{eq:128} and \eqref{eq:equiv}
+exclude a spherical lift and give the asserted Thom conclusion.
 \end{proof}
 
-\section{A transfer and a finite Moore correction}\label{sec:transfer}
+\section{Geometric transfers and finite Moore corrections}\label{sec:transfer}
 
-\subsection{The extremal orbit as a geometric transfer}
-Let $V$ be the real $16$-dimensional vector representation of
+\subsection{Three realizations of the extremal orbit}
+We realize the class $x$ used in Theorem~\ref{thm:P} by the same
+operation on three bundles $\pi:E\to P$ with a complex line $L_2$
+over $E$. Let $n_P$ be the Newton number of the chosen orbit, so that
+\[
+      n_{\mathrm{EIII}}=78,\qquad
+      n_{\mathrm{EVI}}=141\,430\,680,\qquad
+      n_{\mathrm{EVIII}}=\NN .
+\]
+For EIII let $\pi$ be the identity and let $L_2$ be the line defined
+by the character $\omega$ of Proposition~\ref{prop:lower}.
+
+For EVI use the homogeneous sphere bundle \cite[(1.1.1)]{Nakagawa}
+\[
+ E=E_7/(\Spn(12)\cdot U(1))
+       \ \xrightarrow{\pi}\ E_7/(\Spn(12)\cdot\mathrm{Sp}(1)).
+\]
+Here the dot denotes the image of the product under the isotropy
+homomorphism. The fibre is $\mathrm{Sp}(1)/U(1)=\CP^1$. Let $L_2$
+be the vertical tangent bundle regarded as a complex line. The central
+involution acts trivially on this line since the tangent character
+on the covering circle has weight two. At the two torus fixed points
+its weights are $\alpha$ and $-\alpha$. Hence the reduced orbit class is
+the complexified adjoint representation of the $\mathrm{Sp}(1)$
+factor, minus its rank three. The transfer integral in this case is
+also the integral of $c_1(L_2)^{33}$ on the total space, since
+$e(T_\pi)=c_1(L_2)$. The value agrees with the degree of the
+$E_7$ adjoint variety tabulated in \cite[Table~2]{MV}.
+
+For EVIII let $V$ be the real $16$-dimensional vector representation of
 $\Spn(16)$. The nonidentity element of $\ker\Delta^+$ acts as $-I$
 on $V$. Thus the action on the Grassmannian of oriented $2$-planes
-descends to $K$. Regard its tautological oriented Euclidean plane as a
-complex line $\ell_0$. The central element acts by $-1$ on $\ell_0$,
-so its tensor square descends as well. We obtain
+descends to $K$. Regard the tautological oriented Euclidean plane as
+a complex line $\ell_0$. Its tensor square descends as well, giving
 \[
  \pi:E=G\times_K\gr_2^+(\R^{16})\longrightarrow P,\qquad
        L_2=G\times_K\ell_0^{\otimes2}\longrightarrow E .
 \]
-The fibre is $\SO(16)/(\SO(2)\times\SO(14))$. Its torus fixed
-points are the eight coordinate planes with both orientations. The
-weights of $L_2$ there are $\pm2e_j$ for $1\le j\le8$.
+The torus fixed points in the fibre are the eight coordinate planes
+with both orientations. The weights of $L_2$ there are $\pm2e_i$
+for $1\le i\le8$. The reduced orbit class is
+$[\operatorname{Sym}^2 V_{\mathbb C}]-[\Lambda^2V_{\mathbb C}]-16$,
+since the cross terms cancel. Both squares descend to $K$.
 
 Compose the Becker--Gottlieb transfer $P_+\to E_+$ with the classifying
-map of $L_2$ to $(\CP^\infty)_+$. Project to the reduced target and
-take the reduced source summand. The result factors uniquely up to stable
-homotopy through
+map of $L_2$ to $(\CP^\infty)_+$. Take the reduced component. The result
+factors uniquely up to stable homotopy through
 \[
-                          t:P\longrightarrow A_{64},
+                          t:P\longrightarrow A_m ,
 \]
-since the omitted cells start in degree $130$ and the source has
-dimension $128$. This truncation is applied to the stable composite.
+since the omitted cells start in degree $N+2$ and the source has
+dimension $N$. This truncation applies to the stable composite.
 Let $\mathcal L$ be the universal line with the chosen classifying
 convention, $u_1=c_1(\mathcal L)$ and $z=\mathcal L-1$.
 
 \begin{proposition}\label{prop:trans}
-In reduced $\KU^0(P)$ we have
-\[
- x=t^*z=[\operatorname{Sym}^2 V_{\mathbb C}]
-          -[\Lambda^2 V_{\mathbb C}]-16,\qquad
-                 \ev{t^*(u_1^{64})}{P}=\NN .
-\]
-The brackets denote associated bundles for the indicated descending
-representations.
+In each case $t^*z=x$ in reduced $\KU^0(P)$ and
+$\ev{t^*(u_1^m)}{P}=n_P$.
 \end{proposition}
 
 \begin{proof}
@@ -811,49 +1064,55 @@ For positive $k$ the cohomological transfer formula
 \cite[Theorem~4.3]{BG} gives
 \[
             t^*(u_1^k)=\pi_!\big(e(T_\pi)c_1(L_2)^k\big)
-            \qquad (1\le k\le64).
+            \qquad (1\le k\le m).
 \]
 Compute first for the universal bundle over $BK$ and restrict to the
 common torus. In rational equivariant cohomology the Euler factor of
 the vertical tangent bundle cancels the denominator in the fixed point
-formula on each fibre. The result is $\sum_{j,\pm}(\pm2e_j)^k$.
-Restriction to the torus is rationally injective, so we can pull this
-calculation back to $P$. The difference of the symmetric and exterior
-squares has precisely the virtual weights $\pm2e_j$, since the cross
-terms cancel. Subtracting its rank $16$ and applying the Chern
-character gives the desired equality rationally, hence integrally at
-$2$ by the freeness in \eqref{eq:pittie}. For $k=64$, we obtain the
-second row of Table~\ref{tab:orbit}. Only additivity and naturality
-of the stable transfer have been used.
+formula, giving the sum of the $k$th powers of the line weights listed
+above. Restriction to the torus is rationally injective, so we can pull
+this calculation back to $P$. The positive Chern character components
+of $t^*z$ coincide with those of $x$. Both have rank zero. Freeness in
+\eqref{eq:pittie} gives equality integrally at $2$, and taking $k=m$
+gives the asserted number. This uses the transfer on each power separately.
 \end{proof}
 
+\begin{remark}
+The direct counterpart of the EVIII Grassmann transfer on EVI uses
+$\gr_2^+(\R^{12})$ and the squared tautological line. The central
+quotient acts trivially on both. Its orbit $\{\pm2e_i:1\le i\le6\}$
+gives $13\,266\,805\,087\,339\,920$ by \eqref{eq:alt}, of valuation
+four. Its denominator exponent is $27$. The sphere bundle above is
+essential to our choice of an extremal transfer of exponent $28$.
+\end{remark}
+
 \subsection{Keeping the top cell}
-Let $v_{64}=(1\wedge i)t:P\to W_{64}$. The quotient by $W_{63}$
-is $\Sigma^{128}M$. The lowest Postnikov section gives
-$[P,\Sigma^{128}M]\cong H^{128}(P;\F)$ by dimension. The image of
-$v_{64}$ is zero because $\NN$ is even. Choose a lift $v:P\to W_{63}$
-and a homotopy to $v_{64}$ after inclusion. These choices define
+Let $v_{m}=(1\wedge i)t:P\to W_{m}$. The quotient by $W_{m-1}$
+is $\Sigma^{N}M$. The lowest Postnikov section gives
+$[P,\Sigma^{N}M]\cong H^{N}(P;\F)$ by dimension. The image of
+$v_{m}$ is zero because $n_P$ is even. Choose a lift $v:P\to W_{m-1}$
+and a homotopy to $v_{m}$ after inclusion. These choices define
 \begin{equation}\label{eq:correction}
  \Ps=\fib(v)\xrightarrow{r}P,\qquad
- \Ps\longrightarrow\widehat P=\fib(v_{64}) .
+ \Ps\longrightarrow\widehat P=\fib(v_{m}) .
 \end{equation}
-The cells of $W_{63}$ are in degrees $2$ through $127$. The rotated
-triangle $\Sigma^{-1}W_{63}\to\Ps\to P$ gives the asserted dimension
+The cells of $W_{m-1}$ are in degrees $2$ through $N-1$. The rotated
+triangle $\Sigma^{-1}W_{m-1}\to\Ps\to P$ gives the asserted dimension
 bounds. The map $r$ is a rational equivalence, and induces isomorphisms
-on integral homology and mod-two cohomology in degree $128$. Define
+on integral homology and mod-two cohomology in degree $N$. Define
 $[\Ps]$ by $r_*[\Ps]=[P]$. If $X^\sharp=\fib(v|_X)$, the cofiber
-of $X^\sharp\to\Ps$ is $S^{128}$ by comparison of the two fibre
+of $X^\sharp\to\Ps$ is $S^{N}$ by comparison of the two fibre
 sequences. The quotient map is $qr$.
 
 The Wu formula $w=\Sq(\nu)$ \cite[\S11]{MS} gives
 \[
-            \mu_P=w_{128}(TP)=\Sq^{64}\nu_{64}(P).
+            \mu_P=w_{N}(TP)=\Sq^{m}\nu_{m}(P).
 \]
 Indeed the Euler characteristic is odd, the Wu classes above degree
-$64$ vanish by instability and Poincar\'e duality, and the lower ones
-cannot contribute in degree $128$. Hence
+$m$ vanish by instability and Poincar\'e duality, and the lower ones
+cannot contribute in degree $N$. Hence
 \begin{equation}\label{eq:Wu}
-            \Sq^{64}r^*\nu_{64}(P)=r^*\mu_P\ne0 .
+            \Sq^{m}r^*\nu_{m}(P)=r^*\mu_P\ne0 .
 \end{equation}
 This last assertion is an identity of stable cohomology operations.
 It uses no multiplication on $\Ps$.
@@ -863,31 +1122,31 @@ By the Moore cofiber sequence $\widehat P$ occurs in a homotopy
 pullback square
 \begin{equation}\label{eq:pull}
  \begin{array}{ccc}
- \widehat P&\xrightarrow{\widehat s}& A_{64}\\
+ \widehat P&\xrightarrow{\widehat s}& A_{m}\\
  \downarrow&&\downarrow 2\\
- P&\xrightarrow{t}&A_{64}.
+ P&\xrightarrow{t}&A_{m}.
  \end{array}
 \end{equation}
 Denote the composite from $\Ps$ to the upper right corner by $s$.
 Then $2s=tr$ in the stable category. Therefore $y_1=s^*z$ satisfies
 \begin{equation}\label{eq:half}
                2y_1=r^*x,\qquad
-         \ev{\ch_{64}(y_1)}{\Ps}=\frac{\NN}{2\cdot64!}.
+         \ev{\ch_{m}(y_1)}{\Ps}=\frac{n_P}{2\cdot m!}.
 \end{equation}
-The valuation of this number is $7-1-63=-57$.
+The valuation of this number is $-(D+1)$, with $D=7m/8$.
 
 \begin{proposition}\label{prop:linear}
-We have $\KU^1(\Ps)=0$, $\Dlt(\Ps)=2^{-57}\Zt$, and a natural short
+We have $\KU^1(\Ps)=0$, $\Dlt(\Ps)=2^{-(D+1)}\Zt$, and a natural short
 exact sequence
 \begin{equation}\label{eq:KU}
  0\longrightarrow\KU^0(P)\xrightarrow{r^*}\KU^0(\Ps)
-       \xrightarrow{\delta} \KU^0(A_{63})/2\longrightarrow0.
+       \xrightarrow{\delta} \KU^0(A_{m-1})/2\longrightarrow0.
 \end{equation}
-Identify the last term with the ideal $(z)$ in $\F[z]/(z^{64})$.
+Identify the last term with the ideal $(z)$ in $\F[z]/(z^{m})$.
 Then
 \[
-   2^{64}\ev{\ch_{64}(a)}{\Ps}
-       \equiv128\,[z]\delta(a)\pmod {256},
+   2^{D+1}\ev{\ch_m(a)}{\Ps}
+       \equiv [z]\delta(a)\pmod {2},\qquad D=7m/8,
 \]
 where $[z]$ extracts the coefficient of $z$.
 \end{proposition}
@@ -902,22 +1161,22 @@ gives \eqref{eq:KU} and $\KU^1(\Ps)=0$. Every class doubles into
 $r^*\KU^0(P)$. Theorem~\ref{thm:P} gives the upper bound on denominators
 and \eqref{eq:half} attains it.
 
-For $1\le k\le64$ put $y_k=s^*(z^k)$. The map $\delta$ is restriction
-along $\Sigma^{-1}W_{63}\to\Ps$ followed by the Moore identification.
+For $1\le k\le m$ put $y_k=s^*(z^k)$. The map $\delta$ is restriction
+along $\Sigma^{-1}W_{m-1}\to\Ps$ followed by the Moore identification.
 By the map of fibre sequences from \eqref{eq:correction} and
 \eqref{eq:pull}, the composite
-$\Sigma^{-1}W_{63}\to\Ps\xrightarrow{s}A_{64}$ is, up to sign, the
-Moore boundary to $A_{63}$ followed by inclusion. Hence
-$\delta(y_k)=z^k|_{A_{63}}\bmod2$.
+$\Sigma^{-1}W_{m-1}\to\Ps\xrightarrow{s}A_{m}$ is, up to sign, the
+Moore boundary to $A_{m-1}$ followed by inclusion. Hence
+$\delta(y_k)=z^k|_{A_{m-1}}\bmod2$.
 Naturality of the Chern character and $2s=tr$ give
 \begin{equation}\label{eq:coeff}
- \ev{\ch_{64}(y_k)}{\Ps}
-    =\frac{\NN}{2\cdot64!}\, c_k,\qquad
- c_k=\sum_{j=0}^k(-1)^{k-j}\binom kj j^{64}.
+ \ev{\ch_{m}(y_k)}{\Ps}
+    =\frac{n_P}{2\cdot m!}\, c_k,\qquad
+ c_k=\sum_{j=0}^k(-1)^{k-j}\binom kj j^{m}.
 \end{equation}
 This computes the Chern character of $z^k$ on the projective space
 before applying $s^*$. The stable map $s$ need not preserve products.
-The coefficient $c_k$ counts surjections of a $64$-element set onto a
+The coefficient $c_k$ counts surjections of an $m$-element set onto a
 $k$-element set, so $c_1=1$ and $k!\mid c_k$. Thus only $y_1$
 contributes a nonzero residue. The pullbacks from $P$ contribute zero
 by Theorem~\ref{thm:P}, which proves the formula.
@@ -925,58 +1184,65 @@ by Theorem~\ref{thm:P}, which proves the formula.
 
 \begin{corollary}\label{cor:real}
 The image of the pairing on conjugation-fixed classes in $\KU^0(\Ps)$,
-and on the image of $\KO^0(\Ps)$ under complexification, is $2^{-56}\Zt$.
+and on the image of $\KO^0(\Ps)$ under complexification, is $2^{-D}\Zt$.
 \end{corollary}
 
 \begin{proof}
 The quotient in \eqref{eq:KU} is equivariant for complex conjugation
 by naturality of the Moore boundary. There, conjugation acts by
 \[
-                       z\longmapsto (1+z)^{-1}-1=z+z^2+\cdots+z^{63}.
+                       z\longmapsto (1+z)^{-1}-1=z+z^2+\cdots+z^{m-1}.
 \]
 If a polynomial is fixed, comparison of its quadratic coefficients
 forces its linear coefficient to vanish. Proposition~\ref{prop:linear}
-gives the bound. Complexifications are fixed, and $r^*x$ is the
-complexification of the real virtual bundle in
-Proposition~\ref{prop:trans} formed before complexifying $V$. Its
-valuation is $-56$, so both bounds are attained.
+gives the bound. Complexifications are fixed. The sum $y_1+\overline y_1$
+is the complexification of the realification of $y_1$. Its top
+Chern character is twice that of $y_1$ since $m$ is even, so
+\eqref{eq:half} shows that it attains the bound in all three cases.
 \end{proof}
+
+On the original spaces EVI and EVIII the extremal classes are already
+complexifications. On EIII, Remark~\ref{rem:EIIIreal} gives the
+smaller real exponent $13$. Thus the Moore correction raises the
+real exponent only on EIII.
 
 \section{The obstruction to a spherical lift}\label{sec:moore}
 
-By Proposition~\ref{prop:test} and \eqref{eq:half}, $y_1$ supplies
-a class in $J_{127}C_{\Ps}$ with image under $T(d_{\Ps})_*$ equal to
-$128$. Both this image before applying $T$ and $h_J(\bar\theta)$ lie
-in the image of the cyclic summand of \eqref{eq:splitting}. The
-injectivity of $T$ there proves the full equality in $J_{127}Q$.
-We now test for a lift by a sphere.
+For each corrected plane the image under $T(d_{\Ps})_*$ is generated
+by $2^{m-D-1}$ modulo $2^e$ by Proposition~\ref{prop:test}.
+In the three cases these are $2$ modulo $64$, $8$ modulo $128$ and
+$128$ modulo $256$. Multiplying $y_1$ by $16,8,1$, respectively,
+gives $2^{e-1}$ in this test. Both the resulting image and
+$h_J(\bar\theta)$ belong to the image under $m_Q$ of the cyclic
+summand in \eqref{eq:splitting}. The injectivity of $T$ there proves
+equality in $J_{N-1}Q$.
 
 \subsection{Removing the linear term}
 Put $A_n^\circ=A_n/A_1$ and $W_n^\circ=A_n^\circ\wedge M$.
 Let $v^\circ$ be the composite of $v$ with projection to
-$W_{63}^\circ$ and let $r^\circ:\Po=\fib(v^\circ)\to P$.
-This spectrum again has cells in degrees $1$ through $128$ and
+$W_{m-1}^\circ$ and let $r^\circ:\Po=\fib(v^\circ)\to P$.
+This spectrum again has cells in degrees $1$ through $N$ and
 carries a top class of degree one over $P$.
 
 \begin{lemma}\label{lem:stunted}
-We have $\KU^1(\Po)=0$ and $\Dlt(\Po)=2^{-56}\Zt$.
+We have $\KU^1(\Po)=0$ and $\Dlt(\Po)=2^{-D}\Zt$.
 \end{lemma}
 
 \begin{proof}
 The quotient map $A_n\to A_n^\circ$ identifies $\KU^0(A_n^\circ)$
 with the span of $z^2,\ldots,z^n$ inside $\KU^0(A_n)$, by restriction
 to $A_1$. Its odd group vanishes. Project the entire pullback construction
-to $A_{64}^\circ$, using the composite of $t$ with the projection.
+to $A_m^\circ$, using the composite of $t$ with the projection.
 As in \eqref{eq:KU}, the new quotient by $(r^\circ)^*\KU^0(P)$
-is $\KU^0(A_{63}^\circ)/2$, and $\KU^1(\Po)=0$. Its basis lifts
-have the values \eqref{eq:coeff} for $2\le k\le63$, since their
-classes pull back to $z^k$ on $A_{64}$. Every $c_k$ in this range
+is $\KU^0(A_{m-1}^\circ)/2$, and $\KU^1(\Po)=0$. Its basis lifts
+have the values \eqref{eq:coeff} for $2\le k\le m-1$, since their
+classes pull back to $z^k$ on $A_m$. Every $c_k$ in this range
 is even. The upper bound follows and $(r^\circ)^*x$ attains it.
 \end{proof}
 
 \subsection{The first two projective cells}
 \begin{lemma}\label{lem:eta}
-Every stable map $W_{63}\to S^2$ restricts trivially to $W_1$.
+Every stable map $W_{m-1}\to S^2$ restricts trivially to $W_1$.
 The obstruction to extending the nonzero restriction over $W_2$
 is $\eta^2p\ne0$ in $[\Sigma M,\st]$, with the suspension of $p$
 understood.
@@ -993,18 +1259,30 @@ The Moore sequence injects $\pi_2\st/2$ into $[\Sigma M,\st]$ via
 $(\Sigma p)^*$, and $\pi_2\st=\Z/2\{\eta^2\}$. This proves the claim.
 \end{proof}
 
+\begin{proposition}\label{prop:equivStunted}
+For all three planes and any $\theta'\in\pi_{N-2}\st$,
+\[
+          (\Sigma\theta')qr=0\quad\Longleftrightarrow\quad
+          (\Sigma\theta')q r^\circ=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The left equality is equivalent by exactness to a factorization
+$(\Sigma\theta')q=\sigma v$ with $\sigma:W_{m-1}\to S^2$.
+Lemma~\ref{lem:eta} forces $\sigma$ to factor through $W_{m-1}^\circ$.
+This gives the right equality. Conversely a factorization through
+$v^\circ$ is one through $v$ by composition with the quotient map.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
-The top class, the square, the denominator assertions and the
-$J$-homology lift have been established in \eqref{eq:Wu},
-Proposition~\ref{prop:linear}, Corollary~\ref{cor:real} and the opening
-paragraph of this section. Let $\theta'$ be any class of stem $126$
-for which $T(h_J(\bar\theta'))$ is defined and nonzero.
-If $(\Sigma\theta')qr=0$, exactness would give a map
-$\alpha:W_{63}\to S^2$ with $(\Sigma\theta')q=\alpha v$.
-Lemma~\ref{lem:eta} implies that $\alpha$ factors through $W_{63}^\circ$.
-It follows that $(\Sigma\theta')q r^\circ=0$, contradicting
-Lemma~\ref{lem:stunted} and Proposition~\ref{prop:test}.
-Taking $\theta'=\theta$ gives the required nonvanishing.
+The top class, square, denominator assertions and $J$-homology lifts
+follow from \eqref{eq:Wu}, Proposition~\ref{prop:linear},
+Corollary~\ref{cor:real} and the opening paragraph of this section.
+For EVIII, Lemma~\ref{lem:stunted} gives $D=56<d_6=57$ on $\Po$.
+Thus by Propositions~\ref{prop:test} and~\ref{prop:equivStunted},
+$(\Sigma\theta')qr\ne0$ whenever $T(h_J(\bar\theta'))$ is defined
+and nonzero. Taking $\theta'=\theta$ gives the required nonvanishing.
 
 More generally, suppose $\gamma\in\pi_{127}C_{\Ps}$ satisfied
 $(d_{\Ps})_*h_J(\gamma)=h_J(\bar\theta)$. Put
@@ -1014,6 +1292,11 @@ $128$ by naturality. But \eqref{eq:equiv} would give
 $(\Sigma\theta')qr=0$, which we have just excluded. This proves the
 assertion for every spherical candidate and every truncation lift.
 \end{proof}
+
+For EIII and EVI, removing the linear term brings the exponent back
+to $14$ or $28$, respectively. Both remain above their thresholds
+$11$ and $26$. Proposition~\ref{prop:equivStunted} still applies, but
+the contradiction in the preceding proof is specific to EVIII.
 
 \subsection{Which Moore extension occurs?}
 Let $\bar\eta:\Sigma M\to\st$ extend $\eta$ along $\Sigma i$.
@@ -1028,7 +1311,7 @@ $i\eta$. Consequently the obstruction in Lemma~\ref{lem:eta} is
 This determines exactly how much of an extension can be recovered
 from the first two projective cells.
 
-For a precise dual comparison, put $C\eta=\cof(\eta:S^1\to\st)$.
+For the dual comparison in the EVIII degrees, put $C\eta=\cof(\eta:S^1\to\st)$.
 Dualizing the correction gives a cofiber
 $\cof(B_P\to B_{\Ps})\simeq\Sigma^{129}DW_{63}$.
 Restriction to $W_2$ maps this cofiber to
@@ -1067,14 +1350,14 @@ separate reason for this choice that applies specifically to the
 extremal class $x$ of Proposition~\ref{prop:trans}.
 
 \begin{proposition}\label{prop:single}
-For every stable $h:P\to\Sigma^a M$ with fibre inclusion
+For each of the three planes and every stable $h:P\to\Sigma^a M$ with fibre inclusion
 $r_h:R_h\to P$, the class $r_h^*x$ is indivisible by two in
 $\KU^0(R_h)$.
 \end{proposition}
 
 \begin{proof}
-The class $x$ is indivisible on $P$ by Theorem~\ref{thm:P} and
-\eqref{eq:Newton}. Write $\KU/2=\cof(2:\KU\to\KU)$ and let
+The class $x$ realizes the sharp denominator on $P$ by
+Theorem~\ref{thm:P} and Proposition~\ref{prop:trans}, so it is indivisible. Write $\KU/2=\cof(2:\KU\to\KU)$ and let
 $\bar x\ne0$ denote its reduction. If $r_h^*x$ were divisible by
 two, then $r_h^*\bar x=0$. Hence $\bar x$ would be pulled back
 from $[\Sigma^a M,\KU/2]$. The stable operation $\psi^3$ induces
@@ -1097,44 +1380,64 @@ To contradict this, use the integral functional on $R(K)$
 By the Weyl character formula each monomial contributes either zero
 or a signed character. Multiplication by a restricted $G$-character
 multiplies $\Phi$ by its dimension. Thus $\Phi$ descends to
-\eqref{eq:pittie}, and extends over $\Zt$. Write $V_{10e_1}$ for the
-$K$-representation of highest weight $10e_1$ and put
-$D(b)=\Delta_G(b)/\Delta_G(\rho_G)$.
-Grouping the alternator first over $W_0$ and using the character
-formula for $K$ replaces $\rho_K$ by $\rho_K+10e_1$ in the numerator
-when the other factor is $W_0$-invariant. Thus with $b=\rho_K+10e_1$,
+\eqref{eq:pittie}, and extends over $\Zt$. In our chosen chambers the half-sums $\rho_K$
+are integral weights of $G$, hence characters of the common maximal torus.
+For EIII and EVI they are respectively $(4,3,2,1,0,0,0,0)$ and
+$(5,4,3,2,1,0,\tfrac12,\tfrac12)$, as one checks in
+\eqref{eq:key}. The EVIII vector was given in Section~\ref{sec:orbits}.
+
+Let $\Or_x$ denote the orbit of the extremal character before rank
+subtraction. Choose the dominant $K$-weight $\lambda$ by the table.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$P$ & $\Or_x$ & $\rho_G-\rho_K$ & $\lambda$\\
+\midrule
+EIII & $\{\omega\}$ & $6\omega$ & $3\omega$\\
+EVI & $\{\alpha,-\alpha\}$ & $8\alpha$ & $5\alpha$\\
+EVIII & $\{\pm 2e_i:1\le i\le8\}$ & $16e_1$ & $10e_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column is half the sum of the positive tangent weights.
+Put $b=\rho_K+\lambda$ and $F_G(w)=\Delta_G(w)/\Delta_G(\rho_G)$.
+Grouping the alternator first over $W_0$, the Weyl character formula
+for the representation $V_\lambda$ replaces $\rho_K$ by $b$ when the
+other factor is $W_0$-invariant. The dimension formula now gives
 \[
- \Phi\big(V_{10e_1}(\psi^3x-x)\big)
-     =\sum_{j,\pm} D(b\pm6e_j)-\sum_{j,\pm}D(b\pm2e_j)=1 .
+ \Phi\big(V_\lambda(\psi^3x-x)\big)
+    =\sum_{\mu\in\Or_x}\big(F_G(b+3\mu)-F_G(b+\mu)\big)=1 .
 \]
-Indeed $b+6e_1=\rho_G$. Every other argument has strictly smaller
-norm, since the first coordinate of $b$ is its unique maximum in
-absolute value. A regular integral weight is Weyl conjugate to
+In each row the first sum contains $\rho_G$ exactly once as its
+argument. All other arguments have smaller norm. In EIII the axis is
+orthogonal to $\rho_K$, in EVI it points along the positive tail of
+$b$, and in EVIII the first coordinate of $b$ is its unique maximum
+in absolute value. A regular integral weight is Weyl conjugate to
 $\rho_G$ plus a dominant weight and therefore has norm at least
-$\|\rho_G\|$. The other $31$ arguments are singular and all their
-terms vanish. The displayed odd value is a contradiction.
+$\|\rho_G\|$. Thus all remaining terms vanish, proving the equality.
+The odd value contradicts divisibility by two.
 \end{proof}
 
 \section{Scope of the obstruction}\label{sec:scope}
 
 To make the two Steenrod operations explicit, consider stable maps
-$S^{127}\xrightarrow{a} Z_0\xrightarrow{\gamma}S^1$ that induce zero on
+$S^{N-1}\xrightarrow{a} Z_0\xrightarrow{\gamma}S^1$ that induce zero on
 mod-two cohomology. Write $C_a,C_\gamma$ for their cofibres. In Jones's
-description \cite{JonesK} one seeks $c\in H^{64}(Z_0;\F)$ satisfying
+description \cite{JonesK} one seeks $c\in H^{m}(Z_0;\F)$ satisfying
 \[
- \Sq^{64}\widetilde c=\mu\ \text{in }H^{128}(C_a;\F),
+ \Sq^{m}\widetilde c=\mu\ \text{in }H^{N}(C_a;\F),
  \qquad
- \Sq^{64}\epsilon=\delta_\gamma c\ \text{in }H^{65}(C_\gamma;\F).
+ \Sq^{m}\epsilon=\delta_\gamma c\ \text{in }H^{m+1}(C_\gamma;\F).
 \]
 Here $\widetilde c$ is the unique lift of $c$ to $C_a$, $\mu$ comes from
 the top quotient, $\epsilon$ restricts to the generator on $S^1$, and
 $\delta_\gamma$ is the cohomology connecting map. For the attaching map
 of $\Ps$, equation~\eqref{eq:Wu} realizes the first equality with $c$
-the restriction of $r^*\nu_{64}(P)$. It makes no assertion about the
+the restriction of $r^*\nu_{m}(P)$. It makes no assertion about the
 second equality.
 
 A compression of the original attaching map changes the extension
-problem. Suppose $f=b a$ with
+problem. Specialize for the moment to EVIII and suppose $f=b a$ with
 $a:S^{127}\to Z_0$ and $b:Z_0\to X$. If $\gamma:Z_0\to S^1$
 makes $\gamma a$ a Kervaire class, then in the exact sequence
 \[
@@ -1147,19 +1450,21 @@ nontrivial obstruction to extension. Jones's account of B\"okstedt's
 lower-dimensional construction provides the motivation for allowing
 this possibility \cite{JonesK,Jones}.
 
-We can also give a numerical test on a proposed compression. Let
-$\tau:C_a\to P$ be the map of cofibres induced by $b$ and the identity
-on $S^{127}$. It is compatible with the two top collapses.
+For each of the three planes take a factorization $f=b a$ through
+a finite spectrum $Z_0$. Write $\tau:C_a\to P$ for the map of
+cofibres induced by $b$ and the identity on $S^{N-1}$. It preserves
+the top collapses.
 
 \begin{corollary}\label{cor:compress}
-Suppose $Z_0$ has cells in dimensions $1$ through $127$, $C_a$ has
-a class in $H_{128}(C_a;\Zt)$ mapping to the generator under collapse,
-and $\KU^1(C_a)=0$. If $\gamma a$ is detected by $h_6^2$, then
+Suppose $Z_0$ is finite with cells in the range $1$ to $N-1$, $C_a$ has
+a class in $H_N(C_a;\Zt)$ mapping to the generator under collapse,
+and $\KU^1(C_a)=0$. If $\gamma a$ is detected by $h_j^2$, then
+$\Dlt(C_a)\supseteq 2^{-d_j}\Zt$.
+For EVIII one must additionally have
 \[
- \Dlt(C_a)\supseteq 2^{-57}\Zt,\qquad
- \big(\KU^0(C_a)/\tau^*\KU^0(P)\big)\otimes\F\ne0.
+ \big(\KU^0(C_a)/\tau^*\KU^0(P)\big)\otimes\F\ne0 .
 \]
-In particular this rules out every such compression for which
+In particular this rules out every such EVIII compression for which
 $b^*:\KU^0(X)\to\KU^0(Z_0)$ is onto.
 \end{corollary}
 
@@ -1167,9 +1472,9 @@ $b^*:\KU^0(X)\to\KU^0(Z_0)$ is onto.
 The indicated top class maps under $\tau$ to $[P]$. Factorization
 through $a$ forces a lift in \eqref{eq:equiv} with $R=C_a$. By
 Proposition~\ref{prop:test} and \eqref{eq:128}, the homomorphism
-$a'\mapsto 2^{64}\ev{\ch_{64}(a')}{C_a}\bmod256$ takes the value
-$128$. This gives a class with valuation exactly $-57$.
-The homomorphism vanishes on $\tau^*\KU^0(P)$ by naturality and
+$a'\mapsto 2^m\ev{\ch_m(a')}{C_a}\bmod 2^e$ takes the value
+$2^{e-1}$. This gives a class with valuation exactly $-d_j$.
+For EVIII the homomorphism vanishes on $\tau^*\KU^0(P)$ by naturality and
 Theorem~\ref{thm:P}. Its image is a nonzero cyclic $2$-group and
 hence surjects onto $\F$. Finally $\KU^0(P)\to\KU^0(X)$ is onto
 since $\KU^1(S^{128})=0$. If $b^*$ were onto, every class on $C_a$
@@ -1178,6 +1483,52 @@ would come from $S^{128}$, hence also from $P$ by compatibility of
 the collapses. This contradicts the nonzero quotient.
 \end{proof}
 
+\subsection{Which lifts use the new classes?}
+There is a further distinction between the planes. Let
+$g:\Ps\to\Po$ be the natural map over $P$ induced by
+$W_{m-1}\to W_{m-1}^\circ$. In the next statement a representative
+of a $J$-homology class means a class in $\KU^0$ mapping to it by the
+surjection of Proposition~\ref{prop:test}.
+
+\begin{corollary}\label{cor:lifts}
+Suppose $\theta$ is detected by $h_j^2$. For EIII and EVI every
+representative of any $J$-homology preimage of $h_J(\bar\theta)$ on
+$C_{\Ps}$ belongs to $g^*\KU^0(\Po)$. For EVIII no such representative
+belongs to that image.
+\end{corollary}
+
+\begin{proof}
+By naturality of \eqref{eq:KU} for the quotient of projective spaces,
+the image of $g^*$ consists exactly of the classes $a$ satisfying
+$[z]\delta(a)=0$. Indeed the map on the right-hand terms includes
+$(z^2)$ into $(z)$ modulo $z^m$, and the left-hand terms agree.
+For any representative $a$ as in the statement,
+\[
+          2^m\ev{\ch_m(a)}{\Ps}\equiv 2^{e-1}\pmod{2^e}.
+\]
+Thus the pairing has valuation $-d_j$. By Proposition~\ref{prop:linear},
+$[z]\delta(a)$ is one exactly when $D+1=d_j$, which holds only for
+EVIII.
+\end{proof}
+
+For comparison write $D_{\mathbb C}(R)$ for the exponent of the
+largest power of two in a denominator on $\KU^0(R)$, and
+$D_{\mathbb R}(R)$ for the corresponding exponent on complexifications.
+The real exponents also hold on the entire conjugation-fixed subgroup.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+$P$ & $d_j$ & $D_{\mathbb C}(P)$ & $D_{\mathbb R}(P)$
+ & $D_{\mathbb C}(\Ps)$ & $D_{\mathbb R}(\Ps)$ & $[z]\delta(a)$\\
+\midrule
+EIII & 11 & 14 & 13 & 15 & 14 & 0\\
+EVI & 26 & 28 & 28 & 29 & 28 & 0\\
+EVIII & 57 & 56 & 56 & 57 & 56 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column refers to Corollary~\ref{cor:lifts}.
 Theorem~\ref{thm:sharp} further shows that preservation of the top
 square together with realization of the full $J$-homology class does
 not suffice for the spherical factorization. The example separates
@@ -1187,17 +1538,18 @@ map, remains outside the scope of these results.
 
 \subsection*{Reproducibility and disclosure}
 The accompanying \href{https://github.com/infinity-topos/Preprint/tree/main/On-the-Jones-Conjecture/checks}{source archive}
-contains the two independent computations of Table~\ref{tab:orbit}
+contains two independent computations of Tables~\ref{tab:lower}
+and~\ref{tab:orbit}
 and checks of the half-spin weights, the coefficients in
 \eqref{eq:coeff}, and the Weyl character pairing in
-Proposition~\ref{prop:single}. All four programs use exact arithmetic
+Proposition~\ref{prop:single}. All six programs use exact arithmetic
 and the Python standard library. The homotopy-theoretic arguments are
 given in the text. OpenAI's ChatGPT assisted in developing the arguments,
 drafting the manuscript, and writing and testing the programs.
 
 \clearpage
 \begin{thebibliography}{99}
-\small
+\small\raggedright
 \setlength{\itemsep}{5pt}
 
 \bibitem{Amelotte}
@@ -1251,6 +1603,11 @@ M.~A. Hill, M.~J. Hopkins and D.~C. Ravenel,
 \href{https://annals.math.princeton.edu/2016/184-1/p01}{\emph{On the nonexistence of elements of Kervaire invariant one}},
 Ann. of Math. (2) \textbf{184} (2016), 1--262.
 
+\bibitem{Hoekzema}
+R.~S. Hoekzema, \emph{Orientability of high-dimensional manifolds
+with odd Euler characteristic},
+\href{https://arxiv.org/abs/2007.05451}{arXiv:2007.05451}.
+
 \bibitem{James}
 I.~M. James, \emph{Reduced product spaces},
 Ann. of Math. (2) \textbf{62} (1955), 170--197.
@@ -1275,6 +1632,11 @@ W.~Lin, G.~Wang and Z.~Xu,
 \emph{On the last Kervaire invariant problem},
 \href{https://arxiv.org/abs/2412.10879v2}{arXiv:2412.10879v2} (2025).
 
+\bibitem{MV}
+A.~Matsuo and A.~P. Veselov,
+\emph{Universal formula for Hilbert series of minimal nilpotent orbits},
+\href{https://arxiv.org/abs/1602.00350}{arXiv:1602.00350}.
+
 \bibitem{MS}
 J.~W. Milnor and J.~D. Stasheff, \emph{Characteristic Classes},
 Annals of Mathematics Studies, vol.~76, Princeton University Press, 1974.
@@ -1283,6 +1645,11 @@ Annals of Mathematics Studies, vol.~76, Princeton University Press, 1974.
 N.~Minami,
 \href{https://doi.org/10.4064/fm-155-3-251-269}{\emph{On the Hurewicz image of the cokernel $J$ spectrum}},
 Fund. Math. \textbf{155} (1998), 251--269.
+
+\bibitem{Nakagawa}
+M.~Nakagawa,
+\href{https://doi.org/10.1215/kjm/1250517617}{\emph{The mod $2$ cohomology ring of the symmetric space EVI}},
+J. Math. Kyoto Univ. \textbf{41} (2001), 535--556.
 
 \bibitem{Rognes}
 J.~Rognes,
