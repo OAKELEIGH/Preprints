@@ -11,6 +11,8 @@ ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument("csv49",type=Path)
 ap.add_argument("db210",type=Path)
 ap.add_argument("charts",type=Path)
+ap.add_argument("--compare-rev4",action="store_true",
+                help="Also check the old stem-77 window and the sphere ranks in stem 124.")
 arg=ap.parse_args()
 arg.dchart=arg.charts/"DC2h5.js"
 def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
@@ -207,9 +209,32 @@ assert cells(K,101,5)[0]=='96,1,13' and len(cells(K,101,5))==2
 assert arrows(K,100,8,2)==[(2,'0','1')]
 assert cells(K,102,2)==['3,1,204'] and cells(K,109,3)==['3,2,204']
 row(K,102,2,'0',None,9997);row(K,109,3,'0',None,9997)
-empty(S,77,[0,1,2]);assert cells(S,77,3)==['3,2,69,1'] and cells(S,77,5)==['8,1,69,1']
-assert not survivor(S,77,4,2)
-assert cells(K,109,5)[0]=='8,1,204'
+# The same C2h5 and bottom map j_K as in Sections 12-14. The comparison
+# over changes of T through d4 is proved geometrically in Section 13.
+# These are raw chart basis indices, not plotted points or SS row numbers.
+for b,k,s,j in [(76,32,1,0),(1676,102,2,0),(1797,101,5,0),(1798,101,5,1),
+                (1914,100,8,4),(2154,110,2,0),(2155,109,3,0),(2224,109,4,0)]:
+ check(K,b,k,s,j)
+assert check(M,1613,108,6,1)==1660
+assert check(K,2276,108,6,2)==2337
+assert cells(M,108,6)[1]==cells(K,108,6)[2]=='1,1,7,1,163,1,0'
+assert not arrows(K,101,5,2) and not arrows(K,109,3,2)
+empty(K,109,range(3))
+assert cells(K,109,4)==['3,2,69,1,13']
+for data in (rows49,rows):
+ row(K,110,2,'0','0',9998,data)
+ row(K,109,4,'0','0',2,data)
+ # The possible d3 is deliberately left open here. Section 18 proves
+ # it zero, using d3^2 and the products checked below.
+ assert arrows(K,108,6,6,data)==[(3,'0',None)]
+print("Section 18: K2224 is a d2 boundary. Only d3 from K2155 can hit K2276.")
+if arg.compare_rev4:
+ empty(S,77,[0,1,2])
+ assert cells(S,77,3)==['3,2,69,1'] and cells(S,77,5)==['8,1,69,1']
+ assert not survivor(S,77,4,2)
+ check(K,2272,109,5)
+ assert cells(K,109,5)[0]=='8,1,204'
+ print("Optional stem-77 check: three grades and the top-cell monomial of K2272.")
 empty(M,46,range(4));assert len(cells(M,46,4))==1
 empty(S,92,range(4)); empty(S,93,range(3))
 assert all(not survivor(S,93,s,1) for s in [3,4]) and survivor(S,93,5,1)==['0']
@@ -221,15 +246,17 @@ row(A,125,4,'0',None,9000)
 print('Checked Ext windows and optional C(theta4) calculation for Sections 17 and 18')
 # Section 19
 empty(S,125,range(5))
-for s in range(6,10):
- assert not survivor(S,124,s,s-5)
-assert survivor(S,124,10,5)==['4'] and cells(S,124,10)[4]=='0,2,367,1'
+assert cells(S,124,10)[4]=='0,2,367,1'
 assert not any(survivor(S,62,s,100) for s in (3,4,5))
 assert arrows(S,124,10,5)==[(2,'1','2,4'),(4,'0','0,3'),(4,'1','0,1,3,4')]
-row(S,124,6,'0','2',9995)
-row(S,124,7,'1','2',9995)
-row(S,124,10,'3','1',9995)
-print('In Section 19 grade 10 is the only candidate in the stated window. Three outgoing rows in grades 6,7,10 use assigned sphere d5 values.')
+if arg.compare_rev4:
+ for s in range(6,10):
+  assert not survivor(S,124,s,s-5)
+ assert survivor(S,124,10,5)==['4']
+ row(S,124,6,'0','2',9995)
+ row(S,124,7,'1','2',9995)
+ row(S,124,10,'3','1',9995)
+ print('Revision 4: three outgoing sphere d5 rows in grades 6, 7 and 10 checked.')
 
 # Check products by reducing a monomial against CW210 relations, independently
 # of chart product edges. A term is (module generator, sorted sphere factors).
@@ -341,6 +368,14 @@ mul(M,226,[2],269)
 mul(M,195,[18,18])
 test(M,0,[1,69,43],1613)
 test(M,0,[1,7,163],1613)
+# Section 18: p' H_0, the two h_3 products and the image under j_K.
+mul(K,76,[96],1797)
+mul(K,1797,[3])
+mul(K,1676,[3],2155)
+u,x=mon(ind[M,1613][3])
+assert u==0 and maps(M,K)[u]=='0'
+test(K,0,x,2276)
+print("Section 18: j_K sends m1613 to K2276, local basis [2] at (108,6).")
 test(M,0,[1,7,7,69],1059)
 test(S,None,[1,163],1162)
 test(S,None,[1,366],2664)

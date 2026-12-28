@@ -23,6 +23,8 @@ if not __debug__:
 ap = argparse.ArgumentParser(description=__doc__)
 for arg in ("csv49", "db210", "charts"):
     ap.add_argument(arg, type=Path)
+ap.add_argument("--compare-rev4", action="store_true",
+                help="Also compute the earlier complete sphere windows in stem 124.")
 opt = ap.parse_args()
 S, N, D = "S0", "C2", "DC2h5"
 rows = defaultdict(list)
@@ -211,6 +213,11 @@ for m in range(1, 9):
         assert (count(partial), count(full)) == (8, 4)
         print("h5^2 length", m, "components 8, complete image 4, common restriction at 4.")
 
+# Both second-layer calculations have zero incoming d2-boundary space.
+assert boundary(N, 80, 12, 2) == {0}
+assert boundary(D, 61, 9, 2) == {0}
+print("Second layers: B2 vanishes in N(80,12) and D(61,9).")
+
 # Lifting along q_D. The two unresolved d4 sources are allowed.
 assert not any(basis(N, k, s) for k in (94, 95) for s in range(4))
 assert cells[N, 94, 4] == ["1,1,7,2,69,1,0"] and cells[N, 94, 5] == [q[192]]
@@ -242,18 +249,36 @@ assert cells[S, 93, 5][0] == "1,1,163,1"
 print("Moore flags: dimensions (2,0,1,2), complete image (2,0,0,1).")
 print("Five projection coordinates checked. The nU lift uses geometry, not an open d4.")
 
+# On the sphere the two bottom-cell readings agree modulo B2 and
+# the same functional detects their common class modulo B4 and B5.
+def phi(v):
+    return (v & bits("1,2,4")).bit_count() % 2
+
+
+b4 = boundary(S, 124, 10, 4)
+assert b4 == boundary(S, 124, 10, 5) == span(map(bits, ("2,4", "0,3", "1,4")))
+assert len(b4) == 8 and all(phi(v) == 0 for v in b4)
+s2664, s2666 = (ids(S, 124, 10, j) for j in (2664, 2666))
+assert (s2664, s2666) == (bits("2"), bits("4"))
+assert (s2664 ^ s2666) in boundary(S, 124, 10, 2)
+assert phi(s2664) == phi(s2666) == 1
+print("Sphere (124,10): B4 = B5, rank 3. The functional detects [2] = [4] modulo B5.")
+
 # The filtration-ten test in stem 124 and its Moore image.
-assert window(S, 124, 7, 4, False) == [[4], [], [], [16]]
-assert window(S, 124, 6, 5, False) == [[], [], [], [], [16]]
+if opt.compare_rev4:
+    assert window(S, 124, 7, 4, False) == [[4], [], [], [16]]
+    assert window(S, 124, 6, 5, False) == [[], [], [], [], [16]]
 # For each prescribed projection the last denominator in grade ten
 # already contains all incoming boundaries, even for the shortest test.
 for s, length in ((0, 10), (2, 8), (5, 5)):
     assert 1 + s + (length - 1) == 10
     assert not any(basis(S, 125, s + j) for j in range(5 - s))
-    assert quotient(S, 124, 10, length) == [ids(S, 124, 10, 2666)]
+    if opt.compare_rev4:
+        assert quotient(S, 124, 10, length) == [ids(S, 124, 10, 2666)]
     assert boundary(S, 124, 10, length) == boundary(S, 124, 10, 10)
-print("Grade 10: same final quotient at lengths 10, 8 and 5.")
-assert [quotient(S, 124, s, s) for s in range(10, 13)] == [[16], [], []]
+print("Grade 10: same boundary denominator at lengths 10, 8 and 5.")
+if opt.compare_rev4:
+    assert [quotient(S, 124, s, s) for s in range(10, 13)] == [[16], [], []]
 assert cells[S, 124, 10][4] == "0,2,367,1" and ids(S, 124, 10, 2666) == 16
 assert cells[S, 124, 9][2] == "0,1,367,1" and ids(S, 124, 9, 2591) == 4
 assert cells[S, 124, 6] == ["339,1"] and cells[S, 124, 7][2] == "0,1,339,1"

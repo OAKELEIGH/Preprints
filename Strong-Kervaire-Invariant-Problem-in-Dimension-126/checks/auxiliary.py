@@ -1,4 +1,4 @@
-"""Check the Ext comparison in Appendix B with the released data.
+"""Check the combined correction in Section 8 and the Ext comparison in Appendix B.
 Only CW49 supplies Adams differential rows. The CW210 queries use
 basis elements, relations, generators and maps on the second page.
 """
@@ -25,7 +25,8 @@ SHA49_DB = {
     H: "90348cf74380b68dca4c6bcac1ff372289ab1a2c5dd58ebd2ea3c0751f0497ae",
 }
 DEG = {
-    S: [(127,7), (128,5), (126,10), (127,8), (126,11), (127,12), (128,10)],
+    S: [(127,7), (128,5), (126,10), (127,8), (126,11), (127,12), (128,10),
+        (126,8), (125,10), (125,11), (128,8), (128,9), (127,11), (127,13)],
     E: [(134,9), (133,11)],
     F: [(134,8), (134,9), (133,11)],
     H: [(134,8), (134,9), (133,11), (133,12)],
@@ -35,7 +36,9 @@ DEG = {
 GEN = [394,396,397,414,415,427,412,413]
 MAPS = {(E,K):[0], (F,K):[0,1,4,418], (K,J):[0,4,7,718], (H,J):[0,1,4,6]}
 RELS = {
-    S: ["1,2,412,1", "1,2,413,1", "0,1,1,1"],
+    S: ["1,2,412,1", "1,2,413,1", "0,1,1,1",
+        "1,1,395,1;1,1,394,1", "1,1,394,1;1,1,392,1;0,2,396,1",
+        "1,1,85,1;0,1,2,1,75,1"],
     J: ["323,1,7;397,1,4;3,1,397,1,0", "322,1,10;427,1,4", "0,1,414,1,4;443,1,2"],
 }
 
@@ -150,6 +153,46 @@ def check(data):
         outputs = [vec(d) for x,d,l in tab if l==9998]
         assert len(span(outputs)) == 2**len(outputs)
         return span([vec(x) for x,d,l in tab if l!=9998])
+
+    def cycle_bound(k,f,page):
+        # Give an upper bound on Z_page using only assigned outgoing rows.
+        # On each page check independence modulo all earlier target boundaries.
+        tab = rows[key(S,k,f)]
+        assert len(tab) == len(B[key(S,k,f)])
+        assert len(span([vec(x) for x,d,l in tab])) == 2**len(tab)
+        remaining = []
+        outputs = {}
+        for x,d,level in tab:
+            r = 10000-level
+            if 2 <= r <= page and d not in ("", "[NULL]"):
+                outputs.setdefault(r, []).append(vec(d))
+            else:
+                remaining.append(vec(x))
+        for r, images in outputs.items():
+            earlier = boundaries(S,k-1,f+r,r-1)
+            assert len(span([*earlier, *images])) == len(earlier)*2**len(images)
+        return span(remaining)
+
+    # Section 8. The two longer Moore corrections give top symbols in
+    # Z_3(126,8). Check the reductions of h1 (s2651+s2654) and h1 s2655
+    # to multiples of h0. The last vector s2656 already has an h0 factor.
+    assert cycle_bound(126,8,3) == span([{0,3},{4},{5}])
+    rules = {head:tail for head,*tail in (r.split(";") for r in data["relations_cw210"][S])}
+    a,b,c,d = [mon(S,126,8,i) for i in (0,3,4,5)]
+    middle, = rules["1,1,"+a]
+    assert rules[middle] == ["1,1,"+b, "0,2,396,1"]
+    assert c.startswith("69,1,") and rules["1,1,"+c[5:]] == ["0,1,2,1,75,1"]
+    assert d.startswith("0,6,") and rules["0,1,1,1"] == []
+
+    # For Delta = partial_3 Z, successive divisions by tau require only
+    # these three upper bounds. No value is used for d9 on s2879.
+    assert cycle_bound(128,8,9) == span([])
+    assert cycle_bound(128,9,8) == span([{2}])
+    assert mon(S,128,9,2) == "0,1,3,1,68,1,69,1"  # s2879
+    assert mon(S,128,10,3) == "0,2,3,1,68,1,69,1"  # h0 s2879 = s2962
+    assert vec("3") not in boundaries(S,128,10,2)
+    assert cycle_bound(128,10,7) == boundaries(S,128,10,3) == span([{2},{3}])
+    print("Section 8: h1^2 relations on Z3(126,8), Z9, Z8 and Z7 bounds in stem 128 checked.")
 
     def image(a,b,k,f,i,omit_bottom=False):
         # A module monomial is a sphere monomial followed by its generator id.

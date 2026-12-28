@@ -11,6 +11,8 @@ p.add_argument('db210',type=Path)
 p.add_argument('--proofs49',type=Path)
 p.add_argument('--proofs210',type=Path)
 p.add_argument('--output',type=Path,default=Path('input-rows.tsv'))
+p.add_argument('--compare-rev4',action='store_true',
+               help='Also verify the six archived records used for the earlier proofs of Sections 11 and 19.')
 opt=p.parse_args()
 assert bool(opt.proofs49)==bool(opt.proofs210)
 def win(i,j,s):return [(k,0,s) for k in range(i,j+1)]
@@ -73,13 +75,17 @@ locators = {
  '210':{501473:'S0 137 15 5 1 -', 527337:'S0 137 15 6 1 -',
         8320721:'S0 137 13 8 0 -', 11537969:'Ceta 129 10 5 0,2,3,5 2',
         19041529:'S0 127 7 3 0,1 2', 19041537:'S0 142 8 3 2 4'}}
-# The same four archive conclusions appear under different ids. The
+# Shared archive conclusions appear under different ids. The
 # crossing flag describes the input Adams differential alone (LWX 6.1(4)).
 syn_pairs = [
     (2608607,11603446,'S0 127 10 6 2,3,4 0','Ceta__S0',True),
     (2412337,11230808,'C2 128 5 4 0 2,3','RP3_4__RP1_2',False),
     (2411723,11230017,'S0 124 10 5 3,4 1','S0__S0_by_2',False),
     (2411648,11229864,'CW_eta_nu 134 8 4 1 1,6,7,8','S0__CW_eta_nu_by_sigma',False)]
+if not opt.compare_rev4:
+    for uid in (2346601, 2603883):
+        del locators['49'][uid]
+    syn_pairs = [pair for pair in syn_pairs if pair[0] not in (2412337, 2411723)]
 syn_info = {}
 for a,b,entry,f,crossing in syn_pairs:
     for release,uid in [('49',a),('210',b)]:
