@@ -1,4 +1,4 @@
-"""Check the Ext comparison in Section 7 with the released data.
+"""Check the Ext comparison in Appendix B with the released data.
 Only CW49 supplies Adams differential rows. The CW210 queries use
 basis elements, relations, generators and maps on the second page.
 """
@@ -214,7 +214,7 @@ def check(data):
     assert d2cycles(S,126,11)==span([{1},{2},{4},{5}])
     assert [mon(S,126,11,i) for i in (1,2,4,5)]==["1,1,413,1","1,1,412,1","0,2,414,1","0,9,69,2"]
     print("h1 kills every d2 cycle at S(126,11), while h1 x126,11 is nonzero modulo B2.")
-    print("Coordinate checks passed. Naturality, the Leibniz rule and the q comparison are in Section 7.")
+    print("Coordinate checks passed. Naturality, the Leibniz rule and the q comparison are in Appendix B.")
 
 
 
