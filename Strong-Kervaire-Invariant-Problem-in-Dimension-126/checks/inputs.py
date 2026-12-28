@@ -59,7 +59,7 @@ def proof_rows(files,op):
             for row in csv.reader(io.TextIOWrapper(g,encoding=code,errors='replace',newline='')):
                 if len(row)<11 or row[1]!='0':continue
                 n=row[3].split(' ')[-1]
-                if n in regions:yield [part,row[0],row[2],n,*row[4:10]]
+                if n in regions:yield [part,row[0],row[2],n,*row[4:11]]
 locators = {
  '49':{
      49418:'Cnu 129 13 2 1 5', 66719:'C2h5 144 10 2 0 5',
@@ -67,20 +67,40 @@ locators = {
      202830:'C2 31 5 4 0 0', 2088070:'S0 128 11 6 1 -',
      2151289:'DC2h5 125 6 6 2 -', 2346599:'S0 125 6 4 1 0,1,3,4',
      2346601:'S0 124 7 5 1 2', 2351712:'Cnu 134 8 3 0 5',
-     2411648:'CW_eta_nu 134 8 4 1 1,6,7,8', 2411723:'S0 124 10 5 3,4 1',
-     2412337:'C2 128 5 4 0 2,3', 2416974:'S0 128 11 6 0 -',
+     2416974:'S0 128 11 6 0 -',
      2421922:'S0 125 6 4 0 0,3', 2603883:'S0 124 6 5 0 2',
-     2667663:'Cnu 128 15 6 2,5 -'},
- '210':{17807755:'S0 137 15 8 1 0', 8320721:'S0 137 13 8 0 -',
+     2608597:'Ceta 129 10 5 0,2,3,5 2', 2667663:'Cnu 128 15 6 2,5 -'},
+ '210':{501473:'S0 137 15 5 1 -', 527337:'S0 137 15 6 1 -',
+        8320721:'S0 137 13 8 0 -', 11537969:'Ceta 129 10 5 0,2,3,5 2',
         19041529:'S0 127 7 3 0,1 2', 19041537:'S0 142 8 3 2 4'}}
+# The same four archive conclusions appear under different ids. The
+# crossing flag describes the input Adams differential alone (LWX 6.1(4)).
+syn_pairs = [
+    (2608607,11603446,'S0 127 10 6 2,3,4 0','Ceta__S0',True),
+    (2412337,11230808,'C2 128 5 4 0 2,3','RP3_4__RP1_2',False),
+    (2411723,11230017,'S0 124 10 5 3,4 1','S0__S0_by_2',False),
+    (2411648,11229864,'CW_eta_nu 134 8 4 1 1,6,7,8','S0__CW_eta_nu_by_sigma',False)]
+syn_info = {}
+for a,b,entry,f,crossing in syn_pairs:
+    for release,uid in [('49',a),('210',b)]:
+        locators[release][uid]=entry
+        syn_info[release,uid]=(f,crossing)
 def index(rows,release):
     pending=locators[release].copy()
     log=defaultdict(list)
-    for part,i,why,n,k,s,t,r,x,y,*_ in rows:
+    for part,i,why,n,k,s,t,r,x,y,info in rows:
         if int(i) in pending:
             assert int(part)==(int(i)-1)//1000000+1
             assert pending.pop(int(i))==' '.join((n,k,s,r,x,y or '-')), (release,i)
-            assert why in ('d2','N','D','G','Syn')
+            assert int(t)==int(k)+int(s)
+            if (release,int(i)) in syn_info:
+                f,crossing=syn_info[release,int(i)]
+                flag='has crossing' if crossing else 'has no crossing'
+                assert why=='Syn' and f'`{f}`' in info, (release,i,info)
+                assert 'Adams differential '+flag in info, (release,i,info)
+                print(release, f'{part}/{i}', why, f, flag)
+            else:
+                assert why in ('d2','N','D','G')
         if why not in ('d2','N','D','G','XY','XX','Syn','M') or not 2<=int(r)<=100:continue
         if not all(re.fullmatch(r'\d+(,\d+)*',v) for v in (x,y)):continue
         log[n,int(k),int(s),int(r)].append((bits(x),bits(y),f'{part}/{i}/{why}'))
@@ -219,7 +239,13 @@ row('S0',126,21,'0',9996)  # The extra d4 is taken from the paper.
 row('S0',126,21,'1',9996,'3')
 for e in (0,1):
     assert len(pivots([8,7+8*e]))==2
-row('S0',127,10,'2,4',9994,'0')
+for tag in ('49','210'):
+    row('Ceta',129,10,'0,2,3,5',9995,'2',tag)
+    # The extra coordinate in the archived d6 source is a cycle.
+    row('S0',127,10,'3',9000,None,tag)
+    row('S0',127,10,'2,4',9994,'0',tag)
+    row('S0',124,10,'4',9000,None,tag)
+    row('S0',124,10,'3',9995,'1',tag)
 for j in '01':
     row('S0',128,11,j,9993)
 row('Ceta',134,9,'0',9998,'2')
@@ -255,8 +281,6 @@ directions.append(bits('0,5,7'))
 assert len(pivots(directions))==5 and contains(pivots(directions),1)
 assert all((v & bits('2,4,5,7')).bit_count()%2==0 for v in directions)
 assert not contains(pivots(directions),bits('7'))
-row('S0',124,10,'4',9000)
-row('S0',124,10,'3',9995,'1')
 assert len(boundary('S0',124,10,5))==3
 assert not contains(boundary('S0',124,10,5),bits('4'))
 print("Named input checks passed")

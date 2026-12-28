@@ -12,6 +12,25 @@ The first possible projective stage uses [Miller, §§1 and 3](https://math.mit.
 
 The input for the filtration quotients is [LWX, Theorem 3.8 and Propositions 3.11–3.12](https://arxiv.org/pdf/2412.10879v2). The image of realization is given by [Burklund, Hahn and Senger, Corollary 9.21](https://arxiv.org/pdf/1910.14116v3). The induction in Lemma 3.2 produces the complete torsion lifts used for corrections.
 
+### Leibniz rules and proof records
+
+On one page the product rule requires both factors on that page. The [generalized Leibniz rule, Theorem 6.1](https://arxiv.org/pdf/2412.10879v2#page=31) has two further crossing tests for transporting a differential along extensions. In (4) the input differential or the source extension must have no crossing. In (5) the target extension must have no crossing. [Example 6.8](https://arxiv.org/pdf/2412.10879v2#page=33) explains why the distinction matters. For filtered spectra see [Wu, Theorems 3.20 and 3.24](https://arxiv.org/pdf/2606.02779v2#page=54).
+
+In the [proof archive conventions](https://arxiv.org/pdf/2412.10876v2#page=19), `N` denotes naturality, `XX` and `XY` record deductions about squares, products or images, and `Syn` denotes a generalized Leibniz deduction. The codes `SynCs` and `SynIn` concern the generalized Mahowald trick. The common choice in Lemma 3.3 follows the triangle comparison in [LWX, Lemma 6.11](https://arxiv.org/pdf/2412.10879v2#page=35).
+
+The four pairs below are the `Syn` records compared in §3.6. The flag in the last column describes only the input Adams differential. The two releases have matching rows, so their agreement checks consistency of the data.
+
+| Section | CW49 | CW210 | Map in the log | Input crossing |
+| --- | --- | --- | --- | --- |
+| 6 | 3/2608607 | 12/11603446 | `Ceta__S0` | yes |
+| 11 | 3/2412337 | 12/11230808 | `RP3_4__RP1_2` | no |
+| 18 | 3/2411723 | 12/11230017 | `S0__S0_by_2` | no |
+| Appendix B | 3/2411648 | 12/11229864 | `S0__CW_eta_nu_by_sigma` | no |
+
+In §6 the projection has filtration jump zero, so there is no room for a crossing of its source extension by [Definition 5.9](https://arxiv.org/pdf/2412.10879v2#page=29). Appendix A derives the sphere result directly from the cone differential in CW49 3/2608597 and CW210 12/11537969. The proof keeps the same corrected lift through the projection and the connecting map. The next three rows in the table are external inputs. The program checks the archived flags and maps without inferring condition (5) from a flag.
+
+For the new calculations Lemma 3.5 transports a specified lift and its boundary. Lemma 3.6 retains the error in the second layer of a composite. The factor $h_6$ supports $d_2$. Section 13 keeps the possible bottom restrictions and §14 proves that the relevant $B_2$ vanishes. The finite square in §19 uses Lemma 3.4 on the kernel of restriction.
+
 ## Sections 4–6. The order problem
 
 - In section 4 the sphere vanishes in stems 124, 125, 126 and 127 through filtrations 4, 3, 1 and 0, respectively. The group at (126,2) has dimension one. The Moore groups in stem 63 have dimensions 0, 1 and 0 in filtrations 0 through 2. In stems 126 and 127 they vanish through filtrations 1 and 0. The order of the class in stem 62 uses [LWX, Remark 7.5 and Lemma 7.10](https://arxiv.org/pdf/2412.10879v2#page=43). The extended square uses [Kuhn and McCarty, Proposition 1.3 and Section 2.3](https://arxiv.org/pdf/1109.3694v3). The common choice of homotopy is made in section 4.
@@ -24,7 +43,7 @@ The input for the filtration quotients is [LWX, Theorem 3.8 and Propositions 3.1
 - Section 7 uses CW210 part 20, record 19041529, for the sphere differential. The target survives the shorter boundaries. The independent derivation in Appendix B uses the low stems of [Isaksen, Wang and Xu, Table 1](https://arxiv.org/pdf/2001.04511v3). The comparison uses CW210 Ext maps on the two pushouts and CW49 differentials on $C\eta,C\nu,H$. In $J(134,9)$ four independent directions pass $d_3$ and two independent directions support $d_2$. This gives $B_3=B_2$ in (133,12), which is essential before projecting. The program `auxiliary.py` uses no CW210 differential table.
 - In section 8 the open incoming possibilities at (125,14) are on pages 6, 8 and 12. The first is already within $B_7$. [LWX, Fact 7.6, Remark 7.7 and Theorem 1.4](https://arxiv.org/pdf/2412.10879v2#page=44) exclude the other two. The length-ten sphere window in stem 126 uses the result of section 7 only after its derivation.
 - In the Moore table $m_{2642},m_{2643},m_{2713}$ are needed through pages 4, 6 and 3. Their open later values play no role. In (126,12) the recorded $B_4$ is spanned by $m_{2978},m_{2979}$. In (126,14) the calculation gives $B_6=B_4=\langle m_{3183},m_{3184},m_{3185}\rangle$. The CW210 projection on Moore generators 1, 2 and 70 gives the monomials 1,1 and 2,2 and the sum of 85,1 and 84,1 in the sphere basis notation. The resulting top images of $m_{2713},m_{3182}$ are $s_{2655},s_{3069}$.
-- In section 9 the stem 74 hits from $s_{872}$ and $s_{976}$ leave $d_0g^3$. At (96,13) the only boundary direction is $s_{1535}+s_{1536}$. The proof needs $s_{1344}\in Z_6$ and $s_{1418},s_{1419}\in Z_4$. At (136,21) the $B_8$ directions are $s_{4626},s_{4628}$. CW210 records 17807755 and 8320721 exclude the remaining relevant arrows from $s_{4173},s_{3992}$.
+- In section 9 the stem 74 hits from $s_{872}$ and $s_{976}$ leave $d_0g^3$. At (96,13) the only boundary direction is $s_{1535}+s_{1536}$. The proof needs $s_{1344}\in Z_6$ and $s_{1418},s_{1419}\in Z_4$. At (136,21) the $B_8$ directions are $s_{4626},s_{4628}$. CW210 1/501473 gives $s_{4173}\in Z_5$. The products $m_2s_{4173}=m_{4649}$ and $m_2s_{4627}=m_{5195}$ exclude the remaining sixth differential, in agreement with CW210 1/527337. Only survival through $d_6$ is needed for $s_{4173}$. CW210 9/8320721 gives $s_{3992}\in Z_8$.
 - Section 10 uses the $d_4$ from $s_{2877}$ and the $d_3$ from $s_{2959}$, whose raw target contains $s_{3143}=d_2s_{3061}$. Both $s_{3059}$ and $s_{3060}$ pass $d_6$. The complete lift of $s_{3072}+s_{3074}$ is from [LWX, Table 4](https://arxiv.org/pdf/2412.10879v2#page=58). Its $h_2,h_0$ products are $s_{3400},s_{3158}$. The length-eight lift of a combination is derived in section 10.
 - Section 11 uses [LWX, Table 12](https://arxiv.org/pdf/2412.10879v2#page=64) for the $d_5$ on $s_{2811}$ and the cycle $s_{2812}$. The Moore sum $m_{2827}+m_{2828}$ is needed only in $B_4$. In $C\eta$ the source in (129,8) hits the image of $s_{3060}$. In (128,12) five independent boundaries and four outgoing directions exhaust the group. The target of the open $d_5$ on $H_{4458}$ is unused. The Moore $d_3$ corrections at the end use $m_{2973}$ and $m_{2974}+m_{2975}$.
 

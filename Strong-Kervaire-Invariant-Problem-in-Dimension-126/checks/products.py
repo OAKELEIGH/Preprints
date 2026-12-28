@@ -1,4 +1,4 @@
-"""Independent finite row checks for sections 12-18. Python >= 3.11.
+"""Independent finite row checks for sections 6, 9 and 12-18. Python >= 3.11.
 No code from project checkers is imported. Reads only. See README.md.
 """
 from pathlib import Path
@@ -238,7 +238,7 @@ def mon(code):
 rule={}
 for n in [S,M,K,D]:
  dd=defaultdict(dict)
- for rel, in dbs[n].execute(f"select rel from {n}_AdamsE2_relations where t<=156"):
+ for rel, in dbs[n].execute(f"select rel from {n}_AdamsE2_relations where t<=160"):
   if not rel: continue
   (u,x),*tail=[mon(v) for v in rel.split(';')]
   dd[u].setdefault(x,tail)
@@ -269,6 +269,47 @@ def mul(n,b,x,*expected):
  test(n,u,w+tuple(x),*expected)
 def bottom(n,b,u,*expected):
  test(n,u,mon(ind[S,b][3])[1],*expected)
+# Section 6. Recover the sphere target using the cofiber of eta.
+# Only use the Ceta d5 and earlier sphere differentials in this calculation.
+eta=read("Ceta_AdamsSS_t200")
+def eta_basis(k,s):
+ return [mon(x) for x, in eta.execute(
+     "select mon from Ceta_AdamsE2_basis where t=? and s=? order by id",(k+s,s))]
+source=eta_basis(129,10)
+for j in (2,3,4):
+ check(S,2880+j,127,10,j)
+assert eta_basis(128,15)[2]==(0,mon(ind[S,3391][3])[1])
+projection=maps("Ceta",S)
+image=set()
+for j in (0,2,3,5):
+ u,factors=source[j]
+ for code in filter(None,projection[u].split(';')):
+  v,powers=mon(code)
+  assert v is None
+  image ^= norm(S,None,tuple(sorted(powers+factors)))
+assert image=={mon(ind[S,b][3]) for b in (2882,2883,2884)}
+eta.close()
+check(S,3391,128,15,0)
+check(S,3479,127,17,3)
+row(S,128,15,'0','3',9998)
+row(S,127,10,'3',None,9000)
+assert len(cells(S,126,16))==3
+for j,targets in enumerate([(3479,),(),()]):
+ check(S,3323+j,126,16,j)
+ mul(S,3323+j,[1],*targets)
+assert arrows(S,126,16,5)==[(2,'2','2'),(3,'0','1')]
+print("Section 6: Ceta projection, h1 action and sphere B5 checked")
+# Section 9. The module generator 1 represents the permanent Moore class
+# over eta. Its product kills the source and detects the proposed target.
+assert ind[M,2][3]=='1'
+check(S,4173,137,15,1)
+check(S,4627,136,21,1)
+check(M,4649,139,16,2)
+check(M,5195,138,22,1)
+bottom(M,4173,1,4649)
+bottom(M,4627,1,5195)
+row(M,140,14,'0','2',9998)
+assert arrows(M,138,22,5)==[(2,'1','2')]
 for i,result in [(3963,[4079]),(4157,[4325]),(4159,[4327]),(4160,[]),(4161,[])]:
  bottom(M,i,0,*result)
 for i,result in [(3963,[4395]),(3964,[]),(4244,[4727]),(4245,[4729]),(4246,[]),(4247,[]),(919,[])]:
