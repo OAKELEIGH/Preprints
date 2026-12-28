@@ -41,7 +41,7 @@ For an assigned outgoing row the export also looks for a depth-zero record in th
 | `hensel.py` | The two rank sums in §5 for both allowed targets, the projection window in §6 and the low sphere calculations in §§5 and 7 | The realization kernel bound and loss of four layers |
 | `auxiliary.py` | The comparisons in Appendix B using CW49 differentials and CW210 second-page maps | Naturality, the product rule and the comparison on the pushouts |
 | `products.py` | Cell maps, 53 product reductions including the tests in §§6 and 9, and an independent rank check for §§14–15 | The shared lift in Appendix A, the geometric fifth differentials and the shared Toda choices |
-| `flags.py` | Finite and complete quotients, the five projection coordinates in §15, and boundary and differential entries for §§18–19 | The exceptional lift in Lemma 15.2, the choice of the square representative and the Tate marking |
+| `flags.py` | The Nishida calculation in §4, the three final quotients and the unique projected $d_2$-cycle in §12, finite and complete quotients, the five projection coordinates in §15, and boundary and differential entries for §§18–19 | Realization of the Moore map, the comparison of prescribed lifts, the exceptional lift in Lemma 15.2, the choice of the square representative and the Tate marking |
 
 In §7 the short proof uses CW210 record 20/19041529. The optional argument in Appendix B avoids that differential table. In §15 the paper tests the required class by surjectivity on a length-four quotient. The separate rank check in `products.py` adds the boundary proved in Proposition 14.1 to the four assigned directions. It also checks a cone calculation avoided by the correction in §17.
 

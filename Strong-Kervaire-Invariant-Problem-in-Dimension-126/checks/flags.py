@@ -7,6 +7,8 @@ must be established in the paper.
 """
 from collections import defaultdict
 from functools import cache
+from itertools import product
+from math import comb
 from pathlib import Path
 import argparse
 import csv
@@ -172,6 +174,28 @@ diff(S, 127, 1, 2259, 2, 2317)
 assert not any(basis(S, 125, s) for s in range(5))
 print("Order: d2(h7) = h0 h6^2, including dimensions and low empty groups.")
 
+# Section 4. Encode Q^s c as (s, degree of c). In A only Sq_*^1 y=x
+# can contribute besides the identity. In L the bottom square is collapsed.
+def nishida(r, s, degree):
+    terms = set()
+    for i in range(r // 2 + 1):
+        if i > degree - 62 or comb(s - r, r - 2*i) % 2 == 0:
+            continue
+        power, base = s - r + i, degree - i
+        if power >= base and (power, base) != (62, 62):
+            terms ^= {(power, base)}
+    return terms
+
+
+z, u1 = {(63, 63)}, {(63, 62)}
+t, w = [tuple(nishida(r, s, c) for r in (1, 2)) for s, c in ((65, 62), (64, 63))]
+assert t == (set(), u1) and w == (z, u1)
+solutions = [(a, b) for a, b in product((0, 1), repeat=2)
+             if tuple((x if a else set()) ^ (y if b else set())
+                      for x, y in zip(t, w)) == (z, set())]
+assert solutions == [(1, 1)]
+print("Moore cells: the unique homology solution is Q^65 x + Q^64 y.")
+
 # All finite inputs on the h_5^2 branch, including classes without a complete lift.
 assert cells[S, 62, 2] == ["18,2"]
 assert not basis(S, 63, 0) and not any(basis(S, 62, s) for s in range(2))
@@ -195,6 +219,10 @@ assert sorted(basis(D, 125, 5)) == [(1, None, 9995), (2, 16, 9998)]
 assert cells[D, 124, 7][4] == cells[S, 124, 7][2] + ",0"
 assert boundary(D, 125, 5, 4) == {0}
 assert ids(D, 125, 5, 3385) == ids(N, 94, 5, 1076) == 1
+# q[192] gives m1076 and q[0] kills the other basis vector.
+assert ids(D, 125, 5, 3386) == 2
+assert quotient(D, 125, 5, 1, 2) == [ids(D, 125, 5, 3385)]
+print("D3385 is the unique d2-cycle over m1076.")
 assert ids(D, 125, 6, 3479) == 4
 assert ids(D, 124, 10, 3801) == 128 and cells[D, 124, 10][7] == "0,2,367,1,0"
 assert window(N, 94, 6, 4, True) == [[2, 4], [], [2], [1, 2]]
@@ -217,6 +245,14 @@ print("Five projection coordinates checked. The nU lift uses geometry, not an op
 # The filtration-ten test in stem 124 and its Moore image.
 assert window(S, 124, 7, 4, False) == [[4], [], [], [16]]
 assert window(S, 124, 6, 5, False) == [[], [], [], [], [16]]
+# For each prescribed projection the last denominator in grade ten
+# already contains all incoming boundaries, even for the shortest test.
+for s, length in ((0, 10), (2, 8), (5, 5)):
+    assert 1 + s + (length - 1) == 10
+    assert not any(basis(S, 125, s + j) for j in range(5 - s))
+    assert quotient(S, 124, 10, length) == [ids(S, 124, 10, 2666)]
+    assert boundary(S, 124, 10, length) == boundary(S, 124, 10, 10)
+print("Grade 10: same final quotient at lengths 10, 8 and 5.")
 assert [quotient(S, 124, s, s) for s in range(10, 13)] == [[16], [], []]
 assert cells[S, 124, 10][4] == "0,2,367,1" and ids(S, 124, 10, 2666) == 16
 assert cells[S, 124, 9][2] == "0,1,367,1" and ids(S, 124, 9, 2591) == 4

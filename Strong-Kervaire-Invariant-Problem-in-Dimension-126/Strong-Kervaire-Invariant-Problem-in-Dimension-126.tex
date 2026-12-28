@@ -48,10 +48,11 @@ order two and whether one detected by $h_5^2$ can have square zero.
 We give an affirmative answer to the first question and a negative
 answer to the second, using their published Adams computations.
 The Mah functor retains the nullhomotopies that specify the lifts.
-For the order problem a Hensel bound controls the precision lost in
-lifting a Moore class. For the square problem a Toda bracket shuffle
-selects a representative. The $\Theta$-stratification of a flag quotient
-records which corrections can affect the leading term.
+Two Steenrod operations select the Moore cells in an extended square.
+A Hensel bound controls the loss of precision in lifting the resulting
+class. For the square problem a Toda bracket shuffle singles out a
+Moore projection, reducing the test to length five. The
+$\Theta$-stratification records which corrections can affect the leading term.
 The square and its image in the mod two Moore spectrum have Adams
 filtrations ten and eleven, respectively. Both arise as relative
 obstructions in the projective tower.
@@ -128,10 +129,15 @@ stem $45$. It determines the projection of the Moore representative
 whose composite realizes the square.
 \end{itemize}
 
-Part~I proves Theorem~\ref{tha} in both filtration ranges of the
-square. Independently, Part~II computes an obstruction on a dual
-three-cell complex, compares lift spaces in Section~\ref{sec:closeB}
-and returns to the projective tower in Section~\ref{sec:root}.
+\subsection*{How the cells are chosen}
+We choose the cells by prescribing the image of a lift.
+In Part~I the image of the bottom cell must be the square of a
+top cell. The next cell records a nullhomotopy of its double
+(Section~\ref{sec:moore-pair}).
+Part~II works independently. Factoring $b^2$ through a Moore spectrum
+raises the filtration of the prescribed projection from two to five.
+Section~\ref{sec:select-cone} explains how this selects a single source
+for a fifth differential.
 
 \section{Conventions and external inputs}\label{sec:inputs}
 
@@ -627,17 +633,79 @@ of $S\to\Sigma^{0,1}S$. The last assertion follows since multiplication by
 $\tau$ is null on the algebra $R_1$ \cite[Corollary 4.30]{Pst}.
 The map $u$ becomes an equivalence after inverting $\tau$.
 
-\subsection{A two-cell map in an extended square}
+\subsection{Choosing the Moore cells in the extended square}\label{sec:moore-pair}
 
-Put $A=\Sigma^{62}M$ and $D_2A=(A\wedge A)_{hC_2}$. Take the map
-$S^{124}\to D_2 A$ obtained from the two bottom cells followed by the
-map to homotopy orbits. Write $L$ for its cofiber. In $H_*A$ let $x,y$
-denote the classes of degrees $62,63$, so that $\mathrm{Sq}_*^1 y=x$.
-All homology in this section has coefficients in $\mathbb F_2$.
+Fix $b\in\Pi_{62}$ detected by $h_5^2$. Since $2b=0$
+\cite[Remark 7.5 and Lemma 7.10]{LWX}, a choice of nullhomotopy
+extends $b$ to $f:A=\Sigma^{62}M\to S^0$. Write $x,y$ for the two
+mod two homology classes of $A$, of degrees $62,63$ respectively.
+Then $\mathrm{Sq}_*^1y=x$. Form the extended square
+\[
+ D_2 A=(A\wedge A)_{hC_2},\qquad
+ g:D_2 A\xrightarrow{D_2 f}D_2 S^0\longrightarrow S^0
+\]
+using multiplication. The bottom cell $x^2$ carries $b^2$.
+The top class of $A\wedge A$ maps to $y^2$ in degree $126$.
+Since the dual of $f$ has symbol $(i_M)_*h_6$, this is where
+we look for $h_6^2$ (Sections~\ref{sec:external}--\ref{sec:skeleton}).
+Here $i_M$ is the bottom inclusion of $M$.
+
+To carry the nullhomotopy of the double we need a cell above $y^2$
+attached by $2$. First pass to $L=D_2 A/S^{124}$, collapsing $x^2$.
+We will restore that cell by pullback, keeping its contribution to
+the connecting map. The following test explains the choice of cells.
+We use $2$-local CW models for $A$, $D_2A$ and $L$ in the cellular
+argument and then complete the resulting maps.
+
+\begin{lemma}[A test for a Moore map]\label{lem:moore-test}
+Let $J$ have no cells below $n-1$ and finitely many cells through
+dimension $n+2$. Given $0\ne z\in H_nJ$ and $v\in H_{n+1}J$ over
+$\mathbb F_2$, a map $\Sigma^n M\to J$ inducing $(z,v)$ on the
+bottom and top classes exists if and only if
+\begin{equation}\label{eq:moore-test}
+ \mathrm{Sq}_*^1 v=z,\qquad \mathrm{Sq}_*^2 v=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Necessity follows by naturality. For sufficiency work on the
+$(n+2)$-skeleton, which preserves homology through $n+1$.
+Cancel unit incidences over $\mathbb Z_{(2)}$. In the resulting
+minimal model the cellular differential $d$ is even and
+$(d/2)\bmod 2=\mathrm{Sq}_*^1$. Lift $v$ to a cellular chain $\bar v$.
+Then $\bar z=d\bar v/2$ is a primitive cycle lifting $z$.
+Take $\bar v,\bar z$ as basis elements in their respective degrees.
+
+Diagonalize the degree matrix from the remaining $n$-cells to
+the $(n-1)$-cells. These basis changes are equivalences of wedges
+of spheres. Thus the $n$-skeleton is the sphere $S^n_{\bar z}$
+wedged with spheres in degrees $n-1,n$ and suspensions
+$\Sigma^{n-1}C(2^r)$, $r\ge1$. The attaching map of $\bar v$ has
+degree $2$ on $S^n_{\bar z}$ and degree zero on the other $n$-spheres.
+Its remaining components can only be $\eta$ or $i_r\eta$, where
+$i_r$ is the bottom map of $C(2^r)$, by the cofiber sequence of $2^r$.
+
+Attach $\bar v$ alone. Inclusion into the minimal model is injective
+on $H_{n-1}$, so its top class has zero $\mathrm{Sq}_*^2$.
+Projecting the attaching map to any one summand preserves this
+vanishing by naturality. A nonzero component would give $C\eta$
+or $C(i_r\eta)$ up to suspension, both with nonzero
+$\mathrm{Sq}_*^2$ from the top. Indeed the map
+$C\eta\to C(i_r\eta)$ preserves the two extreme classes.
+Nullhomotopies of the remaining components give the required map.
+\end{proof}
+
+Thus the possible top classes form either the empty set or a coset
+of $\ker\mathrm{Sq}_*^1\cap\ker\mathrm{Sq}_*^2$. This determines
+the homology choices before one chooses any nullhomotopies.
+In our case the test recovers the combination $Q_1(y)-Q_3(x)$
+in lower-index notation from the proof of
+\cite[Theorem~7.15, p.~52]{BX}. We keep the resulting Moore map
+and evaluate its full connecting class in Proposition~\ref{core:marked}.
 
 \begin{lemma}\label{core:two-cell}
 There exists a map $\beta:B=\Sigma^{126}M\to L$ sending the bottom
-class to $y^2$. In the pullback $Y=D_2 A\times_L^h B$, the triangle
+class to $y^2$. Every such map sends the top class to
+$Q^{64}y+Q^{65}x$. In the pullback $Y=D_2 A\times_L^h B$, the triangle
 \begin{equation}\label{core:triangle}
  S^{124}\xrightarrow{a}Y\xrightarrow{q}B\xrightarrow{\alpha}S^{125}
 \end{equation}
@@ -667,44 +735,31 @@ In particular $\mathrm{Sq}_*^1(xy)=x^2$ disappears in $L$. Also
  \mathrm{Sq}_*^2t=\binom{63}{2}Q^{63}x=u_1,\qquad
  \mathrm{Sq}_*^2w=\binom{62}{2}Q^{62}y+Q^{63}x=u_1,
 \]
-since $Q^{62}y=0$. Thus $\mathrm{Sq}_*^1(w+t)=z$ and $\mathrm{Sq}_*^2(w+t)=0$.
-
-Cancel unit cellular differentials over $\mathbb Z_{(2)}$ through
-dimension $128$, retaining homology through $127$. In this minimal
-model $d$ is even and $(d/2)\bmod2=\mathrm{Sq}_*^1$. Choose lifts
-$\bar w,\bar a$ of $w+t,a_0$. The chains
-$\bar z=d\bar w/2,\ \bar u=d\bar a/2$ are primitive lifts of $z,u_1$,
-and $d\bar z=0$. Use $\bar a,\bar z$ in dimension $126$ and complete
-$\bar u$ to a basis in dimension $125$. These changes are realized
-by matrices on wedges of spheres. The degree matrix gives
+since $Q^{62}y=0$. Thus for $v=\lambda t+\mu w$ the two equations
+in \eqref{eq:moore-test}, in the $z$ and $u_1$ coordinates, read
 \[
- L^{(126)}\simeq\Sigma^{125}M\vee S^{125}\vee S^{126},
- \qquad \partial\bar w=(\epsilon_1 i_M\eta,\epsilon_2\eta,2),
+ \begin{pmatrix}0&1\\1&1\end{pmatrix}
+ \binom{\lambda}{\mu}=\binom{1}{0}.
 \]
-where $\pi_1 M=\mathbb F_2\{i_M\eta\}$ for the bottom map $i_M$.
-Attach $\bar w$ alone. The inclusion of this one-cell extension into $L$
-is injective on $H_{125}$ by minimality. Its top class maps to
-$w+t$, so naturality gives zero $\mathrm{Sq}_*^2$.
-Projecting onto either of the first two
-summands forces the corresponding $\epsilon_i$ to vanish. Indeed
-$C\eta$ has nonzero $\mathrm{Sq}_*^2$ and $C\eta\to C(i_M\eta)$
-preserves both extreme classes. The two nullhomotopies give $\beta$.
+The first row forces $w$ to occur. The second forces the addition
+of $t$ to cancel the unwanted $\eta$ component. Since $L$ starts
+in degree $125$, Lemma~\ref{lem:moore-test} realizes this unique
+homology choice. We make no claim of uniqueness for $\beta$ or
+of a splitting of $L$.
 
-Pull back \eqref{core:triangle} to $Y_0=Y\times_B^h S^{126}$.
+Restoring $x^2$ leaves one more attachment to determine, this time
+from degree $126$ to degree $124$. Pull back \eqref{core:triangle}
+to $Y_0=Y\times_B^h S^{126}$.
 Its two classes map to $x^2,y^2$ in $D_2A$ since
 $H_{126}D_2A\to H_{126}L$ is an isomorphism. The external Cartan
 formula on $y\otimes y$ gives $\mathrm{Sq}_*^2(y^2)=x^2$ after passage
 to homotopy orbits. Thus the attaching class is $\eta$.
 \end{proof}
 
-\subsection{The filtration of the external product}
+\subsection{The filtration of the external product}\label{sec:external}
 
-Fix $b\in\pi_{62}S^0$ detected by $h_5^2$. We use $2b=0$ as in
-\cite[Remark 7.5 and Lemma 7.10]{LWX}. Choose $f:A\to S^0$ restricting
-to $b$ on the bottom cell. The composite $g:D_2A\to D_2S^0\to S^0$
-uses the commutative multiplication on the sphere. It restricts to
-$b^2$ on $S^{124}$ and pulls back to $f\wedge f$ on $A\wedge A$.
-Let $g_Y$ denote the pullback of $g$ to $Y$.
+The pullback of $g$ to $A\wedge A$ is $f\wedge f$.
+Write $g_Y$ for the pullback of $g$ along $Y\to D_2A$.
 
 Choose a Moore duality $DM\simeq\Sigma^{-1}M$ identifying the dual of
 the bottom inclusion with the top quotient up to sign. The dual of $f$
@@ -734,7 +789,7 @@ product a cycle on every page. We have proved
 This argument for the smash product does not require prior knowledge
 of the fate of $h_6^2$ on the sphere.
 
-\subsection{Detection on the common finite skeleton}
+\subsection{Detection on the common finite skeleton}\label{sec:skeleton}
 
 Let $\operatorname{map}$ denote a mapping spectrum. Define
 \[
@@ -1905,9 +1960,14 @@ Proposition~\ref{core:marked}.
 \end{proof}
 
 \parttitle{II}{The square of a class in stem 62}
-\section{Two flags from a single Moore lift}\label{sec:duality}
+\section{Choosing a cofiber for the square}\label{sec:duality}
 
 We start afresh with Sections~\ref{sec:inputs} and \ref{sec:lifts}.
+The aim is to test the grade-ten component of $b^2$.
+We first construct two dual three-cell complexes. We then work
+backwards from that grade to select the source of a differential.
+
+\subsection{Dual complexes from one Moore lift}
 Let $M=C(2)$, $N=\nu_H M$, with cell maps $i,p$.
 Fix $T\in\pi_{31}M$ over $a=\theta_4$. We use
 $\Pi_{30}=\mathbb Z/2\{a\}$, $a^2=0$, $\Pi_{61}=0$ and
@@ -2018,6 +2078,102 @@ $b$ force the first symbol $i_*h_6$. It projects to zero, so
 $p\widehat U=\tau\widehat b$ with $\widehat b\in\pi_{62,64}S$
 realizing $b$. Section~\ref{sec:geometry} will specialize $b$
 to the class determined by $T$.
+
+\subsection{Comparing three prescribed projections}\label{sec:select-cone}
+
+How many layers are needed to detect a term in grade ten?
+Suppose for the moment that we have factored the square as
+$b^2=eW$ with $W\in F^5\pi_{94}M$. Choose a lift
+$\widehat W\in\pi_{94,99}N$ and put $Z=\widehat e\widehat W$.
+Sections~\ref{sec:geometry} and \ref{sec:leading} will produce
+this factorization without assuming that the square is nonzero.
+
+For a synthetic map $f:\Sigma^{d,d+1}X\to S$ write
+$q_f:C(f)\to\Sigma^{d+1,d+1}X$ for the top projection.
+Prescribe the suspension of $u\in\pi_{124-d,124-d+s}X$.
+At length $l$ this means lifting the suspension of $r_lu$
+along $q_f$ reduced to the same length. Its obstruction is
+$r_l(fu)$ in stem $124$ and weight $125+s$. Here are the
+three factorizations, with suspensions understood.
+\begin{equation}\label{eq:three-projections}
+\begin{array}{c|c|c|c|c|c}
+ X & d & f & u & s & \text{length reaching grade }10\\ \hline
+ S&124&\tau^3\widehat b^{\,2}&1&0&10\\
+ S&62 &\tau\widehat b&\widehat b&2&8\\
+ N&30 &\widehat e&\widehat W&5&5
+\end{array}
+\end{equation}
+The first two maps realize to $b^2$ and $b$ respectively.
+In the last row $C(f)=D$.
+
+\begin{lemma}\label{lem:three-projections}
+For $k\ge1$ the projection in row $s$ lifts at length $k+5-s$
+if and only if $r_k Z=0$. In particular the tests in the last
+column have the same answer.
+\end{lemma}
+\begin{proof}
+All three products realize to $b^2$. At weight $125+s$ in stem
+$124$, any incoming differential missing from the denominator
+in \eqref{eq:complete} would have source in stem $125$ and
+filtration at most $s-1$. These groups vanish through filtration
+four \cite{Data49}. Thus realization is injective and
+$fu=\tau^{5-s}Z$. For $s<5$, \eqref{eq:tower} gives
+\[
+ \pi_{125,125+s}R_{5-s}\longrightarrow
+ \pi_{124,130}R_k\xrightarrow{\tau^{5-s}}
+ \pi_{124,125+s}R_{k+5-s}.
+\]
+The first group is zero by the same vanishing. This proves the
+equivalence, and $s=5$ is immediate. The starting grade of the
+obstruction is $1+s$, so its grade ten occurs at length $10-s$.
+\end{proof}
+
+These are tests with the entire top projection fixed. The table
+requires no value of an ordinary $d_{10}$ or $d_8$ on the first
+two cofibers. We compute the fifth differential on the third.
+
+\subsection{Locating the source of the fifth differential}
+
+Why use the transpose $e$ of $T$? Since $pT=a$ and $a^2=0$,
+$T\wedge T$ has zero top projection. It comes from a unique
+bottom class $(i\wedge i)b$ (Lemma~\ref{geom:class}).
+Pairing one factor with $M$ gives $Te=\pm ibp$. Thus for $pU=b$
+we have $TeU=\pm ib^2$. This suggests looking for $W$ with
+$eW=b^2$. Proposition~\ref{geom:W} constructs such a lift and
+controls its other projection at the same time.
+\[
+ eW=b^2,\qquad pW=\eta Q-eU,\qquad 2Q=ab .
+\]
+The stem-$45$ Toda bracket contributes the $\eta\kappa_2$ term
+that forces $[eU]_5=h_1g_3$ (Lemma~\ref{geom:bracket} and
+Proposition~\ref{geom:leading}), while
+$Q\in F^5$ makes $\eta Q$ invisible in grade five.
+The only lower candidate for $W$ can be removed by a correction
+in $\ker p\cap\ker e$.
+We can now trace the required symbols back along both projections
+on the second page.
+\[
+ h_1g_3 \ \xleftarrow{\ p_*\ }\ m_{1076}=g_3m_2
+ \ \xleftarrow{\ q_{D*}\ }\ D_{3385}.
+\]
+Indeed the two vectors over $m_{1076}$ differ by $D_{3386}$,
+which supports $d_2$. Only $D_{3385}$ passes this first test.
+Changing $W$ in higher filtration cannot change the grade-ten
+answer, since Lemma~\ref{sq:q4} gives
+$e(F^6\pi_{94}M)\subseteq F^{11}\Pi_{124}$.
+
+The projection $q_D$ kills the bottom cell where the answer lies.
+The factorization $m_{1076}=g_3m_2$ suggests a way to recover it.
+On the sphere we know $d_5g_3=h_6d_0^2$ by \eqref{sq:g3}.
+Lift $g_3$ along the dual projection $q_K$. Its unique preimage is
+$z=K_{3252}$ in $(124,4)$. The pairing with $m$ gives the
+comparison \eqref{sq:transfer} carrying $z$ to $D_{3385}$.
+The sphere differential fixes the projection of $d_5^Kz$.
+It is the extra bottom term $A_2$ in \eqref{sq:top} that
+detects the answer after transfer.
+Sections~\ref{sq:top-section}--\ref{sec:trans} prove these claims
+independently of $W$. Section~\ref{sec:closeB} then tests the
+prescribed projection.
 
 \section{Hensel lifting on the top cell of \texorpdfstring{$K$}{K}}
 \label{sq:top-section}
@@ -2623,6 +2779,11 @@ choice differs by $c\in F^6\Pi_{62}$ with $2c=0$
 \cite[Lemma 7.10]{LWX}. The difference of the squares is
 $c^2\in F^{12}$.
 \end{proof}
+
+We have shown that $r_4 Z=0$ and $r_5 Z\ne0$.
+By Lemma~\ref{lem:three-projections}, the three prescribed
+projections in \eqref{eq:three-projections} first fail to lift
+at lengths $10$, $8$ and $5$, respectively.
 
 \subsection{The multiplicities of the \texorpdfstring{$\Theta$}{Theta}-stratum}
 In fact for every $z\in\pi_{94,99}N[5]$ with $r_1z=\mu m_{1076}$
