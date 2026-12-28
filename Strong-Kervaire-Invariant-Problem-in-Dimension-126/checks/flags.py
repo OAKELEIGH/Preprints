@@ -213,10 +213,11 @@ for m in range(1, 9):
         assert (count(partial), count(full)) == (8, 4)
         print("h5^2 length", m, "components 8, complete image 4, common restriction at 4.")
 
-# Both second-layer calculations have zero incoming d2-boundary space.
-assert boundary(N, 80, 12, 2) == {0}
+# The second-layer calculation in Section 15 has no incoming d2.
+if opt.compare_rev4:
+    assert boundary(N, 80, 12, 2) == {0}
 assert boundary(D, 61, 9, 2) == {0}
-print("Second layers: B2 vanishes in N(80,12) and D(61,9).")
+print("Second layer: B2 vanishes in D(61,9).")
 
 # Lifting along q_D. The two unresolved d4 sources are allowed.
 assert not any(basis(N, k, s) for k in (94, 95) for s in range(4))

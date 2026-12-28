@@ -37,7 +37,7 @@
 \raggedbottom
 \title[The Strong Kervaire Invariant Problem in Dimension 126]{The Strong Kervaire Invariant Problem\\in Dimension 126}
 \author{Zhong Haoyu}
-\date{December 29, 2026 \enspace (version 2, revision 5)}
+\date{December 29, 2026 \enspace (version 2, revision 6)}
 \subjclass[2020]{55Q45, 55T15, 55Q40}
 \keywords{Kervaire invariant, Adams spectral sequence, Mahowald invariant, synthetic spectra, Toda brackets}
 \begin{document}
@@ -530,38 +530,6 @@ same-page naturality, used for the suspended map $F$ in
 Section~\ref{sec:trans}. For the Moore projection in
 \eqref{mid:top-lift}, Lemma~\ref{lem:joint} supplies the common
 choice as in \cite[Lemma 6.11]{LWX}.
-
-\begin{lemma}[The second layer of a two-cell composite]\label{lem:second}
-Let $S\xrightarrow{i}N\xrightarrow{p}\Sigma^{1,1}S$ be the Moore
-triangle of \eqref{pair:moore}. Let $\widehat U$ be a complete
-class with $r_1\widehat U=i_*H$ and $p\widehat U=\tau\widehat b$.
-If $L_0:N\to X[2]$ restricts on $i$ to a class with a complete
-lift, then $L_0\widehat U$ lifts to length three.
-
-For $L:N\to Y[2]$ suppose $Li=\tau y$ and $r_1 L=cp$ with
-$c$ admitting a lift $c_2$ of length two. Then
-\begin{equation}\label{eq:second}
- L\widehat U=\tau(Hy'+c\,r_1\widehat b),\qquad
- y'=Ri\in y+B_2,\qquad L=c_2p+\tau R .
-\end{equation}
-\end{lemma}
-\begin{proof}
-Since $(\partial_2L_0)i=0$, write $\partial_2L_0=\gamma p$.
-Thus $\partial_2(L_0\widehat U)=\pm\tau\gamma\widehat b$, proving
-the first claim. For the second, exactness gives $R:N\to Y[1]$
-as displayed. Restricting along $i$ gives $\tau(Ri-y)=0$ at
-length two, with kernel $B_2$. By free $R_1$-module adjunction
-$R\widehat U=(Ri)H$, giving \eqref{eq:second}.
-\end{proof}
-
-In both applications $H=h_6$ supports $d_2$. We use the following
-consequence before passing to any later page. If $B_2$ in the
-degree of $y$ is zero and $c\,r_1\widehat b=0$, then
-\begin{equation}\label{eq:dual-second}
- L\widehat U=\tau h_6 y .
-\end{equation}
-In Section~\ref{sq:top-section} we know only the line containing
-$y$. In Section~\ref{sq:low-section} we know the vector itself.
 
 \smallskip\noindent\emph{Where the original rule enters.}
 In \cite[p.~19]{Machine} the code \texttt{Syn} denotes the generalized
@@ -2123,6 +2091,15 @@ of $u$. For $h=[(j_K i)_*x]$ we test simply
 $\tau^{n-1}(pm)_*x$. This works even when $x$ itself does not
 survive to $E_r$. We use exactness only at finite length.
 
+\smallskip\noindent\emph{Changing the target of the contraction.}
+A parameter $w:B\to (N\otimes Y)[n]$ gives a map
+$\Phi:N\otimes B\otimes L^{-1}\to Y[n]$ by contracting the two
+$N$ factors with $\mathcal E$. Its bottom restriction is
+$(p\otimes1)w$ up to the shift by $L$. Conversely any desired
+bottom value killed by $\widetilde2$ admits such a parameter, by
+tensoring \eqref{pair:moore} with $Y[n]$. The case $Y=N$ will
+let us test an incoming arrow before applying $j_K$.
+
 \section{Choosing a cofiber for the square}\label{sec:choose-cofiber}
 
 We now work backwards from grade ten to select the source of the
@@ -2280,10 +2257,11 @@ prescribed projection.
 \section{Hensel lifting on the top cell of \texorpdfstring{$K$}{K}}
 \label{sq:top-section}
 
-We determine a vector by two projections. The top cell fixes
-one coordinate. Multiplication by the permanent cycle $g=s_{71}$
-detecting $\bar\kappa$ fixes the other. We use the following data
-from \cite{Charts,Data49,Data210}, with raw monomial indices.
+The top cell fixes one coordinate. To determine the other we use
+one relation with the permanent cycle $g=s_{71}$ detecting
+$\bar\kappa$. A Moore-valued contraction certifies that the
+relation is nontrivial. We use the following data from
+\cite{Charts,Data49,Data210}, with raw monomial indices.
 \[
 \begin{array}{c|c|c|c}
  & (k,s)&\text{symbol in }K &q_{K*}\\ \hline
@@ -2337,7 +2315,7 @@ pass $d_4$. Projection onto \eqref{sq:g3} forces
  d_5^K z=A_1+\alpha A_2,\qquad \alpha\in\mathbb F_2 .
 \end{equation}
 
-\subsection{Eliminating the one remaining coefficient}
+\subsection{A Moore-valued test for the remaining coefficient}
 By the module relations of \cite{Data210},
 \begin{equation}\label{sq:g-products}
  gz=0,\qquad gA_1=K_{6635}+K_{6636},\qquad gA_2=K_{6636}.
@@ -2351,77 +2329,56 @@ Since $K_{6199}+K_{6200}$ passes $d_4$, the only possible extra
 direction comes from $K_{6200}=j_{K*}m_{4395}$.
 
 \begin{lemma}\label{sq:moore-d4}
-In the Moore spectrum
-\[
- d_4^N m_{4395}\in
- \langle m_{4729},m_{4730}\rangle \pmod {B_3(N;143,13)} .
-\]
+The $m_{4727}$ coordinate of $d_4^N m_{4395}$ is zero.
 \end{lemma}
-
 \begin{proof}
-Write $m_*$ for multiplication by $m_2=h_1[1]$ on sphere symbols.
-We first choose a lift $Y$ satisfying all three conditions
-\begin{equation}\label{sq:liftY}
- Y\in\pi_{142,150}R_2,\quad m_*r_1Y=m_{4395},\quad
- r_1\partial_2Y=s_{4157}=h_6s_{919},\qquad s_{919}=e_0A.
-\end{equation}
-Indeed $i_*s_{3963}=m_{4079}$ has
-$d_3m_{4079}=m_{4325}=i_*s_{4157}$, and $s_{3963}$ passes $d_2$.
-In $(141,11)$ the five vectors $s_{4157},\ldots,s_{4161}$
-have the following properties. The only $d_2$-boundary is
-$s_{4160}$, $s_{4158}$ supports $d_2$, and $s_{4157},s_{4159}$
-map to independent vectors $m_{4325},m_{4327}$ modulo
-$\langle m_{4324}+m_{4325}\rangle=B_2(N;141,11)$.
-The last vector $s_{4161}$ maps to zero. Thus only its coefficient
-in $d_3s_{3963}$ remains undetermined modulo $B_2$.
-Use $d_3s_{3964}=s_{4161}$ (CW210, part~20, records
-19041530--19041537, $[2]\mapsto[4]$) to cancel this coefficient.
-This preserves the product since
-$m_*s_{3963}=m_{4395}$ and $m_*s_{3964}=0$.
-Lift the resulting symbol to length two and correct by
-$\tau s_{4080}$ if needed, using $d_2s_{4080}=s_{4160}$.
-
-\smallskip\noindent\emph{The Hensel restriction.}
-Take $C\in\pi_{78,88}S$ lifting $s_{919}$.
-The symbol of $\widetilde2C$ vanishes by $h_0s_{919}=0$, and
-the only next candidate $s_{971}$ supports $d_2$. Thus $r_2C$
-extends to $L:\Sigma^{78,88}N\to R_2$.
-Set $E=L\widehat U\in\pi_{141,152}R_2$. Then $r_1E=s_{4157}$.
-Since $Li=r_2 C$, Lemma~\ref{lem:second} lifts the composite $E$
-to length three, even if $L$ does not lift.
-Subtract that lift from $r_3\partial_2Y$. The difference is
-$\tau$ times a length-two class, so on restriction
-\begin{equation}\label{sq:compareY}
- r_2\partial_2Y=E+\tau u,\qquad u\in Z_2(S;141,12).
-\end{equation}
-The extra lift excludes the direction $s_{4244}$ with
-image $m_{4727}$. The other three vectors $s_{4245},s_{4246},s_{4247}$
-map under $m_*$ to $m_{4729},0,0$.
-
-\smallskip\noindent\emph{The remaining product.}
-Since $m_*s_{919}=0$, $r_1(mL)=cp$ for
-$c\in E_N(81,11)=\langle m_{912}\rangle$. This coefficient lifts
-completely and $c h_5^2=0$. Write $(mL)i=\tau y$.
-Here $B_2(N;80,12)=0$ and $y\in\langle m_{913}\rangle$.
-Using \eqref{eq:dual-second} and \eqref{sq:compareY} we obtain
+Use $u=m_9=h_2^2[1]$ in $E_N(7,2)$. Lift $r_4\widehat\nu^2$
+along $p$ to $U_2\in\pi_{7,9}N[4]$. This is possible since
+$E_S(6,s)=0$ for $3\le s\le6$, so $\pi_{6,9}R_4=0$.
+The symbol is forced by $p_*u=h_2^2$ and $\dim E_N(7,2)=1$.
+Likewise $E_N(7,s)=0$ for $3\le s\le6$, so
+$\widetilde2 U_2=0$. The contraction of Section~\ref{sec:duality}
+with a lift of $U_2$ along $p\otimes1$ gives
 \[
- r_2 m\partial_2Y=\tau(h_6 y+m_*u)
-      \in\tau\langle m_{4729},m_{4730}\rangle,\qquad h_6m_{913}=m_{4730}.
+ \Phi:\Sigma^{7,9}N\longrightarrow N[4],\qquad \Phi i=U_2 .
 \]
-Lemma~\ref{lem:transport} with $f=m$, $(a,j,b)=(2,0,1)$
-gives the asserted $d_4$ modulo $B_3$. Only the sum in parentheses
-needs to represent a class on $E_4$.
+Its $R_4$-linear extension commutes with $d_4$ by the tower
+argument of Lemma~\ref{sq:attachment}.
+
+We need no choice of value on $m_2$. Both generators $m_{13},m_{14}$
+of $E_N(9,3)$ are killed by $s_{3963}$, so
+$\Phi_*m_{4395}=s_{3963}\Phi_*m_2=0$.
+The four target vectors $m_{4727},\ldots,m_{4730}$ are bottom
+images, so their values are the sphere factors multiplied by $u$.
+In local coordinates the row is
+\[
+ \begin{array}{c|cccc}
+ &m_{4727}&m_{4728}&m_{4729}&m_{4730}\\ \hline
+ \Phi_*\ \text{in }E_N(150,15)&[3]&0&0&0
+ \end{array}
+\]
+Here $[3]=m_{5705}$, $B_3(N;143,13)=0$ and
+$B_3(N;150,15)=\langle[1]\rangle$.
+In the latter degree there is no incoming $d_2$ and the sole
+$d_3$ image is $[0]\mapsto[1]$ from $(151,12)$
+(CW49, part~3, record 2055867).
+Thus $d_4\Phi_*m_{4395}=0$ excludes the first coordinate.
 \end{proof}
 
 \begin{proof}[Completion of the proof of Proposition~\ref{sq:top-prop}]
-By Lemma~\ref{sq:moore-d4} the two possible Moore directions map to $K_{6638},K_{6639}$.
-Hence $B_4(K;143,13)$ lies in
-$\langle K_{6635},K_{6638},K_{6639}\rangle$.
-The cycle $K_{6636}$ through $d_4$ is independent of this span.
-Since $d_5g=0$, the Leibniz rule on $E_5$ applied to \eqref{sq:alpha} and
-\eqref{sq:g-products} gives $0=d_5^K(gz)=(1+\alpha)[K_{6636}]$,
-so $\alpha=1$.
+Since $j_{K*}m_{4727+j}=K_{6636+j}$ for $0\le j\le3$,
+Lemma~\ref{sq:moore-d4} excludes the $K_{6636}$ coordinate from
+every short boundary. Thus the cycle $gA_2=K_{6636}$ is nonzero on
+$E_5$. By \eqref{sq:g-products} and the Leibniz rule,
+\[
+ 0=d_5^K(gz)=(1+\alpha)[K_{6636}],\qquad \alpha=1 .\qedhere
+\]
 \end{proof}
+
+The input over $\nu^2$ tests a short boundary on $N$.
+Since $h_5u=m_{124}\ne0$, $\Phi\widehat T$ is nonzero at length
+one and $\Phi$ cannot extend over $K$. The input over $\eta$ in
+\eqref{sq:transfer} will read the resulting $A_2$ term on $K$.
 
 \section{A short boundary from a marked Moore extension}
 \label{sq:low-section}
@@ -2468,8 +2425,10 @@ Choose $L:\Sigma^{61,69}N\to D$ with $Li=\tau A$.
 
 At length two, $r_1L=cp$ with $c\in E_D(62,8)$.
 The last row gives a length-two lift of $c$ and $c h_5^2=0$.
-Since $B_2(D;61,9)=0$, \eqref{eq:dual-second} yields
-$r_2(L\widehat U)=\tau h_6y$.
+Choose a lift $c_2$ and write $r_2L=c_2p+\tau R$. Then
+$\tau Ri=\tau y$, so $Ri=y$ since $B_2(D;61,9)=0$.
+Using $p\widehat U=\tau\widehat b$ and $r_1\widehat U=i_*h_6$
+gives $r_2(L\widehat U)=\tau(c h_5^2+h_6 Ri)=\tau h_6y$.
 
 At length four use $\tau^2Li=0$ to write $\tau^2L=\delta p$,
 $\delta\in\pi_{62,68}D$. By the first row $\delta\in\ker\tau+F^8$,
@@ -3113,7 +3072,7 @@ B &$F(134,8)[0]$ &$d_3$ &CW49 $3/2351712$\\
 9 &$S^0(137,13)[0]$ &$Z_8$ &CW210 $9/8320721$\\
 10 &$S^0(128,11)[0],[1]$ &$Z_6$ &CW49 $3/2416974$, $3/2088070$\\
 \ref{sq:top-section} &$K(144,10)[0]$ &$d_2[0]=[5]$ &CW49 $1/66719$\\
-\ref{sq:top-section} &$S^0(142,8)[2]$ &$d_3[2]=[4]$ &CW210 $20/19041537$\\
+\ref{sq:top-section} &$N(151,12)[0]$ &$d_3[0]=[1]$ &CW49 $3/2055867$\\
 \ref{sq:low-section} &$N(31,5)[0]$ &$d_4$ &CW49 $1/202830$\\
 \ref{sec:trans} &$D(125,8)[0]$ &$d_2$ &CW49 $1/67331$\\
 \ref{sec:trans} &$D(125,6)[2]$ &$Z_4$ &CW49 $3/2151289$\\
@@ -3159,7 +3118,10 @@ Lemma~\ref{sq:q4}, and the entries used in
 Sections~\ref{sec:closeB} and \ref{sec:root}. The argument for
 the lift with symbol $nh_6[0]$ and the marked comparisons are
 given in the text. The programs require neither of the fifth
-differentials on $K,D$ as an input.
+differentials on $K,D$ as an input. The optional program
+\texttt{pairing.py} tests the bottom images of $A_2$ under $F_m$
+for all Moore basis elements of internal degree at most $69$.
+This search is independent of the proof.
 
 \section{Recovering the sphere differential from auxiliary flags}
 \label{app:dthree}

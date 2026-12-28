@@ -12,7 +12,7 @@ p.add_argument('--proofs49',type=Path)
 p.add_argument('--proofs210',type=Path)
 p.add_argument('--output',type=Path,default=Path('input-rows.tsv'))
 p.add_argument('--compare-rev4',action='store_true',
-               help='Also verify the six archived records used for the earlier proofs of Sections 11 and 19.')
+               help='Also verify the earlier records for Sections 11, 14 and 19.')
 opt=p.parse_args()
 assert bool(opt.proofs49)==bool(opt.proofs210)
 def win(i,j,s):return [(k,0,s) for k in range(i,j+1)]
@@ -21,9 +21,9 @@ regions={
      +win(77,79,12)+win(91,97,14)+win(108,109,7)+win(122,128,30)
      +win(129,131,20)+win(136,137,21)+win(141,142,13)
      +[(9,5,5),(14,4,4),(20,4,4),(37,5,5),(44,4,4),(45,5,7),(48,6,6)],
-'C2':win(0,3,5)+win(30,32,9)+win(46,46,5)+win(49,49,6)+win(52,53,6)
+'C2':win(0,3,5)+win(6,9,6)+win(30,32,9)+win(38,38,3)+win(46,46,5)+win(49,49,6)+win(52,53,6)
      +win(62,63,4)+win(80,81,12)+win(93,95,10)+win(108,109,6)
-     +win(123,124,17)+win(125,128,20)+win(141,144,13),
+     +win(123,124,17)+win(125,128,20)+win(141,144,13)+win(150,151,15),
 'Ceta':[(5,1,1),(6,2,2),(7,1,1)]+win(128,129,12)+[(133,11,11),(134,9,9)],
 'Cnu':[(127,22,22),(128,19,19),(129,13,13),(128,15,15),(133,11,11),(134,8,9)],
 'CW_eta_nu':[(133,11,12),(134,8,9)],
@@ -66,7 +66,7 @@ locators = {
  '49':{
      49418:'Cnu 129 13 2 1 5', 66719:'C2h5 144 10 2 0 5',
      67331:'DC2h5 125 8 2 0 2,5,6', 154545:'S0 126 21 4 1 3',
-     202830:'C2 31 5 4 0 0', 2088070:'S0 128 11 6 1 -',
+     202830:'C2 31 5 4 0 0', 2055867:'C2 151 12 3 0 1', 2088070:'S0 128 11 6 1 -',
      2151289:'DC2h5 125 6 6 2 -', 2346599:'S0 125 6 4 1 0,1,3,4',
      2346601:'S0 124 7 5 1 2', 2351712:'Cnu 134 8 3 0 5',
      2416974:'S0 128 11 6 0 -',
@@ -83,6 +83,7 @@ syn_pairs = [
     (2411723,11230017,'S0 124 10 5 3,4 1','S0__S0_by_2',False),
     (2411648,11229864,'CW_eta_nu 134 8 4 1 1,6,7,8','S0__CW_eta_nu_by_sigma',False)]
 if not opt.compare_rev4:
+    del locators['210'][19041537]
     for uid in (2346601, 2603883):
         del locators['49'][uid]
     syn_pairs = [pair for pair in syn_pairs if pair[0] not in (2412337, 2411723)]
@@ -239,7 +240,8 @@ row('Cnu',128,19,'0',9997,'0')
 row('Cnu',127,22,'1',9998,'3')
 row('Cnu',127,22,'2',9997,'2')
 dims('Cnu',127,22,[3])
-row('C2',128,5,'0',9996,'2,3')
+if opt.compare_rev4:
+    row('C2',128,5,'0',9996,'2,3')
 assert allbasis['Cnu'][128,15][2][0]==4906
 row('S0',126,21,'0',9996)  # The extra d4 is taken from the paper.
 row('S0',126,21,'1',9996,'3')
@@ -250,8 +252,9 @@ for tag in ('49','210'):
     # The extra coordinate in the archived d6 source is a cycle.
     row('S0',127,10,'3',9000,None,tag)
     row('S0',127,10,'2,4',9994,'0',tag)
-    row('S0',124,10,'4',9000,None,tag)
-    row('S0',124,10,'3',9995,'1',tag)
+    if opt.compare_rev4:
+        row('S0',124,10,'4',9000,None,tag)
+        row('S0',124,10,'3',9995,'1',tag)
 for j in '01':
     row('S0',128,11,j,9993)
 row('Ceta',134,9,'0',9998,'2')
@@ -265,8 +268,12 @@ for j,r in [('1,5',2),('8',2),('3',2),('5',3),('6',5)]:
 assert len(boundary('Ceta',128,12,5))==5
 row('C2h5',144,10,'0',9998,'5')
 row('C2h5',144,10,'0',9998,None,'210')
-row('S0',142,8,'2',9997)
-row('S0',142,8,'2',9997,'4','210')
+if opt.compare_rev4:
+    row('S0',142,8,'2',9997)
+    row('S0',142,8,'2',9997,'4','210')
+for tag in ('49','210'):
+    row('C2',151,12,'0',9997,'1',tag)
+    row('C2',150,15,'1',3,'0',tag)
 row('C2',31,5,'0',9996,'0')
 for tag in ('49','210'):
     row('C2h5',124,4,'0',9996,None,tag)

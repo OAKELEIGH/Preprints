@@ -12,7 +12,7 @@ ap.add_argument("csv49",type=Path)
 ap.add_argument("db210",type=Path)
 ap.add_argument("charts",type=Path)
 ap.add_argument("--compare-rev4",action="store_true",
-                help="Also check the old stem-77 window and the sphere ranks in stem 124.")
+                help="Also check the earlier Sections 14, 18 and 19.")
 arg=ap.parse_args()
 arg.dchart=arg.charts/"DC2h5.js"
 def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
@@ -134,30 +134,60 @@ row(K,144,10,'0',None,9998);row(K,144,10,'0','5',9998,rows49)
 assert arrows(K,143,13,4,rows49)==[(2,'1','0'),(4,'2',None)],arrows(K,143,13,4,rows49)
 assert arrows(K,143,13,4)==[(2,'1','0'),(3,'0',None),(4,'2',None)],arrows(K,143,13,4)
 row(K,144,9,'1,2',None,9992);row(K,143,13,'1',None,9000)
-row(S,142,8,'2',None,9997,rows49);row(S,142,8,'2','4',9997)
-# Additional cross-check on the assigned sphere differential, still over CW210.
-cs=read("Csigma_AdamsSS_t200")
-for k,s in [(142,8),(141,11),(142,9)]:
- for i,mon in cs.execute("select id,mon from Csigma_AdamsE2_basis where t=? and s=? order by id",(k+s,s)):
-  G['Csigma',k,s].append((i,mon))
- for a,b,l in cs.execute("select base,diff,level from Csigma_AdamsE2_ss where t=? and s=? order by id",(k+s,s)):
-  addrow(rows,('Csigma',k,s),a,b,l)
-cs.close()
-assert cells('Csigma',142,8)[4]==cells(S,142,8)[2]+',0'
-for j in (0,2,4):
- assert cells('Csigma',141,11)[j+2]==cells(S,141,11)[j]+',0'
-assert arrows('Csigma',141,11,2)==[(2,'2','5')]
-row('Csigma',142,8,'4','6',9997)
-print("Csigma detects the assigned sphere d3 at (142,8) by naturality")
-row(S,142,8,'1',None,9997);row(S,141,11,'1','3',9998)
-assert arrows(S,141,11,2)==[(2,'1','3')]
-assert arrows(M,141,11,2)==[(2,'1','2,3')],arrows(M,141,11,2)
-row(M,142,8,'1','3',9997)
-row(S,78,10,'1',None,9000);row(S,78,12,'0','1',9998)
-row(S,141,12,'0','1',9998)
-row(M,81,11,'0',None,9000)
-assert cells(M,81,11) and len(cells(M,81,11))==len(cells(M,80,12))==1
-print("Section 14 checks the projection, possible short boundaries and two-layer inputs")
+# The length-four test by the Moore extension of m9. Compare the two
+# cell maps in both releases, including the bottom generators of N.
+for target,expected in [(S,{2:'2,2'}),(K,{0:'0',1:'1'})]:
+ projection=maps(M,target)
+ with (arg.csv49/f'map_C2_to_{target}.csv').open(encoding='utf16') as f:
+  assert projection=={int(r['id']):r['map'] for r in csv.DictReader(f)}
+ assert all(projection[j]==w for j,w in expected.items())
+empty(S,6,range(3,7));empty(M,7,range(3,7))
+assert cells(M,7,2)==['2'] and cells(S,6,2)==['2,2']
+assert cells(M,9,3)==['4','1,2,3,1,0']
+for n,b,k,f,j in [(M,9,7,2,0),(M,13,9,3,0),(M,14,9,3,1),
+                  (S,3963,142,8,1),(M,4395,144,9,2),(K,6200,144,9,2),
+                  (M,5477,151,12,0),(M,5703,150,15,1),(M,5705,150,15,3)]:
+ check(n,b,k,f,j)
+assert len(cells(M,143,13))==4 and len(cells(K,143,13))==5
+for j in range(4):
+ check(M,4727+j,143,13,j)
+ check(K,6636+j,143,13,j+1)
+ assert cells(M,143,13)[j].endswith(',0')
+assert ind[S,3963][3]=='566,1' and ind[M,4395][3]=='566,1,1'
+for data in (rows49,rows):
+ row(M,7,2,'0',None,9000,data)
+ row(M,144,9,'2',None,9996,data)
+ assert not arrows(M,143,13,3,data)
+ assert not arrows(M,150,15,2,data)
+ assert arrows(M,150,15,3,data)==[(3,'0','1')]
+ row(M,151,12,'0','1',9997,data)
+ row(M,150,15,'1','0',3,data)
+print('Section 14: m9, the two cell maps, zero B3 in N(143,13) and B3=<[1]> in N(150,15) checked.')
+if arg.compare_rev4:
+ row(S,142,8,'2',None,9997,rows49);row(S,142,8,'2','4',9997)
+ # Additional cross-check on the assigned sphere differential, still over CW210.
+ cs=read("Csigma_AdamsSS_t200")
+ for k,s in [(142,8),(141,11),(142,9)]:
+  for i,mon in cs.execute("select id,mon from Csigma_AdamsE2_basis where t=? and s=? order by id",(k+s,s)):
+   G['Csigma',k,s].append((i,mon))
+  for a,b,l in cs.execute("select base,diff,level from Csigma_AdamsE2_ss where t=? and s=? order by id",(k+s,s)):
+   addrow(rows,('Csigma',k,s),a,b,l)
+ cs.close()
+ assert cells('Csigma',142,8)[4]==cells(S,142,8)[2]+',0'
+ for j in (0,2,4):
+  assert cells('Csigma',141,11)[j+2]==cells(S,141,11)[j]+',0'
+ assert arrows('Csigma',141,11,2)==[(2,'2','5')]
+ row('Csigma',142,8,'4','6',9997)
+ print("Csigma detects the assigned sphere d3 at (142,8) by naturality")
+ row(S,142,8,'1',None,9997);row(S,141,11,'1','3',9998)
+ assert arrows(S,141,11,2)==[(2,'1','3')]
+ assert arrows(M,141,11,2)==[(2,'1','2,3')],arrows(M,141,11,2)
+ row(M,142,8,'1','3',9997)
+ row(S,78,10,'1',None,9000);row(S,78,12,'0','1',9998)
+ row(S,141,12,'0','1',9998)
+ row(M,81,11,'0',None,9000)
+ assert cells(M,81,11) and len(cells(M,81,11))==len(cells(M,80,12))==1
+ print("Optional earlier Section 14 checks for the sphere d3 and two-layer inputs.")
 
 # Sections 15 and 16
 assert cells(M,30,9)==['8,2,1'] and not arrows(M,30,9,3)
@@ -267,7 +297,7 @@ def mon(code):
 rule={}
 for n in [S,M,K,D]:
  dd=defaultdict(dict)
- for rel, in dbs[n].execute(f"select rel from {n}_AdamsE2_relations where t<=160"):
+ for rel, in dbs[n].execute(f"select rel from {n}_AdamsE2_relations where t<=165"):
   if not rel: continue
   (u,x),*tail=[mon(v) for v in rel.split(';')]
   dd[u].setdefault(x,tail)
@@ -339,14 +369,30 @@ bottom(M,4173,1,4649)
 bottom(M,4627,1,5195)
 row(M,140,14,'0','2',9998)
 assert arrows(M,138,22,5)==[(2,'1','2')]
-for i,result in [(3963,[4079]),(4157,[4325]),(4159,[4327]),(4160,[]),(4161,[])]:
- bottom(M,i,0,*result)
-for i,result in [(3963,[4395]),(3964,[]),(4244,[4727]),(4245,[4729]),(4246,[]),(4247,[]),(919,[])]:
- bottom(M,i,1,*result)
-for i,result in [(4395,6200),(4729,6638),(4730,6639)]:
- u,x=mon(ind[M,i][3]); test(K,u,x,result)
-mul(S,919,[0]);mul(S,919,[69],4157)
-mul(M,912,[18,18]);mul(M,913,[69],4730)
+# Section 14. Phi(m2) is in the span of m13,m14. Both products by
+# s3963 vanish, while multiplying the four bottom factors by m9
+# picks out the first coordinate modulo B3.
+bottom(M,3963,1,4395)
+check(M,124,38,3)
+mul(M,9,[18],124)  # h5 u obstructs extending Phi over K.
+for b in (13,14):
+ mul(M,b,[566])
+for j in range(4):
+ u,x=mon(ind[M,4727+j][3])
+ assert u==0
+ test(M,2,x,*([5705] if j==0 else []))
+for i,result in [(4395,6200),(4727,6636),(4728,6637),(4729,6638),(4730,6639)]:
+ u,x=mon(ind[M,i][3])
+ assert u in (0,1)
+ test(K,u,x,result)
+print("Section 14: Phi kills m4395 on E2 and sends m4727,...,m4730 to m5705,0,0,0.")
+if arg.compare_rev4:
+ for i,result in [(3963,[4079]),(4157,[4325]),(4159,[4327]),(4160,[]),(4161,[])]:
+  bottom(M,i,0,*result)
+ for i,result in [(3964,[]),(4244,[4727]),(4245,[4729]),(4246,[]),(4247,[]),(919,[])]:
+  bottom(M,i,1,*result)
+ mul(S,919,[0]);mul(S,919,[69],4157)
+ mul(M,912,[18,18]);mul(M,913,[69],4730)
 mul(K,3252,[13]);mul(K,3602,[13],6635,6636);mul(K,3604,[13],6636)
 mul(K,451,[69],3602)
 test(S,None,[8,8,69],1221)

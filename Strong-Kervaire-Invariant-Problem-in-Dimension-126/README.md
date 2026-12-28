@@ -1,6 +1,6 @@
 # The Strong Kervaire Invariant Problem in Dimension 126
 
-**Zhong Haoyu** · Preprint · Version 2, revision 5 · 29 December 2026
+**Zhong Haoyu** · Preprint · Version 2, revision 6 · 29 December 2026
 
 [Read the paper](./Strong-Kervaire-Invariant-Problem-in-Dimension-126.pdf) · [LaTeX source](./Strong-Kervaire-Invariant-Problem-in-Dimension-126.tex) · [Reproduce the finite checks](./checks/README.md) · [Guide to the inputs](./checks/sources.md)
 
@@ -25,11 +25,13 @@ In §§6 and 11 the same two tests on a Moore class $W$ give a filtration bound 
 
 Section 12 constructs the classical Moore pairing by taking the cofiber in each variable and folding the boundary. The same construction for a fixed attachment $T$ gives a family of comparisons from $K=C(T)$ to shifts of its dual. Pairing with the bottom inclusion gives $p$ on the Moore cells. Pairing with a lift of $\eta$ detects a component that $p$ kills. The last layer of a finite quotient tests this component without requiring exactness on an Adams page.
 
-Section 13.2 compares tests at lengths 10, 8 and 5. On the candidate plane for $d_5^Kz$, the top projection, multiplication by $g$ and the pairing read $(1,0)$, $(1,1)$ and $(0,1)$, respectively (§16). The first two force both coefficients. The third gives the dual differential. In §18 the same $K$ kills the unwanted product because $j_KT=0$. Section 19 reads the sphere value directly from the dual differential for every length-five lift with the prescribed symbol.
+Section 13.2 compares tests at lengths 10, 8 and 5. In §14.2 a lift over $\nu^2$ gives a Moore-valued map. It kills the only possible source of a new boundary and singles out one target coordinate. This leaves a single Leibniz equation for the coefficient of $A_2$. The [parameter calculation](./checks/sources.md#changing-the-pairing-input) explains the choice of target.
+
+On the candidate plane for $d_5^Kz$, the top projection, multiplication by $g$ and the comparison over $\eta$ read $(1,0)$, $(1,1)$ and $(0,1)$, respectively (§16). The first two force both coefficients. The third gives the dual differential. In §18 the same $K$ kills the unwanted product because $j_KT=0$. Section 19 reads the sphere value directly from the dual differential for every length-five lift with the prescribed symbol.
 
 ## Which Leibniz rule is used?
 
-Section 3.6 separates ordinary products on one Adams page from the [generalized Leibniz rule of Lin, Wang and Xu](https://arxiv.org/pdf/2412.10879v2#page=31). For changes of page, Lemma 3.5 compares two equalities for one chosen lift. Lemma 3.6 computes the second layer of a two-cell composite and keeps the possible boundary error. The boundary error vanishes in both applications. Section 14 needs only a line of possible bottom values. Section 15 needs a specific vector.
+Section 3.6 separates ordinary products on one Adams page from the [generalized Leibniz rule of Lin, Wang and Xu](https://arxiv.org/pdf/2412.10879v2#page=31). For changes of page, Lemma 3.5 compares two equalities for one chosen lift. In §14 the $R_4$-linear contraction commutes with $d_4$ by naturality. Section 15 computes the composite at length two while $h_6$ is available on $E_2$.
 
 Appendix A recovers the sphere differential in §6 from a differential on the cone of η. Section 9 checks a vanishing on the sixth page by multiplication in the Moore spectrum. The [input guide](./checks/sources.md#leibniz-rules-and-proof-records) lists the relevant original machine records and which conclusions are taken as inputs.
 
@@ -39,4 +41,4 @@ The projective statements concern relative lifts with the Tate marking. The argu
 
 From this directory run `tectonic Strong-Kervaire-Invariant-Problem-in-Dimension-126.tex` with the standard TeX bundle. The bibliography is included in the source.
 
-The tag for this revision is `strong-kervaire-126-v2-rev5`. Earlier versions remain available as [v2, revision 4](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev4/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 3](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev3/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 2](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev2/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 1](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev1/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2/Strong-Kervaire-Invariant-Problem-in-Dimension-126) and [v1](https://github.com/infinity-topos/Preprint/tree/8a7567410dd8414f4b00ecde2e8fcd1ee82f7629/Strong-Kervaire-Invariant-Problem-in-Dimension-126).
+The tag for this revision is `strong-kervaire-126-v2-rev6`. Earlier versions remain available as [v2, revision 5](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev5/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 4](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev4/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 3](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev3/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 2](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev2/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2, revision 1](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2-rev1/Strong-Kervaire-Invariant-Problem-in-Dimension-126), [v2](https://github.com/infinity-topos/Preprint/tree/strong-kervaire-126-v2/Strong-Kervaire-Invariant-Problem-in-Dimension-126) and [v1](https://github.com/infinity-topos/Preprint/tree/8a7567410dd8414f4b00ecde2e8fcd1ee82f7629/Strong-Kervaire-Invariant-Problem-in-Dimension-126).

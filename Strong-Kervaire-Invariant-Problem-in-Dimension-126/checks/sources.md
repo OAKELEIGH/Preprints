@@ -29,7 +29,7 @@ Section 3.6 compares the first and last `Syn` records below. The two middle reco
 
 In §6 the projection has filtration jump zero, so there is no room for a crossing of its source extension by [Definition 5.9](https://arxiv.org/pdf/2412.10879v2#page=29). Appendix A derives the sphere result directly from the cone differential in CW49 3/2608597 and CW210 12/11537969. The proof keeps the same corrected lift through the projection and the connecting map. Appendix B uses the last row as an external input. The program checks the archived flags and maps without inferring condition (5) from a flag.
 
-For the new calculations Lemma 3.5 transports a specified lift and its boundary. Lemma 3.6 retains the error in the second layer of a composite. The factor $h_6$ supports $d_2$. In both applications the relevant $B_2$ vanishes, at $N(80,12)$ in §14 and $D(61,9)$ in §15. The bottom restriction in §14 is still known only up to a multiple of $m_{913}$. The finite square in §20 uses Lemma 3.4 on the kernel of restriction.
+Lemma 3.5 transports a specified lift and its boundary. In §14 the Moore-valued map is defined over $R_4$, so naturality through $d_4$ suffices. In §15 the factor $h_6$ supports $d_2$. The second layer of the composite is computed before leaving $E_2$, and its ambiguity vanishes because $B_2$ at $D(61,9)$ is zero. The finite square in §20 uses Lemma 3.4 on the kernel of restriction.
 
 ## Sections 4–6. The order problem
 
@@ -56,12 +56,33 @@ For the comparison through $C\theta_4$ see [Machine proofs, Tables 7–8](https:
 
 The program `products.py` checks the dimensions of $E_N(31,s)$ for $s=0,1$, the symbol $m_2$ in $(2,1)$ and the vanishing of $E_S(33,1)$. The last group controls the effect of changing the homotopy in the comparison square after reduction modulo $\tau$. The argument identifying the pairing is geometric.
 
+### Changing the pairing input
+
+One could try to determine $\alpha$ in $d_5^Kz=A_1+\alpha A_2$ by varying the parameter in the comparison of Proposition 12.3. For a parameter of symbol $m\in E_N(k,s)$ the bottom restriction gives
+
+$$
+(F_m)_*A_2=j_{D*}\big((p_*m)x_{123,9}\big)\in E_D(k+122,s+9).
+$$
+
+The common tables reach internal degree 200 in $D$, giving $k+s\le 69$. The optional `pairing.py` tests all 408 Moore basis columns in this range. For both CW49 and CW210, 382 images vanish on $E_2$. Of the remaining 26, the assigned incoming images account for 9 by $d_2$, 7 more by $d_3$ and 3 more by $d_4$. The calculation uses only a lower bound on $B_4$. It makes no assumption about unassigned arrows.
+
+| Bidegrees of the remaining parameters | Obstruction to a length-four lift |
+| --- | --- |
+| $(19,5),(27,9),(43,9)$ | Nonzero $d_2$ |
+| $(38,8),(45,10),(50,11)$ | Nonzero $d_3$ modulo $B_2$ |
+| $(2,1)$ | The lift over $\eta$ exists by §12 |
+
+Each of these seven input groups is one-dimensional. In all other bidegrees the images of every basis vector lie in the recorded boundary subspace, so homogeneous linear combinations give no further possibilities. The input over $\eta$ sends $z$ to $D_{3385}$. Its fifth differential is precisely the one deduced in §16. Treating that value as known would require an independent argument.
+
+This calculation concerns the family $F_m$ in the stated range. Section 14 instead changes the target to $N$ and tests a possible incoming $d_4$ before applying $j_K$. The test needs only four layers and does not require an extension over $K$.
+
 ## Sections 13–16. The two fifth differentials
 
 - Lemma 13.2 uses the empty CW49 groups in stem 125 and filtrations 0 through 4. `flags.py` checks that the three denominators $B_{10},B_8,B_5$ agree at (124,10) and that only $D_{3385}$ survives $d_2$ above $m_{1076}$. The lengths 10, 8 and 5 refer to fixed top projections. No value of a $d_{10}$ or $d_8$ on the other cofibers is assumed. Sections 17 and 18 construct $W$ with both prescribed images, and §19 determines the first obstruction.
-- Section 13.1 uses [Machine proofs, Notation 2.4 and Remark 2.6](https://arxiv.org/pdf/2412.10876v2#page=5) and [Burklund and Xu, Construction 7.7](https://arxiv.org/pdf/2302.11869v3#page=46). The Moore dimensions in stem 31 in filtrations 1–4 are 1, 0, 1, 0. Both (32,0) and (32,1) vanish. Lemma 13.1 proves the comparison through $d_4$. The longer lift of section 14 takes place on the Moore spectrum.
+- Section 13.1 uses [Machine proofs, Notation 2.4 and Remark 2.6](https://arxiv.org/pdf/2412.10876v2#page=5) and [Burklund and Xu, Construction 7.7](https://arxiv.org/pdf/2302.11869v3#page=46). The Moore dimensions in stem 31 in filtrations 1–4 are 1, 0, 1, 0. Both (32,0) and (32,1) vanish. Lemma 13.1 proves the comparison through $d_4$. Section 14.1 lifts to length seven on the Moore spectrum.
 - Section 14 uses [Isaksen, Wang and Xu, Lemma 5.65 and Table 8](https://arxiv.org/pdf/2001.04511v3) by realization. The classical target at (91,9) has $B_4=0$. The two independent Moore directions at (123,8) support $d_3,d_4$. In the three-cell complex the (123,9) target has $B_4=0$. Multiplying by $g$ gives zero, $[0,1]$ and $[1]$ on $z,A_1,A_2$, respectively, in their target degrees.
-- The $d_2$ on $K_{6364}$ is CW49 id 66719, open in CW210. The sphere $d_3$ on $s_{3964}$ is CW210 ids 19041530–19041537, open in CW49. The Moore comparison also uses $d_3m_{4079}=m_{4325}$ and the projection of the four terms in (141,12) under multiplication by $m_2$. The $Z_2$ restriction removes the term mapping to $m_{4727}$.
+- The $d_2$ on $K_{6364}$ is CW49 1/66719, open in CW210. Only $K_{6200}=j_{K*}m_{4395}$ can add a boundary direction after $d_3$. For Lemma 14.2 the groups $E_S(6,s)$ and $E_N(7,s)$ vanish for $3\le s\le6$. The resulting map has bottom symbol $u=m_9$ over $h_2^2$. Both $m_{13}$ and $m_{14}$ in $E_N(9,3)$ are annihilated by $s_{3963}$, so the source $m_{4395}=s_{3963}m_2$ maps to zero regardless of the choice of lift.
+- On the four bottom images $m_{4727},\ldots,m_{4730}$ the only nonzero output is $m_{5705}=[3]$ on the first. In $N(150,15)$ the only incoming image through $d_3$ is $[1]$ from $(151,12)$ by CW49 3/2055867. The coordinate $[3]$ therefore detects the first input modulo $B_3$. The relation $h_5u=m_{124}\ne0$ obstructs extending this particular map over $K$.
 - Section 15 uses CW49 id 202830 and the bottom $d_3$ on $[3]$ of the dual in (62,5). The value on $[0]$ is left open. At (61,9) the only cycle direction is $[0,1]$. In stem 62 the groups in filtrations 6 and 7 are $d_2$ targets. The four basis elements in filtration 8 all pass $d_2$ and multiply to zero by $h_5^2$. The extra boundary $[0,5,7]$ is obtained by the connecting-map argument.
 - In §16, `flags.py` checks the four quotient dimensions $(2,0,1,2)$ and the corresponding complete image $(2,0,0,1)$. Lemma 16.2 constructs the missing lift of $nh_6[0]$ using $nh_1=0$. Surjectivity makes the last-layer test a sphere calculation. At (124,10), $B_4=B_5$ has rank three and is annihilated by $\varphi(v)=v_1+v_2+v_4$. The representatives $[2],[4]$ agree modulo $B_2$ and have value one. The program checks these facts separately from the optional rank calculation on $D$.
 - The optional rank calculation pulls the bottom differentials from [LWX, Table 7](https://arxiv.org/pdf/2412.10879v2#page=60). The assigned directions have rank four. The extra boundary gives rank at least five. The two length-four cycles give the matching upper bound. On the quotient, the functional supported on the coordinates 2, 4, 5 and 7 detects $[7]$.
