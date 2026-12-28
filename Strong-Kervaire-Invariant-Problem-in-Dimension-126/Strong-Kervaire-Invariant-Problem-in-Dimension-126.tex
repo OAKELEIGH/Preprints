@@ -134,7 +134,9 @@ We choose the cells by prescribing the image of a lift.
 In Part~I the image of the bottom cell must be the square of a
 top cell. The next cell records a nullhomotopy of its double
 (Section~\ref{sec:moore-pair}).
-Part~II works independently. Factoring $b^2$ through a Moore spectrum
+In Part~II the Moore pairing turns one lift of $\theta_4$ into both
+an extension for a Toda bracket and the attaching map of a dual
+cofiber (Section~\ref{sec:duality}). Factoring $b^2$ through this Moore spectrum
 raises the filtration of the prescribed projection from two to five.
 Section~\ref{sec:select-cone} explains how this selects a single source
 for a fifth differential.
@@ -539,7 +541,7 @@ choice as in \cite[Lemma 6.11]{LWX}.
 
 \begin{lemma}[The second layer of a two-cell composite]\label{lem:second}
 Let $S\xrightarrow{i}N\xrightarrow{p}\Sigma^{1,1}S$ be the Moore
-triangle of \eqref{sq:triangles}. Let $\widehat U$ be a complete
+triangle of \eqref{pair:moore}. Let $\widehat U$ be a complete
 class with $r_1\widehat U=i_*H$ and $p\widehat U=\tau\widehat b$.
 If $L_0:N\to X[2]$ restricts on $i$ to a class with a complete
 lift, then $L_0\widehat U$ lifts to length three.
@@ -578,7 +580,7 @@ Section & Source $(k,s)$ and page & CW49 id & CW210 id & Crossing\\
 \midrule
 6  & $S^0(127,10),\ d_6$ &2608607 &11603446 & yes\\
 11 & $N(128,5),\ d_4$ &2412337 &11230808 & no\\
-18 & $S^0(124,10),\ d_5$ &2411723 &11230017 & no\\
+\ref{sec:closeB} & $S^0(124,10),\ d_5$ &2411723 &11230017 & no\\
 B  & $H(134,8),\ d_4$ &2411648 &11229864 & no\\
 \bottomrule
 \end{tabular}
@@ -1960,15 +1962,82 @@ Proposition~\ref{core:marked}.
 \end{proof}
 
 \parttitle{II}{The square of a class in stem 62}
-\section{Choosing a cofiber for the square}\label{sec:duality}
+\section{The Moore pairing}\label{sec:duality}
 
-We start afresh with Sections~\ref{sec:inputs} and \ref{sec:lifts}.
-The aim is to test the grade-ten component of $b^2$.
-We first construct two dual three-cell complexes. We then work
-backwards from that grade to select the source of a differential.
+Part~II uses only Sections~\ref{sec:inputs} and \ref{sec:lifts}
+from the preceding argument. Fix a Moore lift $T$ of $\theta_4$.
+Its smash square will select a representative $b$ of $\theta_5$.
+How can we use the same $T$ to test $b^2$? The Moore pairing turns
+$T$ into an extension $e$ of $\theta_4$. We use $e$ both to specify
+a representative of $\langle\theta_4,2,b\rangle$ and to form a
+cofiber. Evaluating the pairing on a lift of $\eta$ then compares
+the cofibers of $T$ and $e$, recovering a component of a fifth
+differential that the top projection alone cannot see.
 
-\subsection{Dual complexes from one Moore lift}
-Let $M=C(2)$, $N=\nu_H M$, with cell maps $i,p$.
+\subsection{Self-duality and the two cell maps}
+Put $M=C(2)$, $N=\nu_H M$ and $L=\Sigma^{1,1}S$.
+The synthetic Moore triangle is
+\begin{equation}\label{pair:moore}
+ \Sigma^{0,1}S\xrightarrow{\widetilde 2} S
+ \xrightarrow{i} N\xrightarrow{p} L
+\end{equation}
+by \cite[Proposition~3.17 and Remark~3.18]{LWX}. We write $i,p$
+also for the classical cell maps of $M$. A duality pairing with
+values in $L$ is a map $\mathcal E:N\otimes N\to L$ whose adjoint
+$N\to N^\vee\otimes L$ is an equivalence.
+
+\begin{lemma}[Normalization of the Moore pairing]\label{sq:pair}
+There is a duality pairing with
+$\mathcal E(i\otimes1)=p$ and $\mathcal E(1\otimes i)=\pm p$
+whose classical realization $E:M\wedge M\to\Sigma S^0$ satisfies
+\begin{equation}\label{sq:axes}
+ (\Sigma i)E=p\wedge1\ \pm\ 1\wedge p.
+\end{equation}
+We identify both targets on the right with $\Sigma M$ by moving
+the suspension to the left. Signs refer to the cell orientations.
+\end{lemma}
+\begin{proof}
+Work first with finite ordinary spectra. Dualizing the Moore
+sequence into $S^1$ gives the triangle
+\[
+ S^0\xrightarrow{p^\vee\wedge S^1} M^\vee\wedge S^1
+   \xrightarrow{i^\vee\wedge S^1} S^1\xrightarrow{\ \pm2\ } S^1 .
+\]
+Comparison with the rotated Moore sequence identifies the fibers
+$M$ and $M^\vee\wedge S^1$ of the degree-two maps and matches
+the two cell maps up to sign. The adjoint pairing $E$ therefore
+restricts to $p$ on each axis, since $2p=0$.
+
+We need the effect of doubling on $M$ itself. Since $2_Mi=0$,
+$2_M$ factors through $p$ with coefficient in
+$\pi_1M=\mathbb Z/2\{i\eta\}$. A zero coefficient would give
+$M\wedge M\simeq M\vee\Sigma M$ by taking the cofiber of $2_M$.
+On the bottom class of the smash product the Cartan formula gives
+a nonzero $\mathrm{Sq}^2$, the product of the two $\mathrm{Sq}^1$
+classes. On the wedge it gives zero. Thus $2_M=i\eta p$.
+
+Write $j=\Sigma i$. The difference $\Delta$ between the two sides
+of \eqref{sq:axes} vanishes on $i\wedge1$, so
+$\Delta=G(p\wedge1)$ for $G:\Sigma M\to\Sigma M$.
+Restriction along $1\wedge i$ gives $(Gj)p=0$. The kernel of
+precomposition with $p$ on $[S^1,\Sigma M]=\mathbb Z/2$ consists
+of doubles, hence $Gj=0$. Thus $G$ factors through $\Sigma p$
+with coefficient in $[S^2,\Sigma M]=\pi_1M$. Even the nonzero
+coefficient contributes zero, since
+\[
+ (\Sigma(i\eta))(p\wedge p)
+   = p\wedge(i\eta p)=p\wedge2_M=(2p)\wedge1=0 .
+\]
+This proves \eqref{sq:axes}.
+
+Now take $\mathcal E=\nu_H E$. Finite spectra are projective for
+mod two homology, so $\nu_H$ is symmetric monoidal on these objects
+\cite[Remark~4.5]{Pst}. It carries the duality and both cell
+restrictions to $N$, with $\nu_H S^1=L$. In particular
+$N^\vee\simeq\Sigma^{-1,-1}N$.
+\end{proof}
+
+\subsection{A Moore lift and its transpose}
 Fix $T\in\pi_{31}M$ over $a=\theta_4$. We use
 $\Pi_{30}=\mathbb Z/2\{a\}$, $a^2=0$, $\Pi_{61}=0$ and
 $\Pi_{62}\cong(\mathbb Z/2)^4$
@@ -1981,47 +2050,140 @@ The symbol of $T$ is $i_*h_5$. Indeed $E_N(31,0)=0$ and
 $E_N(31,1)=\langle i_*h_5\rangle$. Filtration at least two would
 put $h_4^2$ in the image of $p_*$ on Ext, contradicting
 $h_0h_4^2\ne0$ since there is no incoming differential in that
-grade. Form the triangles
-\cite[Proposition~3.17 and Remark~3.18]{LWX}
+grade. Choose a synthetic lift $\widehat T\in\pi_{31,32}N$.
+In this degree the denominator $B_s$ in \eqref{eq:complete}
+includes all possible incoming arrows, so realization is injective.
+By duality the same holds for the transpose. Set
+\[
+ \widehat e=\mathcal E(\widehat T,-):\Sigma^{30,31}N\to S,
+ \qquad e=E(T,-):\Sigma^{30}M\to S^0 .
+\]
+Thus $ei=pT=a$. We use the two triangles
 \begin{equation}\label{sq:triangles}
 \begin{aligned}
- \Sigma^{0,1}S&\xrightarrow{\widetilde2}S\xrightarrow{i}N
-                    \xrightarrow{p}\Sigma^{1,1}S,\\
  \Sigma^{31,32}S&\xrightarrow{\widehat T}N\xrightarrow{j_K}K
                     \xrightarrow{q_K}\Sigma^{32,32}S,\\
  \Sigma^{30,31}N&\xrightarrow{\widehat e}S\xrightarrow{j_D}D
                     \xrightarrow{q_D}\Sigma^{31,31}N .
 \end{aligned}
 \end{equation}
-Use $N^\vee\simeq\Sigma^{-1,-1}N$ to transpose $\widehat T$ to
-$\widehat e$. Thus $D\simeq\Sigma^{32,32}K^\vee$.
-These are the cellular models \texttt{C2h5}, \texttt{DC2h5}
-of \cite[Section~2]{Machine}. In $\pi_{31,32}N$ the denominator
-$B_s$ includes all possible incoming arrows, so realization is
-injective. By duality the same holds for the transpose.
+Under the duality, $\widehat e$ identifies with
+$\Sigma^{31,32}\widehat T^\vee$. Since $K^\vee$ is the fiber
+of $\widehat T^\vee$, we obtain $D\simeq\Sigma^{32,32}K^\vee$.
+These are the cellular models \texttt{C2h5} and \texttt{DC2h5}
+of \cite[Section~2]{Machine}.
 
-\begin{lemma}\label{sq:pair}
-We may use a duality pairing $\mathcal E:N\otimes N\to\Sigma^{1,1}S$
-whose restrictions along the two bottom cells are $p$ up to
-orientation and whose classical realization $E$ satisfies
-\begin{equation}\label{sq:axes}
- (\Sigma i)E=p\wedge1\ \pm\ 1\wedge p .
+\subsection{Contraction and Toda representatives}
+Work classically and suppress suspensions. A coextension $V$ of a
+class $q\in\Pi_d$ killed by two is a lift $V\in\pi_{d+1}M$ with
+$pV=q$. Composing with the fixed extension $e$ gives a representative
+$\delta=eV$ of $\langle a,2,q\rangle$. Replacing $V$ by $V+i\rho$
+changes $\delta$ by $a\rho$, with $\rho\in\Pi_{d+1}$.
+
+\begin{lemma}[Two evaluations of the pairing]\label{pair:uses}
+Suppose $T\wedge T=(i\wedge i)b$ and $pU=b$. Put $X=eU$.
+Then
+\begin{equation}\label{pair:square}
+ Te=\pm ibp,\qquad X\in\langle a,2,b\rangle,\qquad TX=\pm ib^2 .
 \end{equation}
+On $\Sigma^{30}M$ and on a coextension $V$, respectively, we have
+\begin{equation}\label{pair:bottom}
+ ie=\pm(a\wedge1_M)\pm Tp,\qquad i\delta=\pm Tq\pm Va .
+\end{equation}
+If $v_q$ and $\bar\delta$ extend $q$ and $\delta$ across $2$,
+respectively, then for some $w\in\pi_{d+32}M$ we have
+\begin{equation}\label{pair:factor}
+ Ve=\pm Tv_q\pm i\bar\delta+wp,\qquad
+ VX=\pm T(v_qU)\pm i\bar\delta U+wb .
+\end{equation}
+The signs are those induced by the suspensions and cell orientations.
 \end{lemma}
 \begin{proof}
-Choose the duality of the Moore triangle with the dual of the bottom
-map equal to the top quotient. After realization the difference in
-\eqref{sq:axes} vanishes along $i\wedge1$, so factors as $F(p\wedge1)$
-for $F:\Sigma M\to\Sigma M$. Restricting along $1\wedge i$ gives
-$(F\Sigma i)p=0$. Precomposition with $p$ on $[S^1,\Sigma M]$ has
-kernel the doubles in $\mathbb Z/2$. Thus $F\Sigma i=0$ and the
-difference factors through $p\wedge p$. Its coefficient in
-$\pi_1M=\langle i\eta\rangle$ is removed, if necessary, by adding
-$\tau\widehat\eta(p\otimes p)$ to the pairing. This changes the duality
-by a Moore automorphism with correction factoring from the top to
-the bottom cell. The correction vanishes modulo $\tau$. We transport
-the triangle and the projections along this equivalence.
+Contract the last two factors of $T\wedge T\wedge1_M$ by $1\wedge E$.
+The result is $Te$ up to suspension. Substituting $(i\wedge i)b$
+for the first two factors gives $ibp$ since $E(i,-)=p$.
+Evaluation on $U$ gives \eqref{pair:square}.
+
+Next apply \eqref{sq:axes} to $T\wedge1_M$. The two projections
+give $(pT)\wedge1_M$ and $Tp$ up to sign. Evaluation on $V$
+gives the second identity in \eqref{pair:bottom}. Since $(Ve)i=Va$, subtracting
+the indicated extensions of $Tq$ and $i\delta$ from $Ve$ leaves a
+map zero on the bottom cell. It factors through $p$ by exactness.
+Evaluating the factorization on $U$ gives \eqref{pair:factor}.
 \end{proof}
+
+Lemma~\ref{geom:class} supplies $b$ in \eqref{pair:square}.
+Recovering $b^2$ itself requires a further lift $W$ with $eW=b^2$
+(Proposition~\ref{geom:W}). To control $pW$ we will use
+\eqref{pair:factor} with $q=\sigma^2+\kappa$. The term
+$i\bar\delta U$ retains the value of the Toda representative
+chosen with this very $V$.
+
+\subsection{A comparison between the cofibers}
+Return to synthetic spectra. The vanishing of $E_S(1,s)$ for $s\ge2$
+gives $\pi_{1,3}S=0$ by \eqref{eq:complete}. Thus
+$\widetilde2\widehat\eta=0$, and \eqref{pair:moore} gives a lift
+$m\in\pi_{2,3}N$ of $\widehat\eta$. Its symbol projects to $h_1$,
+so it is the unique nonzero class $m_2=h_1[1]$ in $E_N(2,1)$
+\cite{Data210}. Evaluating in the second variable gives
+\[
+ \bar\eta=\mathcal E(-,m):\Sigma^{1,2}N\longrightarrow S,
+ \qquad \bar\eta i=pm=\widehat\eta .
+\]
+We use the same notation for its classical realization.
+
+\begin{proposition}\label{pair:comparison}
+The following square commutes up to a specified homotopy.
+\[
+\begin{array}{ccc}
+ \Sigma^{32,34}S &\xrightarrow{\ \Sigma^{1,2}\widehat T\ }& \Sigma^{1,2}N\\
+ \mathllap{\scriptstyle\Sigma^{30,31}m\,}\big\downarrow
+    &&\big\downarrow\mathrlap{\,\scriptstyle\bar\eta}\\
+ \Sigma^{30,31}N &\xrightarrow{\ \widehat e\ }& S
+\end{array}
+\]
+Taking horizontal cofibers gives
+\begin{equation}\label{sq:transfer}
+ F:\Sigma^{1,2}K\to D,\qquad
+ F(\Sigma^{1,2}j_K)=j_D\bar\eta,\qquad
+ q_D F=(\Sigma^{31,31}m)(\Sigma^{1,2}q_K).
+\end{equation}
+For fixed edges the induced map on $E_2$ is independent of the
+homotopy filling the square.
+\end{proposition}
+\begin{proof}
+Start with $\Sigma^{31,32}S\otimes\Sigma^{2,3}S$. Apply
+$\widehat T$ to the first factor and $m$ to the second, then pair.
+Functoriality of the tensor product identifies both orders of these
+two operations with $\mathcal E(\widehat T\otimes m)$.
+Tensoring with $L^{-1}$ gives the displayed square, with suspension
+coordinates moved to the left. The two inputs to $\mathcal E$ keep
+their order throughout, so no symmetry of the pairing is needed.
+Functoriality of cofibers gives \eqref{sq:transfer}.
+
+Two fillings differ by a loop in the mapping space from
+$\Sigma^{32,34}S$ to $S$, represented by $\lambda\in\pi_{33,34}S$.
+Gluing the two cone homotopies along their common boundary changes
+$F$ by
+\[
+ \pm j_D\lambda(\Sigma^{1,2}q_K).
+\]
+This term reduces to zero modulo $\tau$ since
+$E_S(33,1)=0$ \cite{Data210}. This proves the assertion on $E_2$.
+\end{proof}
+
+The map $F_*$ raises stem and Adams filtration by one. At each
+length the comparison commutes with restriction and the connecting
+maps. Section~\ref{sec:trans} uses the two identities in
+\eqref{sq:transfer} to determine the image of a fifth differential.
+
+\section{Choosing a cofiber for the square}\label{sec:choose-cofiber}
+
+We now work backwards from grade ten to select the source of the
+differential. First we check how much of the calculation depends
+on the choice of $T$.
+
+\subsection{Comparing the choices of attachment}
 
 \begin{lemma}[Independence of the attachment through the fourth differential]
 \label{sq:attachment}
@@ -2039,7 +2201,7 @@ of $K$ and $D$ are independent of the choice of lift.
 In $E_N(31,s)$, for $1\le s\le4$, the successive bases are
 $m_{73}=i_*h_5$, empty, $m_{83}=i_*(h_1h_4^2)$, empty.
 Also $E_N(32,0)=E_N(32,1)=0$ \cite{Charts,Data210,Data49}.
-The identity $2_M=i\eta p$ (proved in Section~\ref{sec:geometry})
+The identity $2_M=i\eta p$ from the proof of Lemma~\ref{sq:pair}
 gives $2T=i\eta a$, whose third symbol is $m_{83}$ by
 multiplicativity and the absence of incoming arrows. Thus
 $T'-T\in F^3$ and replacing $T$ by $-T$ if necessary yields
@@ -2053,7 +2215,7 @@ By free module adjunction over the tower of commutative algebras
 of $R_4$-linear attachments after the indicated sign change.
 Cofibers and duals identify both triangles at length four since
 the finite cell modules are dualizable. On reduction to length one
-the sign and the pairing correction act trivially, and the homotopy
+the sign acts trivially, and the homotopy
 has no ambiguity since
 $[\Sigma^{32,32}R_1,N[1]]_{R_1}=E_N(32,0)=0$.
 Hence the cellular identifications on $E_2$ are fixed.
@@ -2067,10 +2229,6 @@ by Lemma~\ref{lem:finite}. We compute the two fifth differentials
 for the same fixed $T$.
 \end{proof}
 
-Set $\widehat e=\mathcal E(\widehat T,-)$ and $e=E(T,-)$, so $ei=a$.
-As $\pi_{1,3}S=0$, $\widetilde2\widehat\eta=0$. Choose
-$m\in\pi_{2,3}N$ over $\widehat\eta$ with symbol $m_2=h_1[1]$
-and put $\bar\eta=\mathcal E(-,m):\Sigma^{1,2}N\to S$.
 For now $b$ is any class detected by $h_5^2$. Since $2b=0$,
 take $U$ over $b$ and $\widehat U\in\pi_{63,64}N$ realizing $U$.
 The zero groups $E_N(63,0)$ and $E_N(63,2)$ and the detection of
@@ -2137,7 +2295,7 @@ two cofibers. We compute the fifth differential on the third.
 Why use the transpose $e$ of $T$? Since $pT=a$ and $a^2=0$,
 $T\wedge T$ has zero top projection. It comes from a unique
 bottom class $(i\wedge i)b$ (Lemma~\ref{geom:class}).
-Pairing one factor with $M$ gives $Te=\pm ibp$. Thus for $pU=b$
+Lemma~\ref{pair:uses} gives $Te=\pm ibp$. Thus for $pU=b$
 we have $TeU=\pm ib^2$. This suggests looking for $W$ with
 $eW=b^2$. Proposition~\ref{geom:W} constructs such a lift and
 controls its other projection at the same time.
@@ -2465,16 +2623,11 @@ The kernel description in Section~\ref{sec:lifts} proves the claim.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{sq:d5}]
-Use the common composite
-$\bar\eta\widehat T=\mathcal E(\widehat T,m)=\widehat e m$
-to map the second triangle of \eqref{sq:triangles}, suspended by
-$(1,2)$, to the third. The comparison
-\begin{equation}\label{sq:transfer}
- F:\Sigma^{1,2}K\longrightarrow D,\qquad
- Fj_K=j_D\bar\eta,\qquad q_D F=(\Sigma^{31,31}m)q_K
+Apply Proposition~\ref{pair:comparison}. The two restrictions in
+\eqref{sq:transfer} determine the three values we need,
+\begin{equation}\label{sq:readings}
+ F_*z=v,\qquad F_*l=y,\qquad F_*A_2=D_{3799}.
 \end{equation}
-raises stem and filtration by one and commutes with the connecting
-maps. Its three required values are forced by the cell maps.
 In $(125,5)$, $q_{D*}F_*z=g_3m_2=m_{1076}$.
 Only $v$ is a $d_2$-cycle above this symbol, since the kernel
 generator $D_{3386}$ supports $d_2$. Thus $F_*z=v$.
@@ -2484,8 +2637,7 @@ Finally $F_*A_2=j_{D*}(h_1x_{123,9})=D_{3799}$, equal to
 $D_{3801}$ modulo $B_2$ by $d_2s_{2588}=s_{2664}+s_{2666}$.
 
 Reduction of $F$ is a map of sphere Ext modules. In particular
-$F_*A_1=h_6 F_*l=h_6y$. These three values are independent of the
-homotopy completing the square. The target $D_{3801}$ passes $d_4$
+$F_*A_1=h_6 F_*l=h_6y$. The target $D_{3801}$ passes $d_4$
 since it agrees with $F_*A_2$ modulo $B_2$.
 The image $v$ passes $d_4$. The possible incoming sources in stem
 $126$ are $j_{D*}(h_0h_6^2)=d_2(j_{D*}h_7)$ in grade three and
@@ -2505,11 +2657,7 @@ This uses no choice of either open $d_4$ value in $(125,6)$.
 We work classically, suppressing suspensions and choosing consistent
 cell orientations. Independent signs below affect only terms of
 exponent two or subgroups closed under negation.
-We use $2_M=i\eta p$. Indeed $2_Mi=0$ gives a factorization
-through $p$ with coefficient in $\pi_1M=\langle i\eta\rangle$.
-A zero coefficient would give $M\wedge M\simeq M\vee\Sigma M$,
-impossible since $\mathrm{Sq}^2$ on the bottom class of the smash
-is the product of two nonzero $\mathrm{Sq}^1$ classes.
+We use $2_M=i\eta p$ from the proof of Lemma~\ref{sq:pair}.
 
 \begin{lemma}\label{geom:class}
 There is a unique $b\in\Pi_{62}$ such that
@@ -2525,11 +2673,12 @@ The second induces an injection since its kernel consists of doubles.
 On $E_2$ both preserve $h_5^2$ by absence of the filtration-one
 kernel sources. There is no filtration-zero incoming source. Thus
 the product has symbol $(i\wedge i)_*h_5^2$, and the sphere has no
-lower symbol in this stem. Applying $1\wedge E$ to
-$T\wedge T\wedge1$ proves the last claim.
+lower symbol in this stem. The last claim follows by contraction
+as in \eqref{pair:square}.
 \end{proof}
 
-Use this $b$ to choose $U$ with $pU=b$ and set $X=eU\in\Pi_{93}$.
+Use this $b$ to choose $U$ with $pU=b$. Then $X=eU\in\Pi_{93}$
+is the representative of $\langle a,2,b\rangle$ determined by $e$ and $U$.
 We first lift a prescribed top projection, then correct the bottom
 without losing the projection.
 
@@ -2569,8 +2718,9 @@ $\pi_{31}(A\wedge M)=\pi_{31}A/2$ has exponent two.
 Thus $\zeta b-\xi Q$ is divisible by two and
 $\eta\zeta b=\eta\xi Q$.
 
-Finally $jei=0$ gives $je=\xi'p$. Apply \eqref{sq:axes} to
-$T\wedge 1$ and then use $ja=0$ to get
+Finally $jei=0$ gives $je=\xi'p$. In \eqref{pair:bottom},
+postcomposition of $ie$ with $j_M$ kills $a\wedge1_M$ since $ja=0$.
+This gives
 $i_A\xi'p=\pm j_MTp$. The kernel of precomposing by $p$ is the
 subgroup of doubles in $\pi_{31}(A\wedge M)$, which is zero.
 Hence $\xi'-\xi\in 2\pi_{31}A$, so $je=\xi p$.
@@ -2600,7 +2750,8 @@ One can realize $eV=\eta\kappa_2$ by varying $V$ alone.
 \begin{proof}
 The two possible cosets in \cite[Lemma~6.10 and Remark~6.11]{IWX}
 contain $0$ and $\eta\kappa_2$, respectively. Remark~6.11 reports evidence
-for the second coset. The indeterminacy is generated by $a\rho_{15}$ in filtration seven. By \eqref{sq:axes},
+for the second coset. The indeterminacy is generated by $a\rho_{15}$
+in filtration seven. By \eqref{pair:bottom} with $q=q_+$,
 \begin{equation}\label{geom:brpair}
  i\delta=\pm Tq_+\pm Va .
 \end{equation}
@@ -2691,11 +2842,10 @@ The choices in \eqref{geom:ids} can be made with
 \end{equation}
 \end{proposition}
 \begin{proof}
-Use the coextension $V$ chosen in Lemma~\ref{geom:bracket} and an extension
-$v_+$ of $q_+$ across $2$. By \eqref{geom:brpair} and
-$\bar\eta i=\eta$, the difference of $Ve$ and $\pm Tv_+$
-on the bottom cell is the restriction of $\pm i\kappa_2\bar\eta$.
-The remaining map factors through $p$. Thus
+Keep the coextension $V$ of Lemma~\ref{geom:bracket} and choose an
+extension $v_+$ of $q_+$ across $2$. Since $\bar\eta i=\eta$,
+$\kappa_2\bar\eta$ extends $\delta=eV=\eta\kappa_2$.
+Formula \eqref{pair:factor} now gives
 \[
  VX=\pm T(v_+U)\ \pm i\kappa_2\bar\eta U+w b,\qquad w\in\pi_{46}M .
 \]
@@ -2841,7 +2991,7 @@ $b^2$ with $r_1C=y$, using Theorem~\ref{thb} and removing earlier
 boundaries by Lemma~\ref{lem:finite}. Thus $\tau^6C=\widehat b^{\,2}$
 by injectivity at weight $128$. Since $y=h_0s_{2591}$, its Moore
 image vanishes on $E_2$. Choose a path $r_1C\simeq\widetilde 2\,s_{2591}$.
-Using this one choice in Lemma~\ref{lem:joint} for the first triangle of \eqref{sq:triangles} gives
+Using this one choice in Lemma~\ref{lem:joint} for \eqref{pair:moore} gives
 \[
  iC=\tau U,\quad U\in\pi_{124,135}N,\qquad
  pU=\pm\partial_1s_{2591},\qquad p_*r_1U=d_2s_{2591}=s_{2671}.
@@ -3026,15 +3176,15 @@ B &$F(134,8)[0]$ &$d_3$ &CW49 $3/2351712$\\
 9 &$S^0(137,13)[0]$ &$Z_8$ &CW210 $9/8320721$\\
 10 &$S^0(128,11)[0],[1]$ &$Z_6$ &CW49 $3/2416974$, $3/2088070$\\
 11 &$N(128,5)[0]$ &image in $B_4$ &CW49 $3/2412337$\\
-13 &$K(144,10)[0]$ &$d_2[0]=[5]$ &CW49 $1/66719$\\
-13 &$S^0(142,8)[2]$ &$d_3[2]=[4]$ &CW210 $20/19041537$\\
-14 &$N(31,5)[0]$ &$d_4$ &CW49 $1/202830$\\
-15 &$D(125,8)[0]$ &$d_2$ &CW49 $1/67331$\\
-15 &$D(125,6)[2]$ &$Z_4$ &CW49 $3/2151289$\\
-15 &$S^0(125,6)[0],[1]$ &$d_4$ &CW49 $3/2421922$, $3/2346599$\\
-18 &$S^0(124,6)[0]$ &$d_5$ &CW49 $3/2603883$\\
-18 &$S^0(124,7)[1]$ &$d_5$ &CW49 $3/2346601$\\
-18 &$S^0(124,10)[3,4]$ &$d_5$ &CW49 $3/2411723$\\
+\ref{sq:top-section} &$K(144,10)[0]$ &$d_2[0]=[5]$ &CW49 $1/66719$\\
+\ref{sq:top-section} &$S^0(142,8)[2]$ &$d_3[2]=[4]$ &CW210 $20/19041537$\\
+\ref{sq:low-section} &$N(31,5)[0]$ &$d_4$ &CW49 $1/202830$\\
+\ref{sec:trans} &$D(125,8)[0]$ &$d_2$ &CW49 $1/67331$\\
+\ref{sec:trans} &$D(125,6)[2]$ &$Z_4$ &CW49 $3/2151289$\\
+\ref{sec:trans} &$S^0(125,6)[0],[1]$ &$d_4$ &CW49 $3/2421922$, $3/2346599$\\
+\ref{sec:closeB} &$S^0(124,6)[0]$ &$d_5$ &CW49 $3/2603883$\\
+\ref{sec:closeB} &$S^0(124,7)[1]$ &$d_5$ &CW49 $3/2346601$\\
+\ref{sec:closeB} &$S^0(124,10)[3,4]$ &$d_5$ &CW49 $3/2411723$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -3056,7 +3206,8 @@ ranges and tests the named entries and subspace calculations.
 The export includes neighboring degrees for inspection. Checking
 an entry against its archived proof record locates the external
 result. It does not independently prove that result or the geometric
-identifications in Appendix~\ref{app:dthree} and Section~\ref{sec:duality}.
+identifications in Appendix~\ref{app:dthree} and
+Sections~\ref{sec:duality} and \ref{sec:choose-cofiber}.
 
 The program \texttt{auxiliary.py} checks the $E_2$ comparison
 and the boundary calculation in Appendix~\ref{app:dthree}.

@@ -276,7 +276,7 @@ row('S0',125,6,'1',9996,'0,1,3,4')
 directions = [bits(v) for v in ('2,5,6','5,7','3,6','3,4,6,7')]
 assert len(pivots(directions))==len(boundary('DC2h5',124,10,4))==4
 assert all(contains(boundary('DC2h5',124,10,4),v) for v in directions)
-# Add the geometric boundary proved in Section 14, separately.
+# Add the geometric boundary proved in Section 15, separately.
 directions.append(bits('0,5,7'))
 assert len(pivots(directions))==5 and contains(pivots(directions),1)
 assert all((v & bits('2,4,5,7')).bit_count()%2==0 for v in directions)

@@ -1,4 +1,4 @@
-"""Independent finite row checks for sections 6, 9 and 12-18. Python >= 3.11.
+"""Independent finite row checks for sections 6, 9 and 12-19. Python >= 3.11.
 No code from project checkers is imported. Reads only. See README.md.
 """
 from pathlib import Path
@@ -104,14 +104,16 @@ def arrows(n,k,f,r,which=rows):
  return sorted(out)
 def survivor(n,k,f,denom):
  return [a for a,b,l in ranked(rows,n,k,f) if l>denom and not (l>9000 and b)]
+# Sections 12 and 13. Changing the square homotopy and comparing attachments.
+empty(S,33,[1])
 empty(M,31,[0,2,4])
 assert cells(M,31,1)==['18,1,0'] and cells(M,31,3)==['1,1,7,2,0']
 assert not arrows(M,31,3,3)
-empty(M,32,[0])
+empty(M,32,[0,1])
 assert cells(M,63,1)==['69,1,0'] and not cells(M,63,2)
 assert cells(M,2,1)==['1']
-print("Moore low dimensions and no incoming arrow at (31,3) checked")
-# 13
+print("Sections 12 and 13 checked for S(33,1) vanishing, low Moore dimensions and no incoming arrow at (31,3)")
+# Section 14
 row(S,92,4,'0',None,9995)
 assert cells(S,92,4)==['163,1'] and cells(S,91,9)[0]=='8,2,69,1'
 assert not arrows(S,92,4,4) and not arrows(S,91,9,4)
@@ -153,9 +155,9 @@ row(S,78,10,'1',None,9000);row(S,78,12,'0','1',9998)
 row(S,141,12,'0','1',9998)
 row(M,81,11,'0',None,9000)
 assert cells(M,81,11) and len(cells(M,81,11))==len(cells(M,80,12))==1
-print("13: projection, possible short boundaries and two-layer inputs checked")
+print("Section 14 checks the projection, possible short boundaries and two-layer inputs")
 
-# 14 and 15
+# Sections 15 and 16
 assert cells(M,30,9)==['8,2,1'] and not arrows(M,30,9,3)
 row(M,31,5,'0','0',9996)
 assert cells(M,31,5)[0]=='15'
@@ -187,8 +189,8 @@ assert all(not ((x&bit('2,4,5,7')).bit_count()%2) for x in b1)
 row(S,125,8,'1','2,4',9998)
 assert cells(S,124,10)[2]=='1,1,366,1'
 row(S,31,5,'0',None,9000)
-print('14-15: assigned subspace rank 4, rank 5 after adding [0,5,7]')
-# 16 and 17
+print('Sections 15 and 16 give assigned rank 4 and rank 5 after adding [0,5,7]')
+# Sections 17 and 18
 empty(S,62,[0,1]); empty(M,62,[0,1])
 assert cells(S,62,2)==['18,2'] and cells(M,62,2)==['18,2,0']
 empty(M,49,[0,1,2,3,6]);empty(M,53,range(5));empty(M,109,range(5))
@@ -216,8 +218,8 @@ empty(M,94,range(4));empty(M,95,range(3))
 assert cells(M,94,4)==['1,1,7,2,69,1,0'] and cells(M,94,5)==['163,1,1']
 assert G[A,125,4]==[(3563,'1,1,7,2,69,1,1')] and not arrows(A,125,4,4)
 row(A,125,4,'0',None,9000)
-print('16-17: Ext windows and optional C(theta4) calculation checked')
-# 18
+print('Checked Ext windows and optional C(theta4) calculation for Sections 17 and 18')
+# Section 19
 empty(S,125,range(5))
 for s in range(6,10):
  assert not survivor(S,124,s,s-5)
@@ -227,7 +229,7 @@ assert arrows(S,124,10,5)==[(2,'1','2,4'),(4,'0','0,3'),(4,'1','0,1,3,4')]
 row(S,124,6,'0','2',9995)
 row(S,124,7,'1','2',9995)
 row(S,124,10,'3','1',9995)
-print('18: grade 10 is the only candidate in the stated window. Three outgoing rows in grades 6,7,10 use assigned sphere d5 values.')
+print('In Section 19 grade 10 is the only candidate in the stated window. Three outgoing rows in grades 6,7,10 use assigned sphere d5 values.')
 
 # Check products by reducing a monomial against CW210 relations, independently
 # of chart product edges. A term is (module generator, sorted sphere factors).
