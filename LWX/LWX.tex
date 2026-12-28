@@ -1,0 +1,2630 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=158mm,textheight=236mm,centering,headheight=15pt,headsep=15pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{172D46}
+\definecolor{lake}{HTML}{165762}
+\usepackage[unicode,colorlinks,linkcolor=lake,citecolor=lake,urlcolor=lake,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Zhong Haoyu},pdftitle={Order two in stem 126 and the square in stem 62},pdfsubject={Conditional results on two questions of Lin, Wang and Xu}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{ink}{\textsc{Zhong Haoyu}}}
+\fancyhead[R]{\footnotesize\textcolor{ink}{\textsc{Order two in stem 126 and the square in stem 62}}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\recorddoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\parttitle}[2]{\clearpage\phantomsection\pdfbookmark[0]{#2}{part#1}
+  \noindent{\color{lake}\small\bfseries PART #1}\par
+  \vspace{4pt}\noindent{\large\bfseries\color{ink}#2}\par
+  \smallskip\hrule\medskip}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title[Order two in stem 126 and the square in stem 62]{Order two in stem 126 and the square in stem 62}
+\author{Zhong Haoyu}
+\date{}
+\subjclass[2020]{55Q45, 55T15, 55Q40}
+\keywords{Kervaire invariant, Adams spectral sequence, Moore spectrum, synthetic spectra}
+\begin{document}
+\begin{abstract}
+We study two questions of Lin, Wang and Xu about the choice of Kervaire
+classes. Under explicit finite Adams data and compatibility hypotheses,
+we obtain an element of order two detected by $h_6^2$ and show that
+the square of every element detected by $h_5^2$ has Adams filtration ten.
+For the first result an extended square specifies a connecting
+class, which we show to vanish by a sequence of finite lifts. For the
+second we compare a three-cell complex with its shifted dual and
+identify the resulting obstruction with a square. The first proof works in both possible
+filtration ranges for the square, independently of the second proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+Write $\Pi_k=\pi_k(S^0)^\wedge_2$ in positive stems and let $F^s$
+denote mod two Adams filtration. A choice of $\theta_j$ means a class
+detected by $h_j^2$. Lin, Wang and Xu proved that $h_6^2$ survives
+\cite[Theorem 1.4]{LWX}. They asked whether one can choose $\theta_6$
+of order two and whether one can choose $\theta_5$ of square zero
+\cite[Questions 1.6 and 1.7]{LWX}. The first question concerns the
+order of a representative. Survival alone specifies its associated
+graded class.
+
+The order question is equivalent to divisibility by two of the
+Whitehead square of the identity of $S^{127}$ by the theorem of
+Barratt, Jones and Mahowald \cite[Theorem 4.5]{CH}. Minami has
+stated this divisibility in \cite[Corollary, p.~1]{Minami}.
+Our proof is independent of that argument.
+
+Our results have the following dependence on computational data.
+The common conventions and the two sets of inputs are stated in
+Section~\ref{sec:inputs}. In particular the comparison in the second
+result requires compatible cellular models.
+
+\begin{mainthm}\label{tha}
+Under the common and Part~I inputs of Hypothesis~\ref{hyp:tables},
+there exists $\Theta\in\Pi_{126}$ detected by $h_6^2$ with
+$2\Theta=0$. In particular $\Theta$ has order two.
+\end{mainthm}
+
+\begin{mainthm}\label{thb}
+Under the common and Part~II inputs of Hypothesis~\ref{hyp:tables},
+every $b\in\Pi_{62}$ detected by $h_5^2$ satisfies
+\[
+ b^2\in F^{10}\Pi_{124}\setminus F^{11}\Pi_{124},
+ \qquad [b^2]_{10}=[h_0^2x_{124,8}].
+\]
+In particular no such $b$ has square zero.
+\end{mainthm}
+
+For Theorem~\ref{tha}, we use the ordinary Moore cofiber of $2$ on
+the synthetic sphere. Its top projection has weight shift zero. We
+compare it with the synthetic analogue of the Moore spectrum, whose
+top projection has weight shift one. A single homotopy
+in the extended square construction controls both the top projection
+and the connecting class. The main calculation kills that class
+while retaining its prescribed top projection.
+
+For Theorem~\ref{thb}, the differential $d_5^D$ in \eqref{sq:finald} has source
+in stem $125$ of the dual three-cell complex. We determine it by comparing
+the two complexes and accounting for all shorter boundaries. The
+separate geometric step produces a representative with specified top
+projection. It uses the indeterminacy of a Toda bracket in stem $45$.
+No value of this bracket enters Theorem~\ref{tha}.
+
+\clearpage
+\section{Conventions and computational inputs}\label{sec:inputs}
+
+We work at two, using $\tau$-complete mod two synthetic spectra
+and the comparison with ordinary finite spectra in
+\cite{BHS,LWX,Pst}. We write $\nu_H$ for the synthetic analogue and
+reserve $\nu$ for the Hopf element. The ordinary and synthetic spheres
+are $S^0$ and $S$. Realization inverts $\tau$.
+We distinguish $\Sigma=\Sigma^{1,0}$ from $\Sigma^{1,1}$ and put
+\[
+ R_n=S/\tau^n,\qquad Y[n]=Y\otimes R_n,\qquad
+ r_n:Y\longrightarrow Y[n],\qquad |\tau|=(0,-1).
+\]
+We use $r_n$ or $|_n$ also for restriction from a longer quotient.
+Products with complete classes use the module action.
+Write $\ell_n v$ for a choice of length $n$ lift of $v$ when one
+exists. No multiplicative section is assumed. A hat denotes a
+synthetic lift. In particular $\widehat\eta$ and $\widehat\nu$ have
+degrees $(1,2)$ and $(3,4)$.
+
+Write $E_Y(k,s)$ for the Adams $E_2$ space in stem $k$ and filtration
+$s$, so the internal degree is $k+s$. We use either $Y$ or its synthetic
+analogue as subscript, with the corresponding group $\pi_{k,k+s}Y[1]$
+in the synthetic case. The bidegree of $d_r$ is $(-1,r)$.
+In the original vector space let $Z_r$ consist of the vectors surviving
+all outgoing differentials through $d_r$, and $B_r$ of the boundaries
+through $d_r$. Thus $Z_1=E_2$, $B_1=0$ and $E_{r+1}=Z_r/B_r$.
+We write $[v]_s$ for the class of a filtered element in grade $s$.
+
+\begin{hypothesis}[Finite inputs]\label{hyp:tables}
+Assume the cited bases, products, cell maps and Adams
+differentials in \cite{Charts,Data210,Data49} are correct in the degrees
+specified in each calculation, with the following compatibility.
+\begin{enumerate}
+\item For both parts use the sphere and mod two Moore spectrum.
+Require the stated rows in the two releases to refer to the same
+Ext bases after the indicated coordinate changes.
+\item In Part~I use the cellular sequences for the cones
+of $\eta$ and $\nu$ and the auxiliary complexes in Section~\ref{mid:auxiliary},
+with their indicated Ext maps, products and cycle and boundary rows.
+Exclude the $d_3$ of Proposition~\ref{mid:dthree} from these inputs.
+\item In Part~II use the data for $C(\theta_4)$ and for
+one choice of $T$ in the Moore spectrum with $pT=\theta_4$.
+Require the data for $K=C(T)$ and $D$ to hold for this complex and
+its normalized dual, including their cell maps and the specified
+shorter differentials from the two releases.
+Neither of the fifth differentials on $K_{3252}$ and $D_{3385}$
+is assumed.
+\end{enumerate}
+\end{hypothesis}
+
+A single name may represent several cellular choices
+\cite[Remark 2.6]{Machine}. We construct the maps on the chosen
+models. The identification of the tabulated data with those models
+remains an input. Matching monomial coordinates alone does not
+establish this identification.
+
+The symbols $s_i,m_i$ index the sphere and Moore monomials,
+respectively, in \cite{Charts}. Capital letters with subscripts are
+used for auxiliary spectra. A marked point in a chart can encode a sum.
+Local coordinates $[j_1,\ldots,j_t]$ number from zero and indicate
+a sum of basis vectors. All symbol spaces are over $\mathbb F_2$.
+We use level $9000$ only to exclude outgoing differentials and check
+incoming ones separately. An empty target at level $10000-r$ gives
+survival through $d_{r-1}$ and leaves $d_r$ open
+\cite[Notation 3.5]{Machine}. An equality of targets on a page is
+read modulo the earlier boundaries.
+
+\medskip\noindent\textit{Locating the calculations.}
+Match the ordered monomials in each bidegree before
+using the database tables. Row numbers can differ from chart indices.
+In Part~I the complex $K$ of Section~\ref{mid:auxiliary} is local
+to that section. Throughout Part~II the symbols $K,D$ refer to the
+pair of Section~\ref{sec:duality}. We compute the following differentials.
+\begin{center}\small
+\begin{tabular}{@{}llccr@{}}
+\toprule
+Spectrum & Source & $(k,s)$ & Target degree & Calculation\\
+\midrule
+$S^0$ & $s_{2646}+s_{2647}$ & $(127,7)$ & $(126,10)$ &
+ $d_3$ in \eqref{mid:dthree-value}\\
+$K$ & $K_{3252}$ & $(124,4)$ & $(123,9)$ &
+ $d_5$ in \eqref{sq:top}\\
+$D$ & $D_{3385}$ & $(125,5)$ & $(124,10)$ &
+ $d_5$ in \eqref{sq:finald}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section{Finite lifts and compatible connecting maps}\label{sec:lifts}
+
+At fixed $(k,w)$ put $s_0=w-k$ and $j=s-s_0$. For synthetic
+analogues the finite and complete formulas are
+\begin{align}
+ \operatorname{gr}^s\pi_{k,w}Y[n]&=\tau^j (Z_{n-j}/B_{j+1})
+                   &&(0\le j<n),\label{eq:finite}\\
+ \operatorname{gr}^s\pi_{k,w}Y&=\tau^j (Z_\infty/B_{j+1})
+                   &&(j\ge0).\label{eq:complete}
+\end{align}
+The notation places the indicated quotient in the $j$th
+position. The remaining grades are zero. These formulas and their
+compatibility with restriction follow from
+\cite[Theorem 3.8, Propositions 3.11--3.12 and Remark 3.14]{LWX}.
+We use the convergent range in each fixed stem. Realization at
+weight $k+s$ has image $F^s$ by \cite[Corollary 9.21]{BHS}.
+A possible loss under realization in a given grade must come from
+a later incoming differential missing from its denominator.
+
+\begin{lemma}\label{lem:finite}
+The connecting map $\partial_n$ for $Y[n]$ changes $(k,w)$ to
+$(k-1,w+n)$. A class $z$ at length $a$ lifts to length $a+b$ if
+and only if $r_b\partial_a z=0$. For $v\in Z_a$,
+$r_1\partial_a\ell_a v$ represents $d_{a+1}v$ modulo $B_a$.
+Every $t\in B_r$ has a complete lift $T$ with $\tau^{r-1}T=0$.
+\end{lemma}
+\begin{proof}
+The cofibers of the composite of $\tau^a$ and $\tau^b$ give the
+triangle
+\begin{equation}\label{eq:tower}
+ \Sigma^{0,-a}Y[b]\xrightarrow{\tau^a}Y[a+b]\longrightarrow Y[a]
+       \xrightarrow{r_b\partial_a}\Sigma^{1,-a}Y[b].
+\end{equation}
+Naturality gives $\partial_{a+b}(\tau^a u)=\pm\partial_b u$ and
+$\partial_a(v|_a)=\pm\tau^b\partial_{a+b}v$. The first assertions
+follow by exactness and the differential formula of
+\cite[Theorem 3.8]{LWX}. For the last claim lift the class of $t$
+in $B_r/B_{r-1}$ by the boundary of a length $r-1$ source.
+The remaining error belongs to $B_{r-1}$, so induction supplies the
+shorter corrections. Each summand is killed by $\tau^{r-1}$.
+\end{proof}
+
+For a complete class, membership in $F^{s_0+a}$ is equivalent to
+vanishing on restriction to length $a$. For a class at length $n>a$
+it gives divisibility by $\tau^a$ from length $n-a$. Indeed restriction
+is injective on the first $a$ grades by \eqref{eq:finite} and
+\eqref{eq:complete}, and exactness gives the divisibility assertion.
+To preserve a stronger filtration estimate on an intermediate
+quotient, first divide by the full allowed power and then multiply
+back to the required length.
+
+\begin{lemma}[One choice of homotopy]\label{lem:joint}
+Let $A\xrightarrow{j}B\xrightarrow{q}C\xrightarrow{\delta}\Sigma A$
+be a triangle. Given maps $b$ into $B$, $z$ into $A[n]$ and a homotopy
+$r_nb\simeq jz$, one can choose a single map $c$ into $\Sigma^{0,-n}C$
+such that
+\begin{equation}\label{eq:joint}
+ qb=\tau^n c,\qquad \partial_n z=\pm\delta c,
+\end{equation}
+with the weight shifts understood. The maps have the same source.
+\end{lemma}
+\begin{proof}
+The given point belongs to the homotopy pullback
+\[
+ B\times^h_{B[n]} A[n]\simeq
+ \operatorname{fib}(B\longrightarrow C[n])
+ \simeq B\times^h_C\Sigma^{0,-n}C
+ \simeq\operatorname{fib}(\delta\tau^n).
+\]
+The projection to the shifted $C$ gives $c$. To check the second
+identity put $a=\Sigma^{-1}\delta$. The last fiber is the cofiber of
+$a\tau^n$. Map its cofiber triangle to the triangle of $\tau^n$ on
+$A$, using $\Sigma^{0,-n}a$ on the source and the identity on $A$.
+The map on cofibers is the projection to $A[n]$, so naturality gives
+the second assertion with the same $c$. Compare
+\cite[Lemma 6.11]{LWX}.
+\end{proof}
+
+\smallskip\noindent\textit{Use of the lifting criterion.}
+In \eqref{eq:finite} take $w=k+s$ and $j=0$. Since $B_1=0$,
+a prescribed vector in $E_Y(k,s)$ has a length-$n$ lift exactly
+when it belongs to $Z_n$. At the other end, multiplication by
+$\tau^{n-1}$ from length one to length $n$ has kernel $B_n$,
+by the last grade of the same formula. In particular a nonzero
+$d_n$ on the first vector rules out a length-$n$ lift, even if
+one can vary every higher grade. We use this implication for
+$n=5$ in Section~\ref{sec:closeB}. The kernel statement is used
+for $n=4$ in Section~\ref{sq:low-section}.
+
+\parttitle{I}{An element of order two in stem 126}
+
+\section{An extended square and its marked connecting class}
+\label{core:square}
+
+Write $S^0$ for the classical sphere and $S$ for the synthetic sphere.
+We can work on finite skeleta at the prime two before completion.
+Maps to the classical sphere below take values in its $2$-completion.
+
+\subsection{Two Moore objects}
+
+Let $M$ be the classical cofiber of $2$ on the sphere. Write $\odot$ for
+the action of ordinary spectra on synthetic spectra. Put
+\[
+ P=M\odot S=\operatorname{cofib}(2:S\longrightarrow S),
+ \qquad
+ N=\nu_H M=\operatorname{cofib}(\widetilde 2:\Sigma^{0,1}S\longrightarrow S).
+\]
+The second model follows by applying the synthetic analogue functor to
+the bottom cell and top quotient of $M$, which form a short exact
+sequence in mod two homology \cite[Proposition 3.17]{LWX}. Write
+$i_P,p_P$ for the two cell maps of $P$ and $i,p$ for those of $N$.
+Their top quotients are $\Sigma^{1,0}S$ and $\Sigma^{1,1}S$, respectively.
+
+Factor $2=\widetilde 2\tau$. The comparison $u:P\to N$ induced by $\tau$
+on the sources and the identity on the targets satisfies
+\begin{equation}\label{core:compare}
+ p u=\tau p_P,\qquad
+ \operatorname{fib}(u)\simeq\Sigma^{0,1}R_1,\qquad
+ \tau\ker u_*=0 .
+\end{equation}
+The first $\tau$ on the right denotes the corresponding shifted map.
+The octahedron of the factorization identifies the fiber with the cofiber
+of $S\to\Sigma^{0,1}S$. The last assertion follows since multiplication by
+$\tau$ is null on the algebra $R_1$ \cite[Corollary 4.30]{Pst}.
+The map $u$ becomes an equivalence after inverting $\tau$.
+
+\subsection{A two-cell map in an extended square}
+
+Put $A=\Sigma^{62}M$ and $D_2A=(A\wedge A)_{hC_2}$. Take the map
+$S^{124}\to D_2 A$ obtained from the two bottom cells followed by the
+map to homotopy orbits. Write $L$ for its cofiber. In $H_*A$ let $x,y$
+denote the classes of degrees $62,63$, so that $\mathrm{Sq}_*^1 y=x$.
+All homology in this section has coefficients in $\mathbb F_2$.
+
+\begin{lemma}\label{core:two-cell}
+There exists a map $\beta:B=\Sigma^{126}M\to L$ sending the bottom
+class to $y^2$. In the pullback $Y=D_2 A\times_L^h B$, the triangle
+\begin{equation}\label{core:triangle}
+ S^{124}\xrightarrow{a}Y\xrightarrow{q}B\xrightarrow{\alpha}S^{125}
+\end{equation}
+has the property that the restriction of $\alpha$ to the bottom sphere
+$S^{126}$ is $\eta$.
+\end{lemma}
+
+\begin{proof}
+We use the homology of extended powers and the Nishida relations
+\cite[Proposition 1.3 and Section 2.3]{KM}, in the convention
+\[
+ \mathrm{Sq}_*^r Q^s c=\sum_{i\geq0}
+   \binom{s-r}{r-2i}Q^{s-r+i}\mathrm{Sq}_*^i c.
+\]
+The bottom class of $D_2 A$ is $Q^{62}x=x^2$. On passing to its cofiber
+the bottom three degrees have the following bases and Bocksteins.
+\[
+\begin{array}{c|l|l}
+ k&H_kL&\mathrm{Sq}_*^1\text{ on the displayed basis}\\ \hline
+125& u_1=Q^{63}x,\ xy&0,\ 0\\
+126& a_0=Q^{64}x,\ z=Q^{63}y=y^2&u_1,\ 0\\
+127& t=Q^{65}x,\ w=Q^{64}y&0,\ z
+\end{array}
+\]
+In particular $\mathrm{Sq}_*^1(xy)=x^2$ disappears in $L$. Also
+\[
+ \mathrm{Sq}_*^2t=\binom{63}{2}Q^{63}x=u_1,\qquad
+ \mathrm{Sq}_*^2w=\binom{62}{2}Q^{62}y+Q^{63}x=u_1,
+\]
+since $Q^{62}y=0$. Thus $\mathrm{Sq}_*^1(w+t)=z$ and $\mathrm{Sq}_*^2(w+t)=0$.
+
+To realize these vectors, use a minimal cellular model at two in the
+indicated degrees. Such a model is obtained by canceling pairs of cells
+joined by a unit entry of the cellular differential. Include the cells
+of dimension $128$ in doing this so that the homology through degree
+$127$ is unaffected. The remaining cellular differentials $d$ over
+$\mathbb Z_{(2)}$ are even, and $(d/2)\bmod 2$ gives $\mathrm{Sq}_*^1$.
+Basis changes in each dimension are realized by invertible matrices of
+maps between wedges of spheres.
+
+Choose lifts $\bar w,\bar a$ of $w+t,a_0$, and set
+\[
+ \bar z=\tfrac12 d_{127}\bar w,\qquad
+ \bar u=\tfrac12 d_{126}\bar a.
+\]
+These reduce to $z,u_1$ and are primitive. The chain groups are
+torsion-free, so $d_{126}\bar z=0$. Use $\bar a,\bar z$ as the basis in
+degree $126$ and complete $\bar u$ to a basis in degree $125$. The
+attaching maps of the $126$-cells are given by their degree matrix, and
+hence
+\[
+ L^{(126)}\simeq\Sigma^{125}M\vee S^{125}\vee S^{126}.
+\]
+The components of the attaching map of $\bar w$ are
+$\epsilon_1 i_M\eta,\epsilon_2\eta,2$, where $i_M$ is the bottom cell
+of $M$ and $\pi_1M=\mathbb F_2\{i_M\eta\}$. Attach this cell alone,
+and project the lower skeleton onto each of the first two summands in
+turn. On the resulting cofibers the top homology class is the image of
+$w+t$. The inclusion of the one-cell extension into $L$ is injective
+on $H_{125}$ by minimality. Its top class therefore has zero $\mathrm{Sq}_*^2$.
+If $\epsilon_2=1$, the cofiber of the second component is a shift of
+$C\eta$, whose top class has nonzero $\mathrm{Sq}_*^2$. If $\epsilon_1=1$,
+the map $C\eta\to C(i_M\eta)$ induced by $i_M$ is an isomorphism on
+bottom and top homology, with the same consequence.
+Naturality gives a contradiction in both cases. A choice of the two null
+homotopies now realizes the attaching map by $(0,0,2)$. This gives
+$\beta$ with the required bottom class.
+
+Forming the pullback yields \eqref{core:triangle}. Pull it back once
+more to the bottom sphere of $B$, and write $Y_0=Y\times_B^h S^{126}$.
+This is a two-cell spectrum with cells in dimensions $124,126$. Its map
+to $D_2 A$ takes the bottom and top classes to $x^2,y^2$ respectively,
+since $H_{126}D_2A\to H_{126}L$ is an isomorphism. The map
+$A\wedge A\to D_2 A$ sends $y\otimes y$ to $y^2$. By the external
+Cartan formula, $\mathrm{Sq}_*^2(y^2)=x^2$ in $D_2 A$. Hence the two cells of
+$Y_0$ have nonzero $\mathrm{Sq}_*^2$ between them. The only nonzero possible
+stable attaching class is $\eta$. This proves the assertion about
+$\alpha$.
+\end{proof}
+
+\subsection{The filtration of the external product}
+
+Fix $b\in\pi_{62}S^0$ detected by $h_5^2$. We use $2b=0$ as in
+\cite[Remark 7.5 and Lemma 7.10]{LWX}. Choose $f:A\to S^0$ restricting
+to $b$ on the bottom cell. The composite $g:D_2A\to D_2S^0\to S^0$
+uses the commutative multiplication on the sphere. It restricts to
+$b^2$ on $S^{124}$ and pulls back to $f\wedge f$ on $A\wedge A$.
+Let $g_Y$ denote the pullback of $g$ to $Y$.
+
+Choose a Moore duality $DM\simeq\Sigma^{-1}M$ identifying the dual of
+the bottom inclusion with the top quotient up to sign. The dual of $f$
+represents $T_f\in\pi_{63}M$ with $p_M T_f=\pm b$. The low Ext groups
+from \cite{Charts,Data49} have
+\[
+ E_M(63,0)=0,\qquad E_M(63,1)=\mathbb F_2\{(i_M)_*h_6\}.
+\]
+If $T_f$ were in $F^2$, its top projection in the second graded piece
+would lift $h_5^2$ along $E_M(63,2)\to E_S(62,2)$. There are no
+inbound differentials to this sphere class. This image lies in the
+kernel of $h_0$, whereas $h_0 h_5^2\ne0$ on the second page.
+Thus $T_f$ has Adams filtration one. Its external square has symbol
+\[
+ (i_M\wedge i_M)_*h_6^2\in E_{M\wedge M}(126,2).
+\]
+The two successive bottom maps are injective here since
+$E_S(126,1)=E_M(126,1)=0$. The latter equality also follows from
+$E_S(125,1)=0$ and the Moore exact sequence. There is no possible
+incoming source since $E_{M\wedge M}(127,0)=0$. The pairing on
+Adams spectral sequences and the Leibniz rule keep the displayed
+product a cycle on every page. We have proved
+\begin{equation}\label{core:exterior}
+ T_f\wedge T_f\in F^2\pi_{126}(M\wedge M)
+                      \setminus F^3\pi_{126}(M\wedge M).
+\end{equation}
+This argument for the smash product does not require prior knowledge
+of the fate of $h_6^2$ on the sphere.
+
+\subsection{Detection on the common finite skeleton}
+
+Let $\operatorname{map}$ denote a mapping spectrum. Define
+\[
+ \mathcal W^a=\operatorname{map}_{\rm Syn}(S^{0,a},S),\qquad
+ Q_{a,b}=\operatorname{cofib}(\mathcal W^b\to\mathcal W^a),
+ \qquad Q_*=Q_{0,129}.
+\]
+The weight-zero spectrum $\mathcal W^0$ identifies with the completed
+classical sphere by realization. Indeed, in the filtered comparison
+\cite[Proposition 1.25]{CDvN}, the Adams cosimplicial terms of the
+sphere are connective, so weight zero gives the full totalization.
+Exactness gives $\pi_k Q_{a,b}=\pi_{k,a} R_{b-a}$.
+The graded pieces of $Q_*$ lie in $0\le k+s\le128$. In the sphere the
+ranges $(124,s\le4)$ and $(125,s\le3)$ are empty, and the only class
+in $(126,s\le2)$ is $h_6^2$ \cite{Data49}. Its numerator at the top
+of this window is $Z_1$, with no possible boundary. Thus
+\begin{equation}\label{core:Q}
+ \pi_{124}Q_*=\pi_{125}Q_*=0,\qquad
+ \pi_{126}Q_*=\mathbb F_2\{h_6^2\}.
+\end{equation}
+For every finite spectrum $K$ with cells in $[124,126]$, this gives a
+natural isomorphism
+\begin{equation}\label{core:functional}
+ [K,Q_*]\simeq H^{126}(K;\mathbb F_2).
+\end{equation}
+Indeed the $124$-connective cover of the target induces an isomorphism
+on these mapping classes, as does its Postnikov truncation in degree
+$126$.
+
+The composite of $f\wedge f$ with the quotient to $Q_*$ is nonzero.
+Otherwise the external product would lift to $\mathcal W^{129}$. Finite
+duality gives
+\[
+ [A\wedge A,\mathcal W^{129}]\simeq\pi_{126,129}(P\otimes P).
+\]
+Compose such a lift with $u\otimes u$ and the comparison
+$N\otimes N\to\nu_H(M\wedge M)$. The latter is an equivalence for
+these finite $H\mathbb F_2$-projective spectra
+\cite[Remark 9.5]{BHS}. Upon realization the product agrees with
+$T_f\wedge T_f$ up to Moore self-equivalences, which preserve the
+Adams filtration in both directions. The comparison of weight with
+filtration \cite[Corollary 9.21]{BHS} places its realization in
+$F^{129-126}=F^3$, contradicting \eqref{core:exterior}.
+
+Both $A\wedge A\to D_2A$ and $Y_0\to D_2A$ factor through a common
+minimal $126$-skeleton $K$, by cellular approximation. The inclusion
+$K\to D_2A$ induces an isomorphism on $H_{126}$ by minimality. Both
+maps carry the top generator to $y^2$. By \eqref{core:functional} the
+class of $g$ modulo $\mathcal W^{129}$ on $K$ gives a single linear
+functional. Its pullback along the first map is nonzero, so its
+pullback along the second is also nonzero. In particular the class of
+$g_Y$ modulo $\mathcal W^{129}$ is nonzero on $Y_0$.
+
+\subsection{One connecting class with two prescribed images}
+
+Let $A'\in\pi_{2,0}P$ be the external image of the dual of $\alpha$ in
+\eqref{core:triangle}, using $DB\simeq\Sigma^{-127}M$.
+Write $(-)_{\rm cl}$ for realization.
+
+\begin{proposition}\label{core:marked}
+For every $C_0\in\pi_{124,129}S$ realizing $b^2$ and a specified homotopy
+from its realization to $g_Ya$, there is a class
+$y_1\in\pi_{127,128}P[1]$ with
+\begin{equation}\label{core:tworeadings}
+ p_Py_1=h_6^2,\qquad \partial_1^P y_1=\pm C_0 A'.
+\end{equation}
+There is an $m\in\pi_{2,3}N$ satisfying
+\begin{equation}\label{core:m}
+ u A'=\tau^3m,\qquad pm=\widehat\eta,\qquad m_{\rm cl} b^2=0 .
+\end{equation}
+Consequently, if $C_1\in\pi_{124,130}S$ realizes $b^2$ and
+$C_1uA'=0$, then there is a class of order two in $\pi_{126}S^0$
+detected by $h_6^2$.
+\end{proposition}
+
+\begin{proof}
+Define $H^j=\operatorname{map}(B,\mathcal W^j)$,
+$K^j=\operatorname{map}(Y,\mathcal W^j)$ and
+$G^j=\operatorname{map}(S^{124},\mathcal W^j)$. The triangle
+\eqref{core:triangle} supplies a fiber sequence
+\[
+ H^j\to K^j\to G^j\xrightarrow{\delta_j}\Sigma H^j,\qquad
+ \delta_j(C)=\pm(\Sigma C)\alpha.
+\]
+Let $r$ denote the map from weight $129$ to weight zero. The given
+homotopy, together with $g_Y$ and $C_0$, specifies a point of
+\[
+ K^0\times^h_{G^0}G^{129}
+ \simeq\operatorname{fib}\big(
+ G^{129}\xrightarrow{\delta_{129}}\Sigma H^{129}
+                  \xrightarrow{\Sigma r}\Sigma H^0\big).
+\]
+Apply $\delta_{129}$ and retain the null homotopy of the composite.
+This gives a single class
+$\omega\in\pi_0\operatorname{fib}(\Sigma H^{129}\to\Sigma H^0)
+=[B,Q_*]$ such that
+\begin{equation}\label{core:common}
+ \partial\omega=\pm(\Sigma C_0)\alpha,\qquad
+ q^*\omega=\pm[g_Y\bmod\mathcal W^{129}].
+\end{equation}
+The first formula is the projection of the fiber. For the second,
+the restriction of $g_Y$ to the bottom cell is identified with $rC_0$
+by the specified homotopy. Concatenate it with the canonical null
+homotopy of $rC_0$ in the cofiber $Q_*$. The resulting descent to
+$Y/S^{124}=B$ represents precisely the fiber class above, by naturality
+of the two fiber sequences. This construction uses the same homotopy
+for both formulas.
+
+Restrict the second formula to $Y_0$. The preceding nonvanishing and
+the isomorphism $H_{126}Y_0\to H_{126}S^{126}$ imply that the bottom
+restriction of $\omega$ is $h_6^2$ in \eqref{core:Q}.
+In the triangle $Q_{128,129}\to Q_*\to Q_{0,128}$ the last term has
+zero homotopy groups in degrees $126,127,128$. The allowed filtrations
+in the first two degrees are at most $1,0$ respectively, and the last
+degree is outside the range. Thus both $[B,Q_{0,128}]$ and
+$[\Sigma B,Q_{0,128}]$ vanish. The mapping class $\omega$ lifts uniquely
+to $[B,Q_{128,129}]$ and the connecting class in
+$[B,\Sigma\mathcal W^{129}]$ is unchanged by naturality. Duality gives
+\[
+ [B,Q_{128,129}]=\pi_{127,128}P[1],\qquad
+ [B,\Sigma\mathcal W^{129}]=\pi_{126,129}P .
+\]
+The dual of the bottom cell gives $p_P$. These identifications turn
+\eqref{core:common} into \eqref{core:tworeadings}.
+
+The first three potential pieces of $\pi_{2,0}N$ are empty, as their
+filtrations are $-2,-1,0$. Thus $uA'=\tau^3m$. By
+Lemma~\ref{core:two-cell} the realized top projection of $uA'$ is
+$\eta$, so $(pm)_{\rm cl}=\eta$. Realization is injective on
+$\pi_{1,2}S$ by the low sphere calculation. Also $g_Y$ extends $b^2$
+across $a$, implying $(\Sigma b^2)\alpha=0$. Dualizing gives
+$m_{\rm cl}b^2=0$, as desired.
+
+Finally choose $C_0=\tau C_1$. By \eqref{core:compare},
+$C_1uA'=0$ implies $C_0A'=0$. Hence $y_1$ lifts to
+$y\in\pi_{127,128}P$. The projection $p_Py$ is killed by $2$.
+Its reduction is $h_6^2$, which has no possible incoming differential.
+The realized projection is therefore nonzero and has order exactly two.
+\end{proof}
+
+\section{A realization kernel for the synthetic Moore spectrum}
+\label{core:kernelsection}
+
+\begin{lemma}\label{core:kernel}
+In the synthetic Moore spectrum $N$ one has
+\[
+ \tau^3\ker\big(\pi_{126,145}N\longrightarrow\pi_{126}M\big)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+We use three consequences of Chang's $v_1$-banded vanishing line
+\cite[Definition 6, Theorem 4 and Corollary 3]{Chang}. The parameters
+for $N$ are $(-3/2,1,25,1/5,5,3)$. In particular for $k\ge25$ and
+$w-k\ge k/5+5$ the realization kernel of $\pi_{k,w}N$ is killed by
+$\tau^3$, since this kernel consists exactly of the $\tau$-power
+torsion. Moreover the classical $F^{\lceil k/5+5\rceil}\pi_k M$
+maps injectively under $K(1)$-localization, by parts (2) and (3) of
+that definition. Finally $\pi_{125}L_{K(1)}S^0=0$, since
+$125\equiv5\pmod8$.
+
+\smallskip
+\noindent\textit{The two sphere ranges.}
+We need the filtrations $19$ through $30$ in the complete group
+$\pi_{125,143}S$ and in $\pi_{126,142}R_{15}$. On the left the
+denominator is $B_{s-17}$, on the right the piece is
+$Z_{31-s}/B_{s-15}$. The following counts use the raw monomial
+coordinates of \cite{Charts,Data49} with one extra sphere differential
+from \cite[Appendix, pp.~55 and 61]{LWX}. In those coordinates the
+two required differentials in bidegree $(126,21)$ are
+\begin{equation}\label{core:extra-d4}
+ \begin{aligned}
+ d_4s_{3742}&=s_{4028},\\
+ d_4s_{3741}&=s_{4025}+s_{4026}+s_{4027}+\epsilon s_{4028},
+ \qquad \epsilon\in\mathbb F_2 .
+ \end{aligned}
+\end{equation}
+The second source is $x_{126,21}$, whose target is left blank in the
+chart. The terms $s_{4027},s_{4028}$ are respectively
+$g^4\Delta h_1g,d_0^2 e_0g[B_4]$. The targets are independent for
+both choices of $\epsilon$, with no shorter boundary in their bidegree.
+The remaining representative $s_{4026}$ has a nonzero $d_2$, leaving
+at most the direction $s_{4027}$.
+
+In each half of the table, $n$ is the dimension on the second page,
+$b$ lists the new incoming ranks on pages $2,3,4,5$, $o$ lists
+the outgoing ranks on pages $2,3,4$, and $c=n-\sum b_r-\sum o_r$.
+We include only incoming pages present in the denominator and
+outgoing pages required by the numerator.
+\[
+\begin{array}{c|rrrr|rrrr}
+ &\multicolumn{4}{c|}{\pi_{125,143}S}
+ &\multicolumn{4}{c}{\pi_{126,142}R_{15}}\\
+ s&n&b&o&c&n&b&o&c\\ \hline
+19&3&0000&210&0&2&0200&000&0\\
+20&3&1000&110&0&2&0101&000&0\\
+21&3&0010&200&0&3&0100&002&0\\
+22&4&0020&200&0&2&0200&000&0\\
+23&2&0000&110&0&2&0110&000&0\\
+24&1&0000&100&0&4&1210&000&0\\
+25&4&0020&100&1&1&0100&000&0\\
+26&1&0000&100&0&4&0200&200&0\\
+27&2&0000&200&0&5&2110&100&0\\
+28&4&2000&200&0&3&1100&100&0\\
+29&2&1000&010&0&3&0100&200&0\\
+30&2&1000&100&0&3&1200&000&0\\ \hline
+ \text{Total}&31&10&20&1&34&26&8&0
+\end{array}
+\]
+For each target the rank on page $r$ is the rank of its list of
+target vectors together with the shorter boundaries, less the rank
+of the shorter boundaries. Each outgoing block is tested in the
+same way in its own target. No unresolved shorter incoming arrow
+can affect the ranks used for these blocks. Other unassigned
+differentials can only decrease the upper bound $c$. The totals are
+unchanged by the two choices in \eqref{core:extra-d4}. In particular
+the last row at the right uses no outgoing information.
+
+\smallskip
+\noindent\textit{The remaining direction.}
+Write $\Pi_{125}=\pi_{125}S^0$. First, $F^{26}\Pi_{125}=F^{30}\Pi_{125}$
+by the left column in filtrations $26$ through $29$. Given
+$x\in F^{30}\Pi_{125}$, choose $X\in\pi_{125,155}S$ realizing $x$.
+The localization of the classical bottom-cell image of $x$ factors
+through $\pi_{125}L_{K(1)}S^0=0$. By Chang's injectivity in filtration
+$30$, $iX$ realizes to zero. Since $155-125=125/5+5$, the torsion
+bound gives $\tau^3 iX=0$. Thus the Moore triangle gives
+\[
+ \tau^3 X=\widetilde 2 D,\qquad D\in\pi_{125,151}S.
+\]
+Realization yields $x=2D_{\rm cl}$, with
+$D_{\rm cl}\in F^{26}\Pi_{125}$. The finite $2$-group
+$F^{26}\Pi_{125}$ equals its own double and hence vanishes.
+
+The nonzero image of $\bar\kappa^4\{w\}$ in $\pi_{125}tmf$ is given
+in \cite[proof of Proposition 1.12]{WX}. The filtrations of
+$\bar\kappa$ and $\{w\}$ are $4$ and $9$, so their product on the
+sphere is nonzero in filtration at least $25$, hence exactly $25$.
+The surjection
+\[
+ Z_\infty(125,25)/B_8(125,25)
+ \longrightarrow Z_\infty(125,25)/B_\infty(125,25)
+\]
+has source dimension at most one and nonzero target. It is an
+isomorphism. This proves injectivity of realization on the only
+remaining piece on the left.
+
+\smallskip
+\noindent\textit{Returning to the complete Moore spectrum.}
+Let $V\in\pi_{126,145}N$ realize to zero. Put
+$D_*=\tau V\in\pi_{126,144}N$. Both $D_*$ and
+$pD_*\in\pi_{125,143}S$ belong to $F^{19}$. By the left column
+and the preceding injectivity, $pD_*\in F^{31}$. Thus
+$r_{13}pD_*=0$, since this quotient begins in filtration $18$.
+Choose $B_*\in\pi_{126,144}R_{13}$ with $i B_*=r_{13}D_*$.
+
+We verify that $B_*\in F^{19}$. The Moore sequence modulo $\tau$
+has a short exact sequence
+\[
+ 0\to E_S(126,18)/h_0 E_S(126,17)
+ \to E_M(126,18)\to
+ \ker(h_0:E_S(125,18)\to E_S(125,19))\to 0 .
+\]
+Let $\rho_s(k)$ be the rank of $h_0$ on $E_S(k,s)$. The dimensions
+in \cite{Charts} give
+$5=4-\rho_{17}(126)+2-\rho_{18}(125)$. Since
+$h_0 s_{3407}=s_{3487}\ne0$, we have $\rho_{18}(125)=1$ and
+$\rho_{17}(126)=0$. Thus the bottom map is injective in
+filtration $18$. Now $r_1D_*=0$ implies $r_1 B_*=0$.
+
+Multiplying $B_*$ by $\tau^2$ into $\pi_{126,142}R_{15}$ keeps
+filtration at least $19$. The right column forces $\tau^2 B_*=0$.
+Consequently $r_{15}(\tau^3V)=i\tau^2 B_*=0$. In the complete
+group this gives $\tau^3V=\tau^{15}U$ with
+$U\in\pi_{126,157}N$ realizing to zero. Now
+$157-126=31\ge126/5+5$, so Chang's bound gives
+$\tau^3U=0$ and therefore $\tau^3V=0$.
+\end{proof}
+
+\section{The case of square filtration at least thirteen}
+\label{core:highsection}
+
+We give the argument for this range independently of the calculation
+of the square in the second part of the paper. The finite computations
+in this section refer to \cite{Charts,Data49}. Our use of a permanent
+cycle in the sense of \cite[Notation 3.5]{Machine} is to exclude
+outgoing differentials. Incoming differentials are accounted for in
+the indicated boundary spaces. We write $j:S\to C_{\nu}$ for the
+cofiber inclusion of $\widehat\nu$.
+
+\begin{lemma}\label{core:B}
+There exists $B\in\pi_{124,140}R_6$ with
+\[
+ r_1 B=s_{3158}+\epsilon' s_{3155},\qquad
+ \widehat\nu\,\tau^2B=0\quad\text{in }\pi_{127,142}R_6,
+ \qquad \epsilon'\in\mathbb F_2 .
+\]
+Here $B$ is a class in a quotient, unrelated to the spectrum in
+Lemma~\ref{core:two-cell}.
+\end{lemma}
+
+\begin{proof}
+In $E_S(128,15)$ the row $s_{3391}$ satisfies
+$d_2s_{3391}=s_{3479}=h_2s_{3158}$. Its image under $j$ is the raw
+monomial $4899$ of $C_\nu$. Indeed the sphere monomial is generator
+$495$ and the cofiber monomial is the same generator times the bottom
+module generator. The row has level $9000$ in the $49$-spectrum table,
+so this image has a lift to $C_\nu[7]$. For
+$\gamma=\partial_1 s_{3391}\in\pi_{127,144}S$ we get
+$j\gamma\in\tau^6\pi_{127,150}C_\nu$ by compatibility of connecting
+maps. The triangle for $\widehat\nu$ modulo $\tau^6$ therefore gives
+a $B$ with $\widehat\nu B=r_6\gamma$. Since $\tau\gamma=0$,
+the product asserted in the lemma vanishes.
+The leading symbol $r_1B$ passes $d_2,d_3$ and lies in the span of
+$s_{3155},s_{3156},s_{3158}$ in filtration $16$. Their $h_2$ multiples
+are $0,s_{3478},s_{3479}$ in that order.
+Since $r_1\gamma=d_2s_{3391}=s_{3479}$, the result follows. This uses
+only a finite lift of $s_{3158}$ up to the indicated correction.
+\end{proof}
+
+\begin{lemma}\label{core:nucontrol}
+If $C\in\pi_{124,137}S$ has reduction $s_{2898}$ or zero, then
+$\widehat\nu\widetilde 2 C\in F^{20}\pi_{127,142}S$.
+\end{lemma}
+
+\begin{proof}
+Since $h_0s_{2898}=0$, the class $\widetilde 2 C$ has filtration
+at least $15$ in weight $138$. The remaining directions at filtration
+$15$ modulo $B_2$ are $s_{3071},s_{3072}+s_{3074}$.
+Their bottom images $m_{3100},m_{3101}$ are independent modulo $B_2$
+in the Moore spectrum. The equality $i\widetilde 2 C=0$ excludes
+both. In filtration $16$, $B_3$ removes $s_{3155},s_{3156}$, and the
+only possible remaining cycle is $s_{3158}$.
+
+In length six subtract a suitable multiple of $\tau^2 B$ using
+Lemma~\ref{core:B}. The two pieces in filtrations $17,18$ are
+$Z_3/B_4,Z_2/B_5$. In the first, $s_{3229},s_{3231}$ have independent
+nonzero $d_2$ and the other two vectors are $d_2$ targets. In the
+second both directions are $d_2$ targets. Thus for some
+$\epsilon\in\{0,1\}$,
+\[
+ r_6(\widetilde 2 C)-\epsilon\tau^2 B\in F^{19}\pi_{124,138}R_6 .
+\]
+Multiplication by $\widehat\nu$ kills the correction and increases
+filtration by at least one. Since the weight-$142$ target starts in
+filtration $15$, the length-six test suffices for the claimed bound
+on the complete product.
+\end{proof}
+
+\subsection{Corrections in stem 126}
+
+We isolate the corrections that will also be used for square filtration
+ten. For the first one let $\ell_5$ denote a chosen length-five lift.
+
+\begin{lemma}\label{core:correction}
+There is a complete class
+\[
+ D_0=\tau^3\partial_5\ell_5(s_{2882}+s_{2884})\in\pi_{126,139}S
+\]
+with filtration-$16$ symbol $s_{3323}$ modulo $B_4$, satisfying
+$\tau^2D_0=0$ and $\widehat\eta D_0=0$.
+\end{lemma}
+
+\begin{proof}
+The sphere differential
+$d_6(s_{2882}+s_{2884})=s_{3323}\bmod B_5$ gives a length-five lift
+$y\in\pi_{127,137}R_5$ of the source. In the target $B_5=B_4$.
+The connecting map gives the asserted symbol, and
+$\tau^5\partial_5 y=0$. The product and differential data give
+\[
+ s_{2882}+s_{2884}=h_2(s_{2590}+s_{2591}),\qquad
+ d_2(s_{2590}+s_{2591})=0 .
+\]
+Choose a length-two lift $x_2\in\pi_{124,133}R_2$ of the sum in
+parentheses. Then $y|_2-\widehat\nu x_2$ lies in the image of
+$\tau E_S(127,11)$. The $h_1$ multiple of every vector of this group
+is zero, and $\widehat\eta\widehat\nu=0$ in the low sphere group.
+Consequently $\widehat\eta y=\tau^2 z$ in length five for some $z$
+of length three. Now
+\[
+ \widehat\eta D_0
+ =\pm\tau^3\partial_5(\tau^2 z)
+ =\pm\tau^3\partial_3z=0 .
+\]
+\end{proof}
+
+\begin{lemma}\label{core:window}
+Suppose $n=10$ or $12$ and $D\in\pi_{126,139}R_n$ satisfies
+$iD\in F^{17}$ and $\widehat\eta D\in F^{20}$. There exists
+$a\in\{0,1\}$ with
+\[
+ iD-a\,i r_nD_0\in F^{19}\pi_{126,139}N[n].
+\]
+\end{lemma}
+
+\begin{proof}
+The source starts in filtration $13$. The denominator at $s$ is
+$B_{s-12}$ and the numerator is $Z_{n+13-s}$. For both lengths
+the possible remaining directions, after the known differentials,
+are as follows \cite{Charts,Data49}.
+\[
+\begin{array}{c|l}
+ s&\text{representatives}\\ \hline
+ 13&s_{3067}\\
+ 14&s_{3145},s_{3147}\\
+ 15&\text{none}\\
+ 16&s_{3323}\\
+ 17&s_{3402}\\
+ 18&s_{3482}+s_{3484}
+\end{array}
+\]
+In particular even the shorter length requires the last two symbols
+to lie in $Z_6,Z_5$, respectively.
+
+We have $s_{3067}=h_0s_{2971}$ with
+$s_{2971}=d_2s_{2885}$ and $s_{2885}=h_0^9h_7$. Subtract the
+restriction of $\widetilde 2\,\partial_1s_{2885}$ if needed. Both
+$i$ and $\widehat\eta$ kill this correction, by the Moore triangle
+and $\widehat\eta\widetilde 2=0$. In filtration $14$ the two bottom
+images $m_{3183},m_{3185}$ are independent modulo $B_2$. Thus neither
+direction occurs, since $iD\in F^{17}$.
+
+In filtration $16$, $i_*s_{3323}=m_{3388}$ is already a $d_3$ target.
+Choose $a$ to remove the sphere direction by subtracting $a r_n D_0$.
+The result $D'$ has filtration at least $17$, with
+$\widehat\eta D'\in F^{20}$ by Lemma~\ref{core:correction}.
+The two remaining possibilities are excluded by
+\[
+ h_1s_{3402}=s_{3572}\notin B_5,\qquad
+ h_1(s_{3482}+s_{3484})=s_{3662}\notin B_6.
+\]
+Indeed in stem $127$ and weight $141$ the denominators at
+filtrations $18,19$ are respectively the span of
+$s_{3573},s_{3574},s_{3571}$ and the span of $s_{3663}$.
+Every source for these denominators has filtration at least $13$ in
+stem $128$. Thus no unresolved arrow from filtration $12$ is used.
+The first product forces the filtration-$17$ coefficient to vanish,
+and then the second forces the filtration-$18$ coefficient to vanish.
+Applying $i$ to $D'$ proves the claim.
+\end{proof}
+
+\subsection{Projection to stem 125 and the order-two class}
+
+\begin{lemma}\label{core:projection}
+The complete sphere group $\pi_{125,138}S$ has zero associated
+graded pieces in filtrations $17$ through $24$. This also holds in
+weight $136$.
+\end{lemma}
+
+\begin{proof}
+In weight $138$ the denominator is $B_{s-12}$. The counts from
+\cite{Data49} in the format used for Lemma~\ref{core:kernel} are
+\[
+\begin{array}{c|rrrrrrrr}
+ s&17&18&19&20&21&22&23&24\\ \hline
+ \dim E_S(125,s)&2&2&3&3&3&4&2&1\\
+ \text{incoming}&1&1&0&1&1&2&0&0\\
+ \text{outgoing}&1&1&3&2&2&2&2&1
+\end{array}
+\]
+In each column the last two rows add to the first. Lowering the weight
+to $136$ increases the boundary range without changing the numerator.
+\end{proof}
+
+\begin{proposition}\label{core:high}
+Let $b\in\pi_{62}S^0$ be detected by $h_5^2$. If
+$b^2\in F^{13}\pi_{124}S^0$, there exists an order-two class in
+$\pi_{126}S^0$ detected by $h_6^2$.
+\end{proposition}
+
+\begin{proof}
+Choose $C\in\pi_{124,137}S$ realizing $b^2$ with leading symbol
+$s_{2898}=e_0\Delta h_6g$ or zero. Indeed, this is the only possible
+class in the classical filtration-$13$ quotient. An incoming boundary
+in the symbol of a lift can be removed by the connecting class of
+a finite lift of its source, followed by the same procedure for
+successively shorter boundaries. All these corrections realize to
+zero. If the classical filtration is higher, take a lift one weight
+higher and multiply by $\tau$.
+
+Take $m$ from Proposition~\ref{core:marked}. Choose an extension
+$\bar\eta:\Sigma^{1,2}N\to S$ of $\widehat\eta$ along $i$, which
+exists since $\widetilde 2\widehat\eta=0$. The group
+$\pi_{3,5}S$ realizes injectively to $F^2\pi_3 S^0=\langle 2\nu\rangle$
+by the low sphere calculation. Hence
+$\bar\eta m$ is a multiple of $\widetilde 2\widehat\nu$. Set
+\[
+ V=m C\in\pi_{126,140}N,\qquad W=\tau V\in\pi_{126,139}N .
+\]
+Lemma~\ref{core:nucontrol} gives
+$\bar\eta W\in F^{20}\pi_{127,141}S$.
+
+The reduction of $m$ is $h_1[1]$ and $s_{2898}h_1[1]=0$ in the
+Moore module. For the latter product the relation in the raw
+monomial convention is $\mathrm{9,1,251,1,1}=0$ in $(126,14)$.
+It follows that $V\in F^{15}$. In filtration $15$ the only cycle
+direction $m_{3274}$ lies in $B_2$. In filtration $16$ the two
+cycle directions $m_{3388},m_{3387}$ are $d_3,d_4$ targets. At the
+weight of $W$ the denominator in filtration $16$ is $B_4$, giving
+$W\in F^{17}$.
+
+Now $pW\in F^{17}\pi_{125,138}S$, so
+Lemma~\ref{core:projection} gives $pW\in F^{25}$. In particular
+$r_{12}pW=0$. In the Moore triangle of length twelve choose
+$D\in\pi_{126,139}R_{12}$ such that $iD=r_{12}W$.
+Then $\widehat\eta D=r_{12}(\bar\eta W)$ has filtration at least
+$20$. Lemma~\ref{core:window} gives $a$ such that the restriction of
+the complete class $W'=W-a\, iD_0$ has filtration at least $19$.
+Since the starting filtration is $13$, this also gives $W'\in F^{19}$
+in the complete group. Write $W'=\tau^6 U$ with
+$U\in\pi_{126,145}N$. The identity $m_{\rm cl}b^2=0$ in
+\eqref{core:m} and the torsion bound on $D_0$ show that $U$ realizes
+to zero. Lemma~\ref{core:kernel} yields $\tau^3U=0$.
+With $C_1=\tau^7 C$ we obtain
+\[
+ C_1uA'=\tau^{10}m C=\tau^9W=\tau^9 W'=\tau^{15} U=0 .
+\]
+The conclusion follows from Proposition~\ref{core:marked}.
+\end{proof}
+
+\section{A differential from the 127-stem}\label{mid:auxiliary}
+
+We compute a sphere differential used in the filtration-ten case.
+The same differential occurs in the 210-spectrum proof archive
+\cite{Data210}, part 20, records 19041526--19041529.
+We use the auxiliary complexes from that computation. The argument
+below uses the partial differential data \cite{Data49}, in which the
+source has level 9997 and no assigned target. In this section we use \cite{Data210}
+only for bases, relations and maps on the Adams $E_2$-page.
+We work with the classical mod-two Adams spectral sequence in this
+section.
+
+\subsection{Cell structures and a permanent class}
+Put $E=C\eta$ and $F=C\nu$. Write $i_E,p_E$ for the bottom
+inclusion and top projection of $E$. There is a unique homotopy
+class $\widetilde\nu:S^5\to E$ with
+$p_E\widetilde\nu=\Sigma^2\nu$, since $\eta\nu=0$ and
+$\pi_5 S^0=0$. Form the homotopy pushouts
+\[
+ H=E\cup_{\widetilde\nu} e^6,\qquad
+ K=E\cup_{S^0} F,\qquad
+ J=K\cup_E H.
+\]
+Here $H$ denotes the three-cell complex just displayed. The respective data labels for $H,K,J$ are
+\textnormal{CW\_eta\_nu}, \textnormal{CW\_eta\_V\_nu} and
+\textnormal{CW\_eta\_nu\_V\_nu}. Use the inclusions
+\[
+ e:E\to K,\quad f:F\to K,\quad j:H\to J,\quad i_K:K\to J,
+ \qquad q:J\longrightarrow J/K=S^6 .
+\]
+Thus $q i_K=0$ and $qj$ collapses $E$.
+With $u_d$ dual to the $d$-cell of $J$, the attaching maps give
+\[
+ \mathrm{Sq}^2u_0=u_2,\quad \mathrm{Sq}^4u_0=u_4,\quad \mathrm{Sq}^4u_2=u_6,\quad
+ \mathrm{Sq}^2u_4=0 .
+\]
+The last equality follows from $J/E=S^4\vee S^6$.
+These actions and the indicated maps on cells specify the
+cohomology modules and maps used on $E_2$. The maps on the
+subsequent pages come from the actual inclusions of these models.
+
+In a fixed bidegree $(k,s)$, write $[a_1,\ldots,a_l]_Y$ for the sum
+of the indicated local monomials of $E_Y(k,s)$, numbered from zero.
+A bracket in this section always lists local coordinates.
+The basis of $E_J(7,1)$ consists of $v=[0]_J$ and the bottom
+class $[1]_J$ induced by $h_3$. Both are permanent, with
+$q_*v=h_1$. Indeed, $\pi_6S^0\to\pi_6 E$ is an isomorphism
+by vanishing of the fourth and fifth stems. Its generator
+$i_E\nu^2$ dies in $K$. Thus the composite of the attaching map
+of the 6-cell of $J$ with $\eta$ vanishes in $\pi_6 K$, and
+$\eta:S^7\to S^6$ lifts to $J$. The lift has filtration one since
+$J$ has no 7-cell and its projection has filtration one.
+To see the kernel on $E_2$, the top candidate $h_2$ on the 4-cell
+of $K$ has connecting image $i_{E*}h_2^2\ne0$, using $E_{S^0}(5,1)=0$.
+Thus $E_K(7,1)$ is generated by the bottom $h_3$.
+It injects into $E_J(7,1)$ since $E_{S^0}(2,0)=0$. This bottom class
+is represented by $\sigma$, and filtration one admits no incoming
+Adams differential. Adding the bottom class to the lift if needed
+gives the prescribed coordinate $v$.
+
+\begin{proposition}\label{mid:dthree}
+With $x=s_{2646}+s_{2647}=x_{127,7,2}+x_{127,7}$, the sphere
+differential is
+\begin{equation}\label{mid:dthree-value}
+ d_3 x=s_{2818}=h_0^2x_{126,8,3}\ne0
+ \quad \text{in } E_3(S^0;126,10).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In degree $(134,8)$ take $a=[1]_H$ and $b_F=[0]_F$.
+The two differentials from \cite{Data49} that enter the comparison are
+\[
+ d_4a=[1,6,7,8]_H\bmod B_3,\qquad
+ d_3 b_F=[5]_F\bmod B_2.
+\]
+The targets have bidegrees $(133,12)$ and $(133,11)$, respectively.
+In the latter degree $f_*[5]_F=e_*[2]_E=[7]_K$,
+where $d_2[0]_E=[2]_E$ from $(134,9)$.
+It follows that $c=f_*b_F=[1]_K$ defines a class on $E_4$,
+possibly zero. In $E_J(134,8)$ we have
+\begin{equation}\label{mid:x-decomp}
+ j_*a=[2,6]_J,\qquad i_{K*}c=[3,6]_J,\qquad
+ j_*a+i_{K*}c=v x .
+\end{equation}
+Projection of the displayed representative of $d_4a$ gives
+\begin{equation}\label{mid:top}
+ q_*j_*[1,6,7,8]_H=h_1 x_{126,11}=s_{3062}
+ \quad\text{in }E_{S^0}(127,12).
+\end{equation}
+For this computation the last three monomials come from $E$.
+The first is $x_{119,9}$ times module generator 6 of $H$.
+Modulo bottom terms its image in $J$ is $x_{119,9}$ times
+module generator 10, equal to $x_{126,11}v$ modulo bottom terms.
+The class $s_{3062}=[0]_{S^0}$ is nonzero modulo
+$B_2=\langle[1]_{S^0}\rangle$ but belongs to $B_3$.
+
+We therefore check the boundary group \emph{before} projection.
+The six coordinates in $E_J(134,9)$ are accounted for as follows.
+The two nonzero $d_2$ values are in $E_J(133,11)$.
+\[
+\begin{array}{c|l|l}
+\text{index}&\text{source}&\text{calculation}\\ \hline
+0&j_*[0]_H&[0]_H\in Z_3\\
+1&i_{K*}f_*[0]_F&[0]_F\in Z_3\\
+3&i_{K*}f_*[1]_F&[1]_F\in Z_3\\
+5&j_*[2]_H&[2]_H\in B_2\\
+2&v x_{127,8}&d_2=[8]_J\\
+4&j_*[1]_H&d_2=[9]_J
+\end{array}
+\]
+Indeed, $d_2x_{127,8}=h_0x_{126,9}$ and
+$v h_0 x_{126,9}=[8]_J$. Also $d_2[1]_H=[3]_H$
+and $j_*[3]_H=[9]_J$ in the target. The first four rows
+therefore span $Z_2$, and their $d_3$ values vanish by naturality.
+This proves $B_3(J;133,12)=B_2(J;133,12)$. Consequently
+\[
+ \mathcal R:E_4(J;133,12)\longrightarrow E_3(S^0;127,12),
+ \qquad [z]\longmapsto [q_*z]\bmod B_2
+\]
+is well defined in this bidegree. Changing the representative
+changes the projection by a $d_2$ boundary.
+
+The source $x$ is a $d_2$ cycle. Suppose $d_3x=0$.
+By \eqref{mid:x-decomp}, \eqref{mid:top} and $q i_K=0$,
+\[
+ \mathcal R(d_4(vx))
+ =\mathcal R(j_*d_4a+i_{K*}d_4c)=[s_{3062}]\ne0.
+\]
+On the other hand $d_4(vx)=v\,d_4x$. Any representative $z$ of
+$d_4x$ belongs to
+\[
+ Z_2(S^0;126,11)=
+ \langle h_1x_{125,10,2}, h_1x_{125,10},
+         h_0^2x_{126,9}, h_0^9h_6^2\rangle .
+\]
+All four generators are annihilated by $h_1$ on $E_2$.
+Thus $\mathcal R(d_4(vx))=[h_1z]=0$, a contradiction.
+The only nonzero direction in $E_3(S^0;126,10)$ is the class
+of $[2]_{S^0}=s_{2818}$, proving the assertion.
+\end{proof}
+
+For this comparison the monomial identifiers and representatives
+agree across \cite{Data210,Data49} in the sixteen common bidegrees
+checked, seven for the sphere, two for $E$, three for $F$ and four
+for $H$. The calculation of the boundary group in $J$ is needed
+before applying $q_*$.
+
+\section{Moore corrections in the filtration-ten case}\label{mid:Moore-section}
+
+We return to synthetic spectra. Write $i:S\to N$ and
+$p:N\to\Sigma^{1,1}S$ for the maps in the cofiber sequence of
+$\widetilde 2:\Sigma^{0,1}S\to S$. Fix
+\[
+ m\in\pi_{2,3}N,\quad pm=\widehat\eta,\qquad
+ \bar\eta:\Sigma^{1,2}N\to S,\quad \bar\eta i=\widehat\eta .
+\]
+These choices exist since $\widetilde 2\widehat\eta=0$.
+Write $h_1[1]$ for $r_1m$. Exactness and the low stems give
+\begin{equation}\label{mid:low}
+ \widetilde 2\bar\eta=\epsilon\widehat\eta^2 p,\qquad
+ \bar\eta m=c_0'\widetilde 2\widehat\nu,\qquad
+ \widehat\nu\bar\eta=0
+\end{equation}
+for some integer coefficients. For the first identity the
+restriction to the bottom cell vanishes and the factor lies in
+$\pi_{2,4}S=\langle\widehat\eta^2\rangle$. The second uses
+$\pi_{3,5}S=\langle\widetilde2\widehat\nu\rangle$.
+For the third both $\pi_{4,6}S$ and $\pi_{5,7}S$ vanish.
+These low-dimensional statements follow from the corresponding
+sphere Adams groups by \cite[Proposition 3.11]{LWX}.
+
+\begin{proposition}\label{mid:moore}
+Suppose $C\in\pi_{124,134}S$ satisfies
+\[
+ r_1 C=s_{2666}=h_0^2x_{124,8},\qquad
+ (2C)[\tau^{-1}]=(\widehat\eta C)[\tau^{-1}]=0.
+\]
+There exists $V'\in\pi_{126,137}N$ with
+\begin{equation}\label{mid:moore-claims}
+ \tau^3(V'-mC)=0,\qquad V'\in F^{17},\qquad
+ \bar\eta V'\in F^{20}\pi_{127,139}S .
+\end{equation}
+\end{proposition}
+
+\subsection{A compatible lift of the top projection}
+We use $\ell_n z$ to denote a choice of a length $n$ lift of
+a symbol $z\in Z_n$. For $a<n$ the connecting homomorphisms satisfy
+\[
+ r_1\partial_n\ell_n z=d_{n+1}z\bmod B_n,\qquad
+ \partial_n(\tau^a u)=\pm\partial_{n-a}u,\qquad
+ \tau^n\partial_n=0 .
+\]
+Here $\tau^a$ in the middle identity maps the length $n-a$
+quotient to the length $n$ quotient with the indicated weight shift.
+For restrictions we use
+$\tau^{n-l}\partial_n u=\pm\partial_l(u|_l)$, $1\le l\le n$.
+
+\begin{lemma}\label{mid:compatible}
+Let $L$ be a class of $N[n]$, with $n\ge2$, and suppose
+$r_1L=i_*x$. There is a choice of $\lambda$ of length $n-1$ with
+\begin{equation}\label{mid:top-lift}
+ pL=\tau\lambda,\qquad h_0r_1\lambda=d_2x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $A=\Sigma^{0,-1}R_{n-1}$, $B=R_n$, $T=R_1$,
+and let $u:A\to B$ be the first map of the cofiber sequence
+$A\to B\to T$. Use the natural transformation
+$\widetilde2:\Sigma^{0,1}(-)\to(-)$ on this entire sequence.
+With the homotopy furnished by naturality, form the common composite
+\[
+ \gamma:\Sigma^{0,1}A
+ \xrightarrow{\Sigma^{0,1}u}\Sigma^{0,1}B
+ \xrightarrow{\widetilde2}B,\qquad
+ \gamma\simeq u\circ\widetilde2 .
+\]
+The cofiber of $\gamma$ maps to $N[n]$ and $T$.
+To identify it with $N[n]\times^h_{N[1]}T$, observe that the first
+factorization gives the fiber of
+$N[n]\to\Sigma^{1,1}T$, and $T$ is the fiber of
+$N[1]\to\Sigma^{1,1}T$. The second factorization identifies the
+map to $T$ with that induced by the square with vertical maps
+$\widetilde2:\Sigma^{0,1}A\to A$ and $1_B$.
+Choose a homotopy witnessing $r_1L=i_*x$ and apply the cofiber
+boundary of $\gamma$ to the resulting point over $(L,x)$.
+Write $\lambda$ for its value after desuspension. Comparing the
+two factorizations with the triangles for $N[n]$ and $T$ gives
+$pL=\tau\lambda$ and
+$\widetilde2\lambda=\pm(\partial_1x)|_{n-1}$ for this same
+$\lambda$. Reduction modulo $\tau$ gives \eqref{mid:top-lift}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{mid:moore}]
+Write $V=mC$. We use the monomial indexing of \cite{Charts}
+with the finite differential data of \cite{Data49}.
+The relation $h_0(h_1[1])=i_*h_1^2$ and $h_0h_1=0$
+give $r_1V=0$, so $V\in F^{12}$.
+
+\smallskip
+\noindent\emph{The top projection.}
+We first prove
+\begin{equation}\label{mid:pV}
+ r_{10}p(\tau^3 V)=0\quad\text{in }\pi_{125,133}R_{10}.
+\end{equation}
+This projection has trivial realization and filtration at least 12.
+In weight 133 the denominator at filtration $s$ is $B_{s-7}$.
+For $s=12,13,15,16,17$, all complete cycles are in $B_4$.
+The only remaining possibility at $s=14$ is
+$s_{3069}=h_1h_4x_{109,12}$. By \cite[Fact 7.6]{LWX}
+it can only be hit by $d_6(s_{2651}+s_{2654})$ or $d_{12}(h_6^2)$.
+The latter is excluded by the survival of $h_6^2$, and the former
+is accounted for by $B_7$. This proves \eqref{mid:pV} since length
+ten ends at filtration 17.
+
+\smallskip
+\noindent\emph{The initial $\bar\eta$ image.}
+It suffices by \eqref{mid:low} to show
+$\widehat\nu D\in F^{20}$ for $D=\widetilde2 C\in\pi_{124,135}S$.
+The realization of $D$ vanishes. Its denominator at filtration $s$
+is $B_{s-10}$. The leading symbol $s_{2744}=h_0s_{2666}$
+equals $d_2 s_{2661}$. Subtract $\partial_1s_{2661}$. At
+filtration 12 the only remaining possibility is
+$s_{2826}=d_3s_{2658}\bmod B_2$, which we remove, if present,
+by $\tau\partial_2\ell_2s_{2658}$. The $\widehat\nu$ multiples of
+these corrections vanish. For the first use $h_2s_{2661}=0$.
+For the second use $\tau\partial_2=\pm\partial_1r_1$ and
+$h_2s_{2658}=s_{2961}=d_2s_{2876}$, which has a complete lift.
+
+At filtrations $13,14,15,16$ the only possible symbols modulo
+the indicated denominators are respectively
+$s_{2898},s_{2979},s_{3072}+s_{3074},s_{3158}$.
+For an incoming differential outside the denominator the source
+in stem 125 would have filtration below 10. Filtrations below 5
+are empty. At 5 and 6 the sources support $d_2$ and $d_4$,
+respectively, the filtration 7 class is a boundary, and at 8
+the two directions support $d_3$ and $d_2$.
+At 9 only $s_{2659}$ and $s_{2660}$ require attention.
+The former is a permanent cycle. By \cite[Remark 7.7]{LWX},
+\[
+ d_3 s_{2501}=s_{2660}+\epsilon' s_{2659},\qquad
+ \epsilon'\in\mathbb F_2.
+\]
+Thus $s_{2660}$ represents zero or the class of $s_{2659}$ on $E_4$.
+It cannot support a nonzero $d_7$. In particular any $d_5$ hit on
+$s_{3158}$ is already in $B_6$. As the corrected element realizes
+to zero, none of these symbols can occur. Filtrations 17 and 18
+have no remaining cycles. This leaves $D$ in $F^{19}$ modulo
+corrections annihilated by $\widehat\nu$, as required.
+
+\smallskip
+\noindent\emph{Filtrations 12 and 13.}
+In stem 126 and weight 137 the denominator is $B_{s-10}$.
+At filtration 12 the two candidates are $m_{2976}$ and
+$m_{2979}=d_3m_{2825}\bmod B_2$. Remove the latter if necessary
+by $\tau\partial_2\ell_2m_{2825}$. This leaves $\tau^3 V$ unchanged.
+
+If the $m_{2976}$ term occurs, we claim it belongs to $B_5$.
+Otherwise it still gives the leading term after multiplication
+by $\tau^3$, since the new denominator is $B_5$.
+By \eqref{mid:pV}, in the finite Moore triangle there is
+$Y\in\pi_{126,134}R_{10}$ with $iY=r_{10}(\tau^3V)$.
+The following table gives upper bounds on the possible symbols
+of $Y$, using $Z_{18-s}/B_{s-7}$.
+\[
+\begin{array}{c|l}
+s&\text{possible generators}\\ \hline
+8&s_{2655},\ s_{2656},\ s_{2651}+s_{2654}\\
+9,10&0\\
+11&s_{2887}+s_{2888}\\
+12&0
+\end{array}
+\]
+Here the filtration-10 candidate $s_{2818}$ is excluded precisely
+by Proposition~\ref{mid:dthree}, and $s_{2970}$ in filtration 12
+supports a nonzero $d_4$. In filtration 8 remove
+$s_{2656}=h_0^6h_6^2$ by the restriction of
+$\widetilde2\,\partial_1s_{2500}$, which does not affect $iY$.
+The other two bottom images $m_{2650}$ and $m_{2646}+m_{2649}$
+are independent. In filtration 11 the bottom image
+$m_{2905}+m_{2906}$ lies outside $B_4$. Thus $iY$ cannot first
+appear at filtration 12, proving the claim.
+
+In this Moore target the known boundaries through page 4
+are $m_{2978}$ and $m_{2979}$, and the only possible additional
+$d_5$ comes from $m_{2642}$. The class $m_{2643}$ passes $d_6$.
+When $m_{2976}$ occurs, take
+\[
+ L_4=\ell_4(m_{2642}+m_{2643})\in\pi_{127,134}N[4].
+\]
+We normalize this choice before making the correction.
+Its symbol is $i_*x$, and $d_2x=0$.
+Lemma~\ref{mid:compatible} supplies $pL_4=\tau\lambda_4$
+with $r_1\lambda_4\in Z_3(S^0;126,8)\cap\ker h_0$.
+This intersection is spanned by $s_{2655}$.
+The class $m_{2713}$ passes $d_3$ and its top projection is
+$h_6((C'+X_2)+X_2)=s_{2655}$ since $h_6 X_2=0$.
+Subtracting $\tau\ell_3m_{2713}$ when necessary gives
+$pL_4\in\operatorname{im}\tau^2$ and leaves $r_1L_4$ unchanged.
+
+Now subtract $\tau\partial_4 L_4$ from the running representative.
+The $d_5$ value determines the change modulo $B_4$. The smaller
+denominator here is $B_2$, so remove a possible new $m_{2979}$
+term again by $\tau\partial_2\ell_2m_{2825}$.
+In filtration 13 only $m_{3090}=d_4m_{2826}\bmod B_3$ remains.
+Use $\tau^2\partial_3\ell_3m_{2826}$ to remove it if needed.
+
+\smallskip
+\noindent\emph{Filtration 14.}
+The sole remaining direction modulo $B_4$ is
+$m_{3182}=h_4x_{109,12}(h_1[1])$, with $p_*m_{3182}=s_{3069}$.
+The projection of the running representative realizes to zero.
+As $s_{3069}\notin B_5$ and $h_6^2$ survives, occurrence of this
+direction forces
+$d_6(s_{2651}+s_{2654})=s_{3069}\bmod B_5$ by the same
+incoming differential test as in \eqref{mid:pV}.
+
+Take $L_6=\ell_6m_{2643}$, with $m_{2643}=i_*s_{2647}$.
+Lemma~\ref{mid:compatible} gives $pL_6=\tau\lambda_6$,
+$\lambda_6\in\pi_{126,134}R_5$, and
+\[
+ h_0r_1\lambda_6=d_2s_{2647}=h_0 x_{126,8}.
+\]
+The space $Z_5(S^0;126,8)$ is contained in the span of
+$s_{2651}+s_{2654},s_{2655},s_{2656}$. Their $h_0$ multiples are
+$h_0x_{126,8},0,h_0^7h_6^2$, respectively.
+Thus the first coefficient of $r_1\lambda_6$ is one and the last
+is zero. As $s_{2655}$ passes $d_6$,
+\[
+ r_1p\partial_6 L_6=r_1\partial_5\lambda_6
+   =s_{3069}\bmod B_5 .
+\]
+In the Moore target $B_6=B_4$: the groups in stem 127 at
+filtrations 8 and 9 have no possible $d_6$ or $d_5$ into this
+bidegree. Hence $\partial_6L_6$ has coefficient one on
+$m_{3182}$. Remove the term by $\tau^3\partial_6L_6$.
+All cycles in filtrations 15 and 16 are already in $B_4$.
+The resulting $V'$ lies in $F^{17}$, and each correction is
+annihilated by $\tau^3$.
+
+\smallskip
+\noindent\emph{Preserving the $\bar\eta$ image.}
+The short corrections have sources $m_{2825}$ and $m_{2826}$,
+which are the products of $h_1[1]$ with $x_{125,8,2}$ and
+$x_{125,8}$, respectively. Both sphere factors are killed by
+$h_0h_2$. By \eqref{mid:low} their $\bar\eta$ images vanish
+modulo $\tau$. Consequently the $\bar\eta$ images of the
+corresponding $\tau^{n-1}\partial_n$ corrections vanish.
+
+For $n=4,6$ put $U_n=\bar\eta L_n\in\pi_{128,136}R_n$.
+The filtration 8 symbol vanishes since
+$h_1s_{2646}=h_1s_{2647}=0$.
+The next two filtrations have the following possible generators,
+computed in $Z_{n-1}/B_2$ and $Z_{n-2}/B_3$ respectively.
+\[
+\begin{array}{c|c|c}
+ n&s=9&s=10\\ \hline
+ 4&s_{2877},s_{2879}&s_{2959}\\
+ 6&s_{2879}&0
+\end{array}
+\]
+The $h_0$ multiple of $s_{2879}$ is $s_{2962}\notin B_2$,
+whereas $h_0s_{2877}=0$. By \eqref{mid:low} the corresponding
+symbol of $\widetilde2 U_n$ is $\epsilon h_1^2r_1\lambda_n$.
+This is zero because $h_1^2$ kills all three displayed directions
+in stem 126 and filtration 8. Thus $s_{2879}$ cannot occur.
+Moreover $h_2s_{2877}=s_{3208}\ne0$ in $Z_3/B_2$ in stem 131,
+so $\widehat\nu\bar\eta=0$ excludes $s_{2877}$.
+In filtration 10, $h_0s_{2959}=s_{3060}\notin B_3$.
+Our normalization of $pL_4$ and the relation
+$h_1^2E_{S^0}(126,9)=0$ show that $\widetilde2 U_4$ has zero
+symbol there after the filtration shift. Hence $U_n$ is in the
+image of $\tau^3:R_{n-3}\to R_n$ with the corresponding weight shift.
+It follows that
+\[
+ \tau\partial_4U_4=0,\qquad \tau^3\partial_6U_6=0 .
+\]
+We have proved $\bar\eta V'=\bar\eta V\in F^{20}$, completing
+\eqref{mid:moore-claims}.
+\end{proof}
+
+\section{A product test in the 136-stem}\label{mid:product-section}
+
+Choose complete lifts as follows. The second column gives stem and
+weight, and the last column gives reduction modulo $\tau$.
+\[
+\begin{array}{c|c|c}
+ \text{lift}&(k,w)&r_1\\ \hline
+ \widehat b&(62,64)&h_5^2\\
+ \mathcal M&(65,75)&Mg\\
+ \mu&(9,14)&Ph_1\\
+ \kappa&(14,18)&d_0\\
+ \bar\kappa&(20,24)&g
+\end{array}
+\]
+These symbols have no outgoing differential in \cite{Data49}.
+For $\widehat b$ we use a lift of a classical order-two representative,
+as in \cite[Lemma 7.10]{LWX}. A complete lift of a symbol here
+requires membership in $Z_\infty$, allowing the symbol to be hit.
+
+\begin{lemma}\label{mid:product}
+Write $D_b=\widehat b\mathcal M\in\pi_{127,139}S$.
+Then
+\begin{equation}\label{mid:product-bound}
+ \tau^3\mu D_b\in F^{22}\pi_{136,150}S .
+\end{equation}
+If $D'\in F^{16}\pi_{127,139}S$ and $\tau^3(D'-D_b)=0$, its
+filtration-16 symbol belongs to the span of $\tau^4s_{3400}$.
+\end{lemma}
+
+\begin{proof}
+First consider $\tau^3\mu\mathcal M\in F^{15}\pi_{74,86}S$.
+The denominator at filtration $s$ is $B_{s-11}$.
+The only basis directions in filtrations 15 through 19 are
+\[
+ \begin{array}{c|c|l}
+ s&\text{index}&\text{calculation}\\ \hline
+ 15&947&s_{947}=d_4s_{872}\\
+ 16&977&s_{977}=d_0g^3\\
+ 19&1055&s_{1055}=d_4s_{976}.
+ \end{array}
+\]
+The indicated hits are already included in the denominators.
+The filtration-16 term, when present, is removed by a complete
+lift of the specified monomial. Thus for some $a\in\{0,1\}$,
+\begin{equation}\label{mid:seventy-four}
+ \tau^3\mu\mathcal M-a\tau^4\kappa\bar\kappa^3
+ \in F^{20}\pi_{74,86}S.
+\end{equation}
+
+Next put $P_b=\tau^4\kappa\bar\kappa\widehat b
+\in F^{10}\pi_{96,102}S$. Here the denominator is $B_{s-5}$.
+At filtration 10 we have $s_{1420}=d_2s_{1375}$ and
+filtration 11 is empty. At filtration 12 the only possible
+cycle direction is $Z=s_{1484}+s_{1485}$, with $h_0 Z=s_{1536}$.
+The other independent direction $s_{1485}$ supports a nonzero $d_2$.
+
+For clarity, the incoming differentials at $(96,13)$
+are exhausted by this list. Stem 97 is empty below filtration 7.
+\[
+\begin{array}{c|c|l}
+ \text{source filtration}&\text{page}&\text{source data}\\ \hline
+7&6&d_2s_{1343}\ne0,\quad s_{1344}\in Z_\infty\\
+8&5&d_2s_{1375}=s_{1420}\\
+9&4&s_{1418},s_{1419}\in Z_\infty\\
+10&3&s_{1451}\text{ is hit},\quad d_3s_{1450}=s_{1535}+s_{1536}\\
+11&2&s_{1483}\text{ is hit},\quad s_{1482}\in Z_2
+\end{array}
+\]
+Consequently $B_\infty(96,13)=\langle s_{1535}+s_{1536}\rangle$.
+If the leading term of $P_b$ were $\tau^6 Z$, then
+$\widetilde2 P_b$ would have leading term $\tau^6s_{1536}$.
+This complete product would realize nontrivially, a contradiction
+to $2b=0$. Hence $P_b\in F^{13}$. Modulo $B_8$ this filtration
+has at most the $s_{1536}$ direction since $s_{1534}$ supports
+a nonzero $d_2$. Now $g^2s_{1536}=0$ on $E_2$, so
+$\bar\kappa^2P_b\in F^{22}$. Multiplying \eqref{mid:seventy-four}
+by $\widehat b$ proves \eqref{mid:product-bound}.
+
+It remains to test the symbol of $D'$. In stem 127, weight 139,
+filtration 16 has denominator $B_5$. The two $d_2$ boundaries
+are $s_{3398}+s_{3400}$ and $s_{3399}$. The directions
+$s_{3397},s_{3401}$ support $d_3$ with independent targets
+modulo $B_2$. This leaves
+$\tau^4(c s_{3396}+e' s_{3400})$, with $c,e'\in\mathbb F_2$.
+The products on $E_2$ are
+\[
+ (Ph_1)s_{3396}=s_{4627}=h_1x_{135,20},\qquad
+ (Ph_1)s_{3400}=0 .
+\]
+At $(136,150)$ the denominator in filtration 21 is $B_8$.
+Here $s_{4628}=d_2s_{4508}$ and $s_{4626}=d_3s_{4419}$,
+whereas $s_{4627}\notin B_8$. Indeed, in stem 137 the sole
+filtration-17 class $s_{4360}$ has a nonzero $d_2$, and all
+filtration-16 classes are boundaries. At filtration 15 the only
+remaining candidate for $d_6$ is $s_{4173}$, which supports $d_8$.
+At filtration 14 all classes are hit or support $d_2,d_3$,
+and at filtration 13 the only remaining $s_{3992}$ is a permanent
+cycle. This excludes all further hits through page 8.
+By \eqref{mid:product-bound},
+$\tau^3\mu D'=\tau^3\mu D_b$ has zero filtration-21 symbol,
+so $c=0$.
+\end{proof}
+
+\section{An eight-stage lift in stem 128}\label{mid:long-section}
+
+\begin{proposition}\label{mid:long}
+For some $\epsilon\in\mathbb F_2$,
+\begin{equation}\label{mid:long-conclusion}
+ \partial_1(s_{3059}+\epsilon s_{3060})\in F^{20}\pi_{127,140}S .
+\end{equation}
+Equivalently, $s_{3059}+\epsilon s_{3060}$ lifts to length eight.
+Here $s_{3059}=h_5x_{97,10}$ and $s_{3060}=h_0x_{128,10,2}$.
+\end{proposition}
+
+\begin{proof}
+In bidegree $(62,64)$ the denominator in filtration $s$ is
+$B_{s-1}$, and a later
+incoming differential would have source in stem 63 and filtration
+at most zero, where the group vanishes. Realization is therefore
+injective and $2\widehat b=0$.
+Since $\tau\widetilde2=2$, the class $\widetilde2\widehat b$ lies
+in the image of $\partial_1$ on $E_{S^0}(63,1)=\langle h_6\rangle$.
+Its reduction is $h_0h_5^2\ne0$, so
+$\widetilde2\widehat b=\partial_1 h_6$.
+The two sphere relations $h_6 Mg=s_{3059}$ and $h_5 Mg=0$
+and linearity of the boundary with respect to complete classes give
+\begin{equation}\label{mid:Mg}
+ D_b=\widehat b\mathcal M\in F^{13}\pi_{127,139}S,\qquad
+ \partial_1 s_{3059}=\pm\widetilde2 D_b .
+\end{equation}
+
+\smallskip
+\noindent\emph{Correcting the initial filtration.}
+At weight 139 the denominator for stem 127 is $B_{s-11}$.
+In filtration 13, $s_{3143}$ is in $B_2$, and
+$s_{3140},s_{3144}$ support nonzero outgoing differentials.
+The remaining two directions satisfy
+\[
+ d_3s_{2959}=s_{3141}\bmod B_2,\qquad
+ d_4s_{2877}=s_{3142}\bmod B_3.
+\]
+The representative of the first target in \cite{Data49} is
+$s_{3141}+s_{3143}$, and $s_{3143}=d_2s_{3061}$.
+Subtract, as needed and in this order, the terms
+\[
+ T_4=\tau\partial_3\ell_3s_{2877},\qquad
+ T_3=\tau\partial_2\ell_2s_{2959}.
+\]
+The order accounts for the $B_3$ indeterminacy of the $d_4$ target.
+Both terms are annihilated by $\tau^2$.
+In filtration 14 the classes $s_{3220},s_{3221}$ are in $B_2$
+and $s_{3222}$ supports a nonzero $d_2$.
+The resulting $D'$ is in $F^{15}$.
+
+We have $\widetilde2 T_3=\pm\partial_1s_{3060}$.
+To compute the effect of $T_4$, use $s_{2877}=h_2s_{2587}$
+and $d_2s_{2587}=h_0s_{2587}=0$. For suitable $x',y'$ write
+\[
+ (\ell_3s_{2877})|_2=\widehat\nu\ell_2s_{2587}+\tau x',
+ \qquad \widetilde2\ell_2s_{2587}=\tau y'.
+\]
+Consequently $\widetilde2 T_4=\pm\partial_1 a$ with
+\[
+ a=h_2 y'+h_0 x'
+ \in h_2 E_{S^0}(125,10)+h_0 E_{S^0}(128,10)
+ \subseteq\langle s_{3060},s_{3061}\rangle .
+\]
+As $\widetilde2 T_4$ has filtration at least 14, its reduction
+at weight 140 vanishes. Since $d_2s_{3061}=s_{3143}\ne0$
+and $d_2s_{3060}=0$, the coefficient of $s_{3061}$ is zero.
+Thus for some $\epsilon\in\mathbb F_2$ we obtain
+\begin{equation}\label{mid:corrected}
+ \widetilde2 D'=\pm\partial_1(s_{3059}+\epsilon s_{3060}),
+ \qquad \tau^3D'=\tau^3D_b .
+\end{equation}
+Both source symbols pass $d_6$ in \cite{Data49}.
+Their $\partial_1$ values are therefore divisible by $\tau^5$,
+hence in filtration at least 18. The only filtration-15
+candidate for $D'$ is $s_{3320}$. Its $h_0$ multiple
+$s_{3400}$ lies outside $B_4(127,16)$, so $D'\in F^{16}$.
+By Lemma~\ref{mid:product} only $s_{3400}$ can remain there.
+
+\smallskip
+\noindent\emph{Controlling multiplication by $\widetilde2$ on the
+last correction.}
+Take a complete lift $Z\in\pi_{124,139}S$ of the cycle
+$s_{3072}+s_{3074}$. The relations
+\[
+ h_2(s_{3072}+s_{3074})=s_{3400},\qquad
+ h_0(s_{3072}+s_{3074})=s_{3158}
+\]
+give $D''=D'-a'\tau^4\widehat\nu Z\in F^{17}$
+for a suitable $a'\in\{0,1\}$.
+Use the class $B\in\pi_{124,140}R_6$ of Lemma~\ref{core:B}.
+Its reduction is $s_{3158}+\epsilon' s_{3155}$ and
+$\widehat\nu\,\tau^2 B=0$. In $\pi_{124,138}R_6$,
+\[
+ (\tau^2\widetilde2 Z)|_6-\tau^2 B\in F^{19}.
+\]
+Indeed, $s_{3155}$ lies in $B_3$ at filtration 16, while
+the next two groups $Z_3/B_4$ and $Z_2/B_5$ vanish.
+As the kernel of restriction to length six starts at filtration 21
+in bidegree $(127,142)$, multiplication by $\widehat\nu$ gives
+$\tau^2\widehat\nu\widetilde2 Z\in F^{20}\pi_{127,142}S$.
+Multiplication by a further $\tau^2$ keeps the filtration bound.
+It follows that the $\widetilde2$ multiple of the term removed
+from $D'$ belongs to $F^{20}$.
+
+In stem 127, weight 139, all filtration-17 cycles lie in $B_4$.
+Thus $D''\in F^{18}$, and in filtration 18 only $s_{3572}$
+can remain. Since $h_0s_{3572}=0$, we have
+$\widetilde2D''\in F^{20}$. This proves \eqref{mid:long-conclusion}
+by \eqref{mid:corrected}. Filtration 20 in this target is precisely
+divisibility by $\tau^7$, giving the length-eight lift.
+\end{proof}
+
+The preceding calculations use the finite windows and polynomial
+relations in \cite{Charts,Data49}. In the filtration-ten target
+of \eqref{mid:dthree-value} we first compute the quotient by $B_2$
+in the unmodified data, then use Proposition~\ref{mid:dthree}
+to include the previously undetermined image in $B_3$.
+We do not require vanishing of $d_7$ on both $s_{3059}$ and
+$s_{3060}$ individually.
+
+\section{Returning to the ordinary Moore cofiber}\label{sec:closeA}
+
+By \cite[proof of Proposition 7.8, pp.~46--47]{LWX}, a class $b$
+detected by $h_5^2$ has square either in filtration at least $13$ or
+in filtration $10$ with symbol $s_{2666}$. Proposition~\ref{core:high}
+treats the former case. In the latter choose $C\in\pi_{124,134}S$
+realizing $b^2$ with $r_1C=s_{2666}$. We can arrange this value
+exactly by removing earlier boundaries using Lemma~\ref{lem:finite}.
+Use $m$ from \eqref{core:m}. Since $pm=\widehat\eta$ and
+$m_{\rm cl}b^2=0$, we have $\eta b^2=0$. Also $2b^2=0$.
+Thus Proposition~\ref{mid:moore} supplies
+\begin{equation}\label{end:v}
+ V'\in F^{17}\pi_{126,137}N,\qquad
+ \tau^3(V'-mC)=0,\qquad
+ \bar\eta V'\in F^{20}\pi_{127,139}S.
+\end{equation}
+Here $\bar\eta:\Sigma^{1,2}N\to S$ restricts to $\widehat\eta$ on
+the bottom cell.
+
+\subsection{A sphere lift at length twelve}
+The projection $pV'$ lies in $F^{17}\pi_{125,136}S$.
+Lemma~\ref{core:projection} eliminates grades $17$ through $22$,
+so $r_{12}pV'=0$. Exactness gives
+\[
+ D\in\pi_{126,137}R_{12},\qquad iD=r_{12}V',
+          \qquad \widehat\eta D\in F^{20}.
+\]
+We can arrange $D\in F^{17}$. In grade $11$ use
+$s_{2890}=h_0s_{2817}$ and $s_{2891}=h_0s_{2820}$ with
+$s_{2817}=d_2s_{2722}$ and $s_{2820}=d_2s_{2728}$. Subtract the
+necessary restrictions of $\widetilde2\partial_1s_{2722}$ and
+$\widetilde2\partial_1s_{2728}$. Their bottom cell images vanish.
+The remaining $s_{2887}+s_{2888}$ maps nontrivially to $N$ and is
+excluded by \eqref{end:v}. Grades $12,13,15,16$ are zero with
+denominator $B_{s-10}$, including $s_{3323}$ in $B_6$.
+In grade $14$ the remaining possible class
+$s_{3147}=d_5s_{2811}\bmod B_4$ is removed by the restriction of
+$\tau^3\partial_4\ell_4s_{2811}=\pm\partial_1s_{2811}$.
+Its complete bottom cell image vanishes since $i_*s_{2811}$ is
+the sum of $m_{2828}$ and a $d_4$ target, both admitting complete
+lifts. As $\bar\eta i=\widehat\eta$, the correction preserves the
+estimate on $\widehat\eta D$. These rows use \cite{Charts,Data49}.
+
+\subsection{A bounded torsion correction from the cone of \texorpdfstring{$\eta$}{eta}}
+Write $H=C(\widehat\eta)$ and let $j:S\to H$ and
+$q:H\to\Sigma^{2,2}S$ be its cell maps.
+\begin{lemma}\label{end:eta}
+Suppose $z\in\pi_{128,139}R_2$ extends to length six and
+$r_1z\in\langle s_{3060}\rangle$. There exists $A\in\pi_{126,139}S$
+with
+\begin{equation}\label{end:torsion}
+ \tau^5 A=0,\qquad \widehat\eta A=\partial_2z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a length-six extension $z_6$. By the cone module calculation
+$j_*s_{3060}=H_{4854}$ is a $d_3$ target. Here
+$h_1s_{2880}=s_{3060}+s_{3061}$ fixes the coordinate.
+By Lemma~\ref{lem:finite} lift $j_*r_1z$ to a complete $B_1$ killed
+by $\tau^2$. Write $jz_6-r_6B_1=\tau Z$ with
+$Z\in\pi_{128,140}H[5]$. The nine rows of $E_H(128,12)$ have
+three $d_2$ targets, one $d_3$ target and one $d_5$ target,
+and four independent outgoing $d_2$ or $d_3$ directions
+\cite{Charts,Data49}. Thus $r_1Z\in B_5$ and has a complete
+lift $B'_2$ killed by $\tau^4$. Then $B=B_1+\tau B'_2$
+satisfies $r_2B=jz$ and $\tau^3B=0$.
+Choose a homotopy realizing that equality. Lemma~\ref{lem:joint}
+gives the same $A$ in $qB=\pm\tau^2A$ and
+$\widehat\eta A=\partial_2z$, after choosing the sign of $A$.
+Multiplication by $\tau^3$ in the first formula gives the other
+assertion.
+\end{proof}
+
+\subsection{Two passages through the Moore triangle}
+Factor $D=\tau^2D_1$ with $D_1\in F^{17}\pi_{126,139}R_{10}$,
+first taking out the full power $\tau^6$. Write
+$\tau^2\widehat\eta D_1=\tau^8 e$ at length twelve with $e$ at length
+four. By \eqref{eq:tower} there is $z\in\pi_{128,139}R_2$ with
+\[
+ \widehat\eta D_1-\tau^6 e=r_{10}\partial_2 z .
+\]
+Indeed the left hand side is killed by $\tau^2:R_{10}\to R_{12}$
+with the appropriate shift. Its filtration is at least $18$.
+The complete boundary, in bidegree $(127,141)$, thus has its first
+four grades zero. Lemma~\ref{lem:finite} extends $z$ to length six.
+
+We have $Z_2(128,11)=\langle s_{3059},s_{3060}\rangle$. If needed,
+subtract from $z$ the length-two restriction of the length-eight lift
+in Proposition~\ref{mid:long}. This preserves the length-six lift
+and changes the boundary by a $\tau^6$-multiple, hence in filtration
+at least $20$. Now apply Lemma~\ref{end:eta} to the new $z$. The class
+\[
+ D_2=D_1-r_{10}A
+ \quad\text{satisfies}\quad \widehat\eta D_2\in F^{20},\qquad \tau^5A=0 .
+\]
+This handles the possible second grade of $z$ without assigning
+a value to either $d_6$ or $d_7$ on $s_{3136}$.
+
+The subtraction can reintroduce lower grades. In degree $(126,139)$
+the length-ten quotient in filtration $s$ is $Z_{23-s}/B_{s-12}$.
+In grade $13$ remove the only possibility $s_{3067}=h_0d_2s_{2885}$
+by the restriction of $\widetilde2\partial_1s_{2885}$, whose bottom
+image and $\widehat\eta$-multiple vanish. Keep the name $D_2$.
+In grade $14$ the two remaining sphere directions $s_{3145},s_{3147}$
+map to $m_{3183},m_{3185}$. Correct these in the Moore spectrum using
+\[
+ d_3m_{2973}=m_{3183},\qquad d_3(m_{2974}+m_{2975})=m_{3185}.
+\]
+Here $B_2=0$. Let $T_0$ be the required sum of the complete
+corrections $\tau\partial_2\ell_2$ on these sources. Then
+$\tau T_0=\bar\eta T_0=0$. For the second equality it suffices that
+the $\bar\eta$ symbols of the sources lie in $B_2$, since
+$\tau\partial_2=\pm\partial_1r_1$ and $\partial_1 B_2=0$.
+For $x_{120,9}(h_2^2[1])$ the image is at most
+$c_0x_{120,9}=s_{3139}\in B_2$. For
+$(s_{2735}+s_{2736})(h_1[1])$ it is at most
+$h_0h_2(s_{2735}+s_{2736})=h_0s_{3061}=0$.
+
+Put $W=iD_2-r_{10}T_0$. Grades $15,16$ of the Moore group are
+$Z_8/B_3=0$ and $Z_7/B_4=0$. Hence $W\in F^{17}$ and
+$\bar\eta W\in F^{20}$. Its projection is the restriction of the
+complete class $-pT_0$, which must therefore lie in
+$F^{17}\pi_{125,138}S$. By Lemma~\ref{core:projection} this implies
+$pW=0$. Choose $D_3\in\pi_{126,139}R_{10}$ with $iD_3=W$.
+Then $\widehat\eta D_3\in F^{20}$.
+Lemma~\ref{core:window} gives $W-a\,i r_{10}D_0\in F^{19}$.
+Multiplying back by $\tau^2$ kills both $D_0$ and $T_0$.
+Consequently the complete class
+\begin{equation}\label{end:final}
+ V''=V'-\tau^2 i A \in F^{19}\pi_{126,137}N,\qquad
+ \tau^3(V''-m C)=0
+\end{equation}
+has the asserted filtration by its length-twelve restriction. The
+second equality uses \eqref{end:v} and \eqref{end:torsion}.
+
+\begin{proof}[Proof of Theorem~\ref{tha}]
+Only the filtration-ten case remains. By \eqref{core:m} and
+\eqref{end:final} the realization of $V''$ is zero. Write
+$V''=\tau^8 V_{19}$ in weight $137$. The class $V_{19}$ has
+weight $145$ and also realizes to zero. Lemma~\ref{core:kernel}
+gives $\tau^3 V_{19}=0$. Taking $C_1=\tau^4 C$ we obtain
+\[
+ C_1 uA'=\tau^7 m C=\tau^7 V''=\tau^{15} V_{19}=0 .
+\]
+Thus $C_0=\tau C_1$ satisfies $C_0A'=0$ by \eqref{core:compare}.
+The class $y_1$ of Proposition~\ref{core:marked} lifts to
+$\pi_{127,128}P$. Its top projection realizes to an element killed
+by two with symbol $h_6^2$. This symbol survives by
+\cite[Theorem 1.4]{LWX} and has no incoming differential.
+\end{proof}
+
+\parttitle{II}{The square of a class in stem 62}
+\section{Moore duality and the two three-cell complexes}\label{sec:duality}
+
+We now start an independent argument. We use the common conventions
+of Sections~\ref{sec:inputs} and \ref{sec:lifts}. Here $M=C(2)$
+classically, $N=\nu_H M$ and $i,p$ denote their bottom and top cell
+maps. Put $a=\theta_4$ and fix $T\in\pi_{31}M$ with $pT=a$ as in
+Hypothesis~\ref{hyp:tables}. We use $\Pi_{30}=\mathbb Z/2\{a\}$,
+$a^2=0$, $\Pi_{61}=0$ and $\Pi_{62}\cong(\mathbb Z/2)^4$,
+by \cite[Table 1 and Lemma 7.137]{IWX},
+\cite[Theorem 1.9]{WX} and \cite[Lemma 7.10]{LWX}.
+In particular the proof of $a^2=0$ in \cite{IWX} allows both
+possibilities for the stem $45$ bracket.
+
+The filtration of $T$ is exactly one. Filtration zero is absent.
+If the filtration were at least two, $h_4^2$ would be in the image
+of $p_*$ on Ext, contrary to $h_0h_4^2\ne0$. Here the class in
+filtration two has no incoming differential. The only symbol in
+$E_N(31,1)$ is $i_*h_5$. Use the following triangles, in which the
+second and third complexes correspond to \textnormal{C2h5} and
+\textnormal{DC2h5} of \cite[Section 2]{Machine}.
+\begin{equation}\label{sq:triangles}
+\begin{aligned}
+ \Sigma^{0,1}S&\xrightarrow{\widetilde2}S\xrightarrow{i}N
+                    \xrightarrow{p}\Sigma^{1,1}S,\\
+ \Sigma^{31,32}S&\xrightarrow{\widehat T}N\xrightarrow{j_K}K
+                    \xrightarrow{q_K}\Sigma^{32,32}S,\\
+ \Sigma^{30,31}N&\xrightarrow{\widehat e}S\xrightarrow{j_D}D
+                    \xrightarrow{q_D}\Sigma^{31,31}N .
+\end{aligned}
+\end{equation}
+By dualizing the first triangle we obtain $N^\vee\simeq\Sigma^{-1,-1}N$.
+Use this duality to transpose $\widehat T$ to $\widehat e$, so
+$D\simeq\Sigma^{32,32}K^\vee$. The cofiber models use
+\cite[Proposition 3.17 and Remark 3.18]{LWX}. In $\pi_{31,32}N$ the
+denominator at $s$ is $B_s$, which includes every possible incoming
+differential. Realization is injective, and duality gives the same
+conclusion for the group containing $\widehat e$. Thus there is no
+additional $\tau$-torsion ambiguity once the classical attachment
+and duality have been fixed.
+
+\begin{lemma}\label{sq:pair}
+We may use a duality pairing $\mathcal E:N\otimes N\to\Sigma^{1,1}S$
+whose restrictions along the two bottom cells are $p$ up to
+orientation and whose classical realization $E$ satisfies
+\begin{equation}\label{sq:axes}
+ (\Sigma i)E=p\wedge1\ \pm\ 1\wedge p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the duality of the Moore triangle with the dual of the bottom
+map equal to the top quotient. After realization the difference in
+\eqref{sq:axes} vanishes along $i\wedge1$, so factors as $F(p\wedge1)$
+for $F:\Sigma M\to\Sigma M$. Restricting along $1\wedge i$ gives
+$(F\Sigma i)p=0$. Precomposition with $p$ on $[S^1,\Sigma M]$ has
+kernel the doubles in $\mathbb Z/2$. Thus $F\Sigma i=0$ and the
+difference factors through $p\wedge p$. Its coefficient in
+$\pi_1M=\langle i\eta\rangle$ is removed, if necessary, by adding
+$\tau\widehat\eta(p\otimes p)$ to the pairing. This changes the duality
+by a Moore automorphism with correction factoring from the top to
+the bottom cell. The correction vanishes modulo $\tau$. We transport
+the triangle and the projections along this equivalence.
+\end{proof}
+
+Use $\widehat e=\mathcal E(\widehat T,-)$ and $e=E(T,-)$, so $ei=a$.
+Since $\pi_{1,3}S=0$, we have $\widetilde2\widehat\eta=0$.
+Choose $m\in\pi_{2,3}N$ with $pm=\widehat\eta$, independently of
+Part~I. Its symbol is $m_2=h_1[1]$. Put
+$\bar\eta=\mathcal E(-,m):\Sigma^{1,2}N\to S$.
+For a class $b$ detected by $h_5^2$, choose a classical $U$ with
+$pU=b$, using $2b=0$. It admits a lift
+$\widehat U\in\pi_{63,64}N$ since $E_N(63,0)=0$. Its first symbol
+is $i_*h_6$, by $E_N(63,2)=0$ and the nonzero symbol of $b$. Write
+$p\widehat U=\tau\widehat b$ with $\widehat b\in\pi_{62,64}S$.
+Indeed the leading symbol projects to zero, and the resulting quotient
+realizes $b$. The computations of the differentials work for any such
+choice. Section~\ref{sec:geometry} fixes $b$ in terms of $T$.
+
+\section{The differential on the top cell of \texorpdfstring{\(K\)}{K}}
+\label{sq:top-section}
+
+We use \(j_K\colon N\to K\) and \(q_K\colon K\to\Sigma^{32,32}S\).
+In the raw monomial bases, the classes of interest are
+\[
+ z=K_{3252},\qquad l=K_{451},\qquad
+ A_1=h_6l=K_{3602},\qquad
+ A_2=(j_Ki)_*x_{123,9}=K_{3604}.
+\]
+Here \(z\) is in \(E_K(124,4)\), \(l\) is in \(E_K(60,8)\),
+and both \(A_i\) are in \(E_K(123,9)\).
+The table entries below are inputs from \cite{Charts,Data210,Data49}
+with the conventions of \cite[Notation~3.5]{Machine}.
+We use a row of level \(10000-r\) with unspecified target only
+through page \(r-1\).
+
+\begin{proposition}\label{sq:top-prop}
+The class \(z\) survives to \(E_5\), and
+\begin{equation}\label{sq:top}
+ d_5^K z=A_1+A_2 .
+\end{equation}
+Here \(B_4(K;123,9)=0\), so the displayed target has no
+indeterminacy from shorter differentials.
+\end{proposition}
+
+\subsection{The projection and the fourth differential}
+
+The groups \(E_N(124,4)\) and \(E_N(60,8)\) vanish.
+In the two degrees the groups of \(K\) and its top cell have
+dimension one. The top-cell maps send \(z\) to \(g_3\) and \(l\)
+to \(d_0^2\). In particular \(q_{K*}A_1=h_6d_0^2\) and
+\(q_{K*}A_2=0\).
+
+We use the classical differential
+\begin{equation}\label{sq:g3}
+ d_5 g_3=h_6d_0^2=s_{1221}.
+\end{equation}
+Indeed, apply Betti realization to \cite[Lemma~5.65 and Table~8]{IWX}.
+The classical class \(g_3\) survives through \(d_4\) and has no
+short incoming differential. The classical target is nonzero
+modulo \(B_4(S;91,9)=0\). This use of realization is necessary
+because the cited calculation is motivic.
+
+Choose \(G\in\pi_{92,96}R_4\) lifting \(g_3\).
+Then \(r_1\partial_4 G=s_{1221}\), with no boundary ambiguity.
+The recorded level \(9992\) for \(K_{3602}\) allows a lift
+\(P\in\pi_{123,132}K[4]\) of \(A_1\). Compare
+\(q_K P\) with \(r_4\partial_4 G\) in \(\pi_{91,100}R_4\).
+They have equal first symbols. In filtration ten the only
+basis element is \(s_{1253}\in B_2\). In filtration eleven
+one has \(s_{1279}\in B_2\) and \(d_2s_{1278}\ne0\).
+Thus their length-three restrictions agree. Comparing first at
+length four imposes the \(Z_2\) condition in filtration eleven.
+Since the attaching map vanishes on the top-cell projection
+with the appropriate suspension, it follows that
+\[
+ r_3\partial_4(\widehat T G)=
+ \pm r_3(\widehat T\,\partial_4G)=0 .
+\]
+Consequently \(\widehat T G\in\pi_{123,128}N[4]\) lifts to
+length seven. In stem \(123\) of \(N\) the groups in filtrations
+five through seven vanish. In filtration eight the independent
+symbols \(m_{2430}\) and \(m_{2429}+m_{2430}\) support nonzero
+\(d_3\) and \(d_4\), respectively. Hence \(Z_4(N;123,8)=0\).
+The length-seven lift restricts to zero at length four, as
+filtration eight is its fourth layer. This proves
+\(\widehat T G=0\) at length four. Exactness now lifts \(G\)
+along \(q_K\) at length four, with first symbol necessarily \(z\).
+
+There is no source in stem \(125\) of \(K\) and filtration at most
+two. Thus \(z\) defines a nonzero \(E_5\)-class.
+In stem \(124\) the rows in filtrations five, six and seven pass
+\(d_4,d_3,d_2\), respectively, so \(B_4(K;123,9)=0\).
+Of the three target basis elements, \(K_{3603}\) has a nonzero
+\(d_2\), while \(A_1,A_2\) pass \(d_4\).
+By naturality of \eqref{sq:g3},
+\begin{equation}\label{sq:alpha}
+ d_5^K z=A_1+\alpha A_2,\qquad \alpha\in\mathbb F_2 .
+\end{equation}
+
+\subsection{The possible short boundary after multiplication by \texorpdfstring{\(g\)}{g}}
+
+Write \(g=s_{71}\in E_S(20,4)\), the permanent cycle detecting
+\(\bar\kappa\). The module relations of \cite{Data210} give
+\begin{equation}\label{sq:g-products}
+ gz=0,\qquad
+ gA_1=K_{6635}+K_{6636},\qquad gA_2=K_{6636}.
+\end{equation}
+The second and third products lie in \(E_K(143,13)\).
+The short incoming differentials in this bidegree can be
+summarized as follows.
+\[
+\begin{array}{c|c|l}
+ \text{source bidegree}&\text{page}&\text{possible contributions}\\ \hline
+ (144,11)&2&d_2K_{6494}=K_{6635}\\
+ (144,10)&3&0\\
+ (144,9)&4&d_4K_{6200}
+\end{array}
+\]
+For the middle row we use the nonzero \(d_2\) on \(K_{6364}\)
+in \cite{Charts,Data49}. The corresponding row for module
+generator \(794\) in \cite{Data210} has unspecified target.
+For the last row \(K_{6199}+K_{6200}\) passes \(d_4\).
+The only possible new contribution therefore comes from
+\(K_{6200}=j_{K*}m_{4395}\).
+
+\begin{lemma}\label{sq:moore-d4}
+One has
+\[
+ d_4^N m_{4395}\in
+ \langle m_{4729},m_{4730}\rangle \pmod {B_3(N;143,13)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Use \(m\in\pi_{2,3}N\) with first symbol \(m_2=h_1[1]\).
+Write \(m_*\) for multiplication by this symbol on the sphere
+\(E_2\)-term. In stems \(142\) and \(141\) the relevant data are
+\[
+ i_*s_{3963}=m_{4079},\qquad
+ d_3m_{4079}=m_{4325}=i_*s_{4157},\qquad
+ d_3s_{3964}=s_{4161}.
+\]
+For the last equality we use \cite{Charts,Data210}, where the
+raw sphere indices in \cite{Data210} are \(4054\) and \(4215\).
+The row in \cite{Data49} alone would not suffice.
+The entry for \(s_{3963}\) has level \(9997\), so it passes \(d_2\)
+with its \(d_3\) yet to be determined.
+
+In \(E_S(141,11)\) the five basis elements are
+\(s_{4157},\ldots,s_{4161}\). The \(d_2\)-boundary space is
+generated by \(s_{4160}\), and \(s_{4158}\) supports a nonzero
+\(d_2\). The images \(i_*s_{4157}=m_{4325}\) and
+\(i_*s_{4159}=m_{4327}\) are independent modulo
+\(B_2(N;141,11)=\langle m_{4324}+m_{4325}\rangle\),
+whereas \(i_*s_{4161}=0\). Thus \(d_3s_{3963}\) agrees
+with \(s_{4157}\) up to \(B_2\) and a possible \(s_{4161}\)
+term. Choose \(\epsilon\in\mathbb F_2\) so that
+\(x=s_{3963}+\epsilon s_{3964}\) has
+\(d_3x=s_{4157}\) modulo \(B_2\).
+Since \(m_*s_{3963}=m_{4395}\) and \(m_*s_{3964}=0\), we have
+\(m_*x=m_{4395}\).
+We may choose a lift \(Y\) with
+\begin{equation}\label{sq:liftY}
+ Y\in\pi_{142,150}R_2,\qquad r_1Y=x,\qquad
+ r_1\partial_2Y=s_{4157}=h_6e_0A .
+\end{equation}
+Indeed, adding \(\tau s_{4080}\) to \(Y\) changes the last
+symbol by \(d_2s_{4080}=s_{4160}\).
+Here \(e_0A\) denotes the sphere Ext monomial \(s_{919}\).
+
+\smallskip
+\noindent\emph{A two-layer extension.}
+Choose \(C\in\pi_{78,88}S\) lifting \(s_{919}\).
+Since \(h_0s_{919}=0\), the first symbol of
+\(\widetilde 2 C\) vanishes. Its next layer vanishes as well,
+since the only class in \(E_S(78,12)\) is \(s_{971}\), which
+supports a nonzero \(d_2\). The Moore triangle provides a map
+\[
+ L\colon\Sigma^{78,88}N\longrightarrow R_2,
+ \qquad Li=r_2 C .
+\]
+Set \(E=L\widehat U\in\pi_{141,152}R_2\).
+Then \(r_1 E=s_{4157}\), since \(r_1\widehat U=i_*h_6\).
+Moreover \(E\) lifts to length three. Indeed,
+\((\partial_2 L)i=0\), and the reduction of
+\(\partial_2 L\) acts on \(i_*h_6\) by its bottom-cell
+value times \(h_6\). Thus \(r_1\partial_2 E=0\).
+Only the composite \(E\) needs this extra lift.
+
+Compare a length-three lift of \(E\) with \(r_3\partial_2Y\).
+The symbols agree by \eqref{sq:liftY}, so the difference comes
+from a length-two class by multiplication by \(\tau\).
+Restricting to length two gives
+\begin{equation}\label{sq:compareY}
+ r_2\partial_2Y=E+\tau u,\qquad u\in Z_2(S;141,12).
+\end{equation}
+Here the \(Z_2\) condition removes \(s_{4244}\), whose
+\(m_*\)-image would be \(m_{4727}\). The other three basis
+elements \(s_{4245},s_{4246},s_{4247}\) map under \(m_*\)
+to \(m_{4729},0,0\), respectively.
+
+\smallskip
+\noindent\emph{The second layer of \(mE\).}
+The composite \(mL\) uses the map \(m\) tensored with \(R_2\).
+Its restriction to the bottom cell vanishes modulo \(\tau\)
+because \(m_*s_{919}=0\). Thus \(r_1(mL)\) factors through
+\(p\) with coefficient in \(E_N(81,11)=\langle m_{912}\rangle\).
+This coefficient has a complete lift. Exactness on mapping
+spectra gives
+\[
+ \begin{aligned}
+ mL&=(r_2 V)p+\tau R,\\
+ V&\in\pi_{81,92}N,\qquad
+ R\colon\Sigma^{80,92}N\longrightarrow N[1].
+ \end{aligned}
+\]
+On precomposing with \(\widehat U\), the first summand becomes
+\(\tau r_1(V\widehat b)=0\), since
+\(p\widehat U=\tau\widehat b\) and \(h_5^2m_{912}=0\).
+In the second summand only \(Ri\in E_N(80,12)=
+\langle m_{913}\rangle\) matters, and \(h_6m_{913}=m_{4730}\).
+By \eqref{sq:compareY} and naturality of the connecting map,
+\[
+ r_2\partial_2(mY)\in
+ \tau\langle m_{4729},m_{4730}\rangle .
+\]
+In particular \(mY\) admits a length-three lift \(Y'\).
+The identity \(\partial_2(mY)=\pm\tau\partial_3Y'\) and
+the kernel \(B_2\) of the map from length one to length two
+given by \(\tau\) put \(r_1\partial_3Y'\) in the indicated
+span modulo \(B_2\). Passing to the quotient by \(B_3\)
+proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{sq:top-prop}]
+The images of \(m_{4729}\) and \(m_{4730}\) under \(j_{K*}\)
+are \(K_{6638}\) and \(K_{6639}\).
+By Lemma~\ref{sq:moore-d4} and the short incoming differentials,
+\[
+ B_4(K;143,13)\subseteq
+ \langle K_{6635},K_{6638},K_{6639}\rangle .
+\]
+The class \(K_{6636}\) passes \(d_4\) and is independent of
+this span. Using the Leibniz rule with \(g\) in
+\eqref{sq:alpha} and \eqref{sq:g-products} yields
+\[
+ 0=d_5^K(gz)=(1+\alpha)[K_{6636}] .
+\]
+It follows that \(\alpha=1\), proving \eqref{sq:top}.
+\end{proof}
+
+\section{A short boundary in \texorpdfstring{\(D\)}{D} from the \texorpdfstring{\(61\)}{61}-stem}
+\label{sq:low-section}
+
+Write \(u_j\) for the raw module generators of \(D\) and
+\(v_j\) for those of \(N\), with \(u_0\) on the bottom cell
+and \(v_1=m_2=h_1[1]\). We use the cell projection
+\(q_D\colon D\to\Sigma^{31,31}N\).
+In \(E_D(124,10)\) indices inside brackets count from zero
+in the raw basis \(D_{3794},\ldots,D_{3801}\).
+As before, all numerical Ext and differential inputs are from
+\cite{Charts,Data210,Data49}.
+
+\begin{proposition}\label{sq:low-prop}
+For \(y=D_{563}+D_{564}=u_{17}+x_{61,9}u_0\) we have
+\begin{equation}\label{sq:low}
+ h_6y=[0,5,7]\in B_4(D;124,10).
+\end{equation}
+In particular \([0]\in B_4(D;124,10)\).
+\end{proposition}
+
+\subsection{An exact connecting class}
+
+In the chosen bases,
+\[
+ q_{D*}u_{13}=v_{15},\qquad
+ q_{D*}u_{17}=d_0^2v_1,\qquad q_{D*}u_0=0 .
+\]
+The Moore differential is \(d_4^N v_{15}=d_0^2 v_1\ne0\)
+in bidegree \((30,9)\).
+The class \(u_{13}\in E_D(62,5)\) passes \(d_2\).
+There is one possible \(d_3\)-target in \(E_D(61,8)\),
+and the bottom-cell class \(h_1x_{61,4}u_0\) has this nonzero
+\(d_3\). Thus one of the two classes
+\[
+ u_{13},\qquad u_{13}+h_1x_{61,4}u_0
+\]
+passes \(d_3\). Call it \(P_0\). Its image \(v_{15}\) in \(N\)
+excludes a shorter incoming differential on \(P_0\).
+This adjustment avoids assigning a value to an unspecified
+\(d_3\) on \(u_{13}\).
+
+In \(E_D(61,9)\) the only nonzero \(d_2\)-cycle is \(y\),
+and \(q_{D*}y=d_0^2v_1\) is nonzero modulo \(B_3\) in \(N\).
+Consequently \(B_3(D;61,9)=0\), and naturality forces
+\(d_4^D P_0=y\). Choose a lift \(P\in\pi_{62,67}D[3]\)
+of \(P_0\) and put \(A=\partial_3P\in\pi_{61,70}D\).
+Then \(r_1A=y\) and \(\tau^3A=0\).
+
+\subsection{Extending \texorpdfstring{\(\tau A\)}{tau A} over the Moore spectrum}
+
+In \(\pi_{62,68}D[2]\), the two possible layers of
+\(\widetilde 2(P|_2)\) have basis elements \(h_0^4 h_5^2u_0\)
+and \(h_0^5h_5^2u_0\) before quotienting by boundaries.
+Both are \(d_2\)-targets. Each such target has a complete
+lift killed by \(\tau\), obtained by applying \(\partial_1\)
+to the source. In particular the second layer is zero modulo
+\(B_2\), and the first can be lifted. Hence
+\(\widetilde 2(P|_2)\) has a complete lift, so
+\[
+ \widetilde 2\,\tau A
+ =\pm\partial_2\big(\widetilde 2(P|_2)\big)=0.
+\]
+This is enough to choose \(L\colon\Sigma^{61,69}N\to D\)
+with \(Li=\tau A\). Since \(\tau^2 Li=0\), there is some
+\(\delta\in\pi_{62,68}D\) with \(\tau^2L=\delta p\).
+Using \(p\widehat U=\tau\widehat b\), we obtain
+\begin{equation}\label{sq:deltaU}
+ \tau^2 L\widehat U=\tau\delta\widehat b
+   \in\pi_{124,131}D.
+\end{equation}
+
+The right side belongs to \(F^{11}\). Indeed, in \(\delta\)
+one may subtract a lift of the sixth filtration symbol killed
+by \(\tau\) without changing \(\tau\delta\). The seventh
+filtration quotient vanishes modulo \(B_2\).
+In filtration eight the four raw basis elements are
+\[
+ d_0e_0u_1,\qquad x_{62,8,2}u_0,\qquad
+ x_{62,8}u_0,\qquad h_0^6h_5^2u_0 .
+\]
+Multiplication by \(h_5^2\) kills all four by the sphere Ext
+relations. This proves the filtration assertion.
+
+\subsection{The product in the second layer}
+
+The restriction \(r_1L\) vanishes on \(i\), so it factors as
+\(cp\) with \(c\in E_D(62,8)\). All four basis elements just
+listed pass \(d_2\). Choose a length-two lift \(c_2\) of \(c\).
+Exactness applied to the mapping spectrum out of \(N\) gives
+\[
+ r_2L-c_2p=\tau L_1,\qquad
+ L_1\colon\Sigma^{61,70}N\longrightarrow D[1].
+\]
+Restricting to \(i\) gives \(\tau(L_1i-y)=0\). The kernel here
+is \(B_2(D;61,9)=0\), hence \(L_1i=y\). Moreover
+\(c_2p\widehat U=\tau c_2\widehat b=0\) at length two
+by \(ch_5^2=0\). We conclude that
+\[
+ r_2(L\widehat U)=\tau h_6y\quad\text{in }\pi_{124,133}D[2].
+\]
+
+\begin{proof}[Completion of the proof of Proposition~\ref{sq:low-prop}]
+Apply the map \(\tau^2\) from length two to length four,
+lowering the weight to \(131\). By \eqref{sq:deltaU} and its
+filtration bound,
+\[
+ \tau^3 h_6y=r_4(\tau^2L\widehat U)=0 .
+\]
+The starting filtration is seven, so the kernel of
+\(\tau^3\) on the last layer is \(B_4(D;124,10)\).
+Finally, the raw module monomial \(h_6u_{17}\) is \([0]\).
+The sphere relation
+\[
+ h_6x_{61,9}=h_1x_{123,9}+h_0^2x_{124,8}
+\]
+gives \([5,7]\) on the bottom cell. This vector belongs to
+\(B_2\) by the image of the sphere differential on \(s_{2588}\).
+Thus \(h_6y=[0,5,7]\) and \([0]\) both belong to \(B_4\).
+\end{proof}
+
+\section{The differential on the dual complex}\label{sec:trans}
+\begin{proposition}\label{sq:d5}
+In the Adams spectral sequence of $D$ the class $v=D_{3385}$ in
+$(125,5)$ survives to $E_5$ and
+\begin{equation}\label{sq:finald}
+ d_5^D v=[D_{3801}]\ne 0\quad\text{in }E_5(D;124,10).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Our convention for the order of the two arguments gives
+$\bar\eta\,\widehat T=\mathcal E(\widehat T,m)=\widehat e m$.
+Suspend the second triangle of \eqref{sq:triangles} by $(1,2)$ and
+map it to the third. Use $\Sigma^{30,31}m$ on the left,
+$\bar\eta$ in the middle and the displayed identification of
+composites. The resulting map of cofibers satisfies
+\begin{equation}\label{sq:transfer}
+ F:\Sigma^{1,2}K\longrightarrow D,\qquad
+ Fj_K=j_D\bar\eta,\qquad q_D F=(\Sigma^{31,31}m)q_K .
+\end{equation}
+It shifts stem and filtration by one on symbols and commutes with restrictions
+and boundaries. In particular it is natural for the differentials in
+our indexing. The reduction modulo $\tau$ is a sphere Ext module map.
+
+\smallskip\noindent\textit{Three values on the second page.}
+The following determinations from \eqref{sq:transfer} do not depend
+on the choice of homotopy completing the square.
+\begin{enumerate}
+\item $q_{D*}F_*z=g_3m_2=m_{1076}$. In $E_D(125,5)$ the only
+$d_2$ cycle with this image is $v$. The other basis vector $D_{3386}$
+is a bottom class with nonzero $d_2$. Thus $F_*z=v$.
+\item $q_{D*}F_*l=d_0^2m_2=m_{114}$. The vector $l$ is a $d_2$
+cycle. The unique nonzero $d_2$ cycle in $E_D(61,9)$ is
+$y=D_{563}+D_{564}$, with this projection. Hence $F_*A_1=h_6y$.
+\item The bottom cell determines
+$F_*A_2=j_{D*}(h_1x_{123,9})=D_{3799}$. Since
+$d_2s_{2588}=s_{2664}+s_{2666}$, the classes of $D_{3799}$ and
+$D_{3801}$ agree modulo $B_2$.
+\end{enumerate}
+
+\smallskip\noindent\textit{All shorter boundaries.}
+Use the basis $D_{3794},\ldots,D_{3801}$ from
+Proposition~\ref{sq:low-prop}. We claim
+\begin{equation}\label{sq:b4}
+ B_4(D;124,10)=
+ \langle[2,5,6],[5,7],[3,6],[3,4,6,7],[0]\rangle .
+\end{equation}
+In stem $125$, filtration eight, the $d_2$ targets give the first
+two vectors, with no unassigned source. The filtration-seven group
+has no outgoing $d_3$ and its only direction is hit by a $d_3$.
+The two bottom $d_4$ differentials from filtration six give the next
+two vectors \cite{Data49,Data210,Charts}. The last vector follows
+from \eqref{sq:low}. To bound the rank from above, the other three
+directions in filtration six project to
+\[
+ m_{1112}=h_6v_{15},\qquad
+ m_{1113}=nh_6[0],\qquad
+ m_{1114}=h_1^2g_3[0].
+\]
+These are independent in Ext. The lift $D_{3479}$ of the third
+direction has level $9993$, hence passes $d_4$. For the second
+direction take a complete $\widehat n\in\pi_{31,36}S$ with symbol $n$.
+The product $\widehat e\widehat U\in\pi_{93,95}S$ has no complete
+cycle in grades two to four and at most $h_1g_3$ in grade five.
+As $nh_1=0$,
+\[
+ \widehat e(\widehat n\widehat U)\in F^{11}\pi_{124,131}S.
+\]
+Its first four grades vanish. Exactness lifts
+$r_4(\widehat n\widehat U)$ along $q_D$. The lift has leading vector
+$D_{3478}$ plus a bottom vector and survives through $d_4$.
+Thus the five-dimensional source contains two independent $Z_4$
+directions, and the rank of $d_4$ is at most three. The last three
+vectors of \eqref{sq:b4} are independent modulo $B_3$, so equality holds.
+
+The functional $c\mapsto c_2+c_4+c_5+c_7$ vanishes on
+\eqref{sq:b4} and takes value one on $[7]$. The latter is a cycle
+through $d_4$ by the third value above and the cycle $A_2$.
+The identity $v=F_*z$ proves survival through $d_4$ on the source side.
+In stem $126$ the grade-three source for a possible incoming $d_2$
+is itself a short boundary, and grade two contains only the bottom
+$h_6^2$, which passes $d_3$. Lower grades are empty. Hence
+\[
+ d_5^Dv=F_*d_5^Kz=[h_6y+D_{3799}]=[D_{3801}]\ne0
+\]
+by \eqref{sq:top} and \eqref{sq:low}.
+\end{proof}
+
+\section{Identifying the square}\label{sec:geometry}
+
+We first work classically, with the suspension indices of composites
+understood. All equalities involving a top cell map use a consistent
+orientation. In a relation with independent sign choices below, the
+ambiguity acts on terms killed by two or on a subgroup closed under
+negation. We use the Moore relation $2_M=i\eta p$.
+Indeed, $2_M$ vanishes on the bottom cell and thus factors
+through $p$, with coefficient in $\pi_1M=\langle i\eta\rangle$.
+If it were zero, $M\wedge M$ would split as $M\vee\Sigma M$.
+On the smash product $\mathrm{Sq}^2$ of the bottom cohomology
+class is the product of the two nonzero $\mathrm{Sq}^1$ classes,
+whereas on the wedge it is zero.
+
+\begin{lemma}\label{geom:class}
+There is a unique $b\in\Pi_{62}$ such that
+$T\wedge T=(i\wedge i)b$. It is detected by $h_5^2$ and satisfies
+$Te=\pm i b p$.
+\end{lemma}
+\begin{proof}
+The projection of $T\wedge T$ to the top cell is $a^2=0$. Lift it
+to the one-skeleton. The quotient by the bottom cell there is a wedge
+of two one-spheres. Since $\Pi_{61}=0$ the lift comes from the bottom.
+The first bottom map induces $\Pi_{62}\cong\pi_{62}M$ since
+$2\Pi_{62}=0$ and $\Pi_{61}=0$. The second bottom map on this
+group is injective since its kernel consists of doubles.
+On the second page the two bottom maps preserve $h_5^2$ by the
+vanishing of the potential filtration-one sources for their kernels.
+There is no filtration-zero source for an incoming differential.
+Consequently the exterior product of the actual classes has nonzero
+symbol $(i\wedge i)_*h_5^2$. There are no sphere classes in lower
+filtration in this stem, so $b$ has this detection.
+Applying $1\wedge E$ to $T\wedge T\wedge1$ gives the last assertion.
+\end{proof}
+
+Choose $U$ with $pU=b$, and put $X=eU\in\Pi_{93}$.
+The following proposition imposes two conditions on one Moore class.
+
+\begin{proposition}\label{geom:W}
+There are $Q\in\Pi_{92}$ and $W\in\pi_{94}M$ satisfying
+\begin{equation}\label{geom:ids}
+ 2Q=ab,\qquad eW=b^2,\qquad pW=\eta Q-X .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $A=C(a)$ with bottom map $j$ and projection $r:A\to S^{31}$.
+The relation $pT=a$ extends to a map of the rotated cofiber sequences,
+giving $B:A\to S^0$ with $Bj=2$ and $iB=Tr$ up to the orientation
+of $r$. As $(2_A-jB)j=0$, choose $\xi:S^{31}\to A$ with
+$2_A-jB=\xi r$. The composite $ae$ restricts to $a^2=0$ on
+the bottom cell and the remaining term belongs to $\Pi_{61}=0$.
+Thus there is $L:\Sigma^{61}M\to A$ with $rL=e$ after suspension.
+By Lemma~\ref{geom:class}, $iBL=Te=\pm ibp$.
+The group $[\Sigma^{61}M,S^0]=\Pi_{62}/2$ has exponent two,
+so postcomposition with $i$ is injective there. Thus $BL=bp$.
+
+Put $\zeta=Li$. Since $eT=0$ in $\Pi_{61}$, choose $Q$ with
+$jQ=LT$. Applying $B$ gives $2Q=ab$. The Moore identity gives
+$2X=\eta ab=\eta(2Q)=0$, and
+\begin{equation}\label{geom:first}
+ jb^2=(2_A-\xi r)LU=\eta\zeta b-\xi X .
+\end{equation}
+Here $i_A=1_A\wedge i$ and $j_M=j\wedge1_M$ will denote the
+bottom maps into $A\wedge M$. Apply $L$ to the first factor of
+the identity in Lemma~\ref{geom:class} to obtain
+$i_A\zeta b=j_MTQ$. Also $i_A\xi=\pm j_MT$. Indeed, these agree
+up to sign after precomposition with $r$ by $2_A-jB=\xi r$ and
+$iB=Tr$. The kernel of that precomposition is the image of
+$a\pi_1(A\wedge M)=0$, since $\pi_1(A\wedge M)$ comes from
+$j_M$ and $ja=0$. Moreover $\pi_{30}A=0$, so
+$\pi_{31}(A\wedge M)=\pi_{31}A/2$ has exponent two.
+Thus $\zeta b-\xi Q$ is divisible by two and
+$\eta\zeta b=\eta\xi Q$.
+
+Finally $jei=0$ gives $je=\xi'p$. Apply \eqref{sq:axes} to
+$T\wedge 1$ and then use $ja=0$ to get
+$i_A\xi'p=\pm j_MTp$. The kernel of precomposing by $p$ is the
+subgroup of doubles in $\pi_{31}(A\wedge M)$, which is zero.
+Hence $\xi'-\xi\in 2\pi_{31}A$, so $je=\xi p$.
+Since $2(\eta Q-X)=0$, choose $W$ with $pW=\eta Q-X$.
+Equation~\eqref{geom:first} yields $j(b^2-eW)=0$. Write the
+difference as $at$ and add $it$ to $W$. This changes $eW$ by $at$
+and leaves the prescribed projection unchanged.
+\end{proof}
+
+\section{The leading term of the Moore representative}\label{sec:leading}
+
+\subsection{The bracket in stem 45}
+Put $q_+=\sigma^2+\kappa\in\Pi_{14}$. For any $V$ with $pV=q_+$,
+the extension and coextension description gives
+$\delta=eV\in\langle a,2,q_+\rangle$.
+
+\begin{lemma}\label{geom:bracket}
+With $\kappa_2\in\Pi_{44}$ detected by $g_2$, we have
+\[
+ \langle a,2,q_+\rangle
+   =\eta\kappa_2+\langle a\rho_{15}\rangle.
+\]
+One can choose $V$ with $\delta=\eta\kappa_2$ while keeping $e$ fixed.
+\end{lemma}
+\begin{proof}
+By \cite[Lemma 6.10 and Remark 6.11]{IWX} the bracket contains zero or
+$\eta\kappa_2$, and its indeterminacy is generated by $a\rho_{15}$
+in filtration seven. The remark reports evidence for the second
+coset. To distinguish them, we use
+\begin{equation}\label{geom:brpair}
+ i\delta=\pm Tq_+\pm Va,
+\end{equation}
+which follows from \eqref{sq:axes}. We use the element
+$u\in\langle\sigma,\nu,\sigma\rangle$ in the proof of
+\cite[Lemma 4.2.90]{Isaksen}, realized classically. In that proof
+$\sigma a$ is detected by $x$ and $ua$ by $h_2h_5d_0$.
+See also \cite[p.~1]{IX}. We use only these two detections.
+
+Since $p(Tu)=\pm au$ has filtration six, $Tu$ has filtration at
+most six. The only possibilities in $E_N(49,s)$ for $s\le6$ are a
+nonzero $d_2$ source in grade four and $m_{226}$ in grade five.
+Thus $Tu$ is detected by $m_{226}$. Now $h_2m_{226}=m_{269}$
+and the groups in stem $53$ and filtration at most four vanish
+\cite{Charts,Data49}. This product has no incoming differential.
+It is a product of actual classes, so $T\nu u$ has filtration six.
+
+For the two null homotopies defining $u$, add a null homotopy of
+the leftmost $\nu\sigma$ in the string $\nu,\sigma,\nu,\sigma$.
+The adjacent Toda brackets then give $\nu u=\pm u'\sigma$ for
+a compatible $u'\in\langle\nu,\sigma,\nu\rangle$. This identity
+follows by pasting the two defining homotopies along the common
+null homotopy of $\sigma\nu$.
+Since $\Pi_{14}=\mathbb F_2\{\sigma^2,\kappa\}$ and
+$\sigma\kappa=0$ \cite[proof of Lemma 7.145]{IWX}, the nonvanishing
+just proved forces $\nu u=\pm\sigma^3$.
+Consequently $Tq_+\sigma$ has grade-six symbol $m_{269}$.
+The only possible grade-one term of $V$ is $i_*h_4$ and $h_4x=0$,
+so $Va\sigma$ has zero grade-six term. Multiplication of
+\eqref{geom:brpair} by $\sigma$ now shows that $i\delta\sigma$
+has filtration exactly six. This excludes the coset containing zero.
+Adding $i\rho_{15}$ to $V$ changes $eV$ by $a\rho_{15}$ as required.
+\end{proof}
+
+\subsection{A filtration bound for products with \texorpdfstring{$T$}{T}}
+\begin{lemma}\label{geom:T}
+We have $T\Pi_{77}\subseteq F^7\pi_{108}M$.
+\end{lemma}
+\begin{proof}
+Use complete representatives $P'$ and $\widehat\epsilon$ for
+$p'$ in stem $69$, filtration four, and $c_0$ in stem eight,
+filtration three, at weights $73$ and $11$. We use the low rows
+and Ext products of \cite{Charts,Data49}. Since $h_1p'=c_0h_5^2$,
+the difference $\widehat\eta P'-\widehat\epsilon\widehat b$ lies
+in $F^6$ at weight $75$. In stem $70$ the only grade-six candidate
+$h_2Q_3$ has nonzero $h_0$-multiple with no incoming differential
+from stem $71$, filtration at most five. This contradicts the
+vanishing of twice the classical difference. No missing later
+boundary is possible in grade six at this weight. Thus the difference
+lies in $F^7$. Similarly $h_4h_5=0$ puts
+$\widehat a\widehat b$ in $F^5$ for a weight-$32$ lift $\widehat a$.
+The only next candidate $h_0g_3$ has nonzero $h_0$-multiple.
+Both possible low sources in stem $93$ support $d_4$, hence cannot
+hit $h_0^2g_3$ in filtration six. As $2ab=0$ this gives
+$\widehat a\widehat b\in F^6$. Therefore
+\[
+ \widehat a\widehat\eta P'\in F^9.
+\]
+
+Let $H_0=K_{76}=h_0[32]$. The differential is
+$d_2H_0=h_1h_4^2[0]$. As $E_K(31,4)=0$, the complete
+$\partial_1H_0$ differs from the bottom image of
+$\widehat\eta\widehat a$ by filtration at least five. It follows
+that $\partial_1(p'H_0)\in F^9\pi_{100,107}K$, divisible by
+$\tau^2$. Thus $d_3K_{1797}=0$. The other vector $K_{1798}$ in
+$(101,5)$ supports a nonzero $d_3$ with target $K_{1914}$ modulo
+$B_2$. The identity $d_3^2=0$ places $d_3K_{1676}$ in the span
+of $K_{1797}$. Since $h_3p'=0$, the product
+$K_{2155}=h_3K_{1676}$ passes $d_3$.
+
+Every stem-$77$ class has a weight-$80$ lift. Its first three grades
+at length three are contained in the respective spans of
+$h_3^2h_6$, zero and $\tau^2 d_0h_6$. Subtract the projection of a
+length-three lift of $K_{2155}$ to remove the first. The last grade
+can be removed by the projection of $\tau^2 K_{2272}$ from length one.
+The whole restriction thus lifts along $q_K$ at length three. By
+\eqref{sq:triangles} its product with $\widehat T$ vanishes at this
+length. The complete product has degree $(108,112)$ with starting
+filtration four. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{geom:leading}
+The choices in \eqref{geom:ids} can be made with
+\begin{equation}\label{geom:lift}
+ \widehat W\in\pi_{94,99}N,\quad
+ r_1\widehat W=m_{1076},\quad
+ (\widehat e\widehat W)[\tau^{-1}]=b^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $V$ by Lemma~\ref{geom:bracket}. Extend $q_+$ over the Moore
+spectrum by $v_+$. Comparing the bottom restrictions of $Ve$ and
+$Tv_+$ by \eqref{geom:brpair}, the remaining map factors through $p$
+after allowing the term $i\kappa_2\bar\eta$.
+Here $\bar\eta$ also denotes its realization. Composing with $U$
+gives
+\[
+ VX=\pm T(v_+U)\ \pm i\kappa_2\bar\eta U+w b,\qquad w\in\pi_{46}M .
+\]
+The first term is in $F^7$ by Lemma~\ref{geom:T}. In the last term
+the only possible grade-six product is $h_5^2m_{195}=0$.
+The middle term has symbol
+\[
+ i_*(h_1h_6g_2)=i_*(h_1h_4g_3)=m_{1613}\ne0 .
+\]
+Here $\bar\eta$ has filtration one by its restriction to the bottom
+cell and $U$ is detected by $i_*h_6$. The Ext relation follows from
+$h_3g_2=h_5g$ by $\mathrm{Sq}^0$ on Ext
+\cite[Examples 1.18--1.19]{BX}, or directly by the module
+relations of \cite{Data49}. Stem $109$ of the Moore spectrum is
+empty in filtrations at most four, so no differential can hit the
+product. Hence $VX\notin F^7$. Since $V\in F^1$, we have
+$X\notin F^6$. In stem $93$ the only possible classical leading
+symbol through grade five is $h_1g_3$. Therefore $[X]_5=h_1g_3$.
+
+The only candidate in stem $92$ through filtration four is $g_3$,
+eliminated by \eqref{sq:g3}. Thus $Q\in F^5$, so
+$[pW]_5=h_1g_3$ by \eqref{geom:ids}. Below filtration five, stem
+$94$ of $M$ has only the grade-four possibility $m_{1059}$.
+If it occurs subtract $irR$, where $R$ is a complete class of $A=C(a)$
+with symbol $h_1h_4^2h_6[31]$. In \cite{Data210} this is monomial
+$3563$ of level $9000$. The only possible incoming source is the
+grade-two class of stem $126$, which passes $d_2$.
+The top quotient maps the symbol to $h_1h_4^2h_6$ and the Moore
+bottom map carries it to $m_{1059}$, with no incoming differential
+from stem $95$ in grades at most two. Both equations for $W$ are
+preserved since $pi=0$ and $eir=ar=0$. In grade five the only
+remaining symbol is $m_{1076}$, projecting to $h_1g_3$.
+Lifting at weight $99$ gives \eqref{geom:lift}.
+\end{proof}
+
+\clearpage
+\section{The obstruction to a zero square}\label{sec:closeB}
+\begin{proof}[Proof of Theorem~\ref{thb}]
+For the class in \eqref{geom:lift}, set
+$Z=\widehat e\widehat W\in\pi_{124,130}S$. The denominator at
+filtration $s$ in \eqref{eq:complete} is $B_{s-5}$. An incoming
+differential not yet accounted for would have source in stem $125$
+and filtration at most four. All these groups vanish. Thus realization
+is injective on these grades. Grades six through nine have no
+classical survivors and grade ten has just the class of
+$s_{2666}=h_0^2x_{124,8}$ \cite[Fact 7.6 and pp.~46--47]{LWX}.
+
+Suppose $b^2\in F^{11}$. Then $Z\in F^{11}$, so $r_5Z=0$.
+By the last triangle of \eqref{sq:triangles} there is
+$w_5\in\pi_{125,130}D[5]$ with $q_Dw_5=r_5\widehat W$.
+Its leading symbol projects to $m_{1076}$ and passes $d_2$.
+The unique such vector is $D_{3385}$. A length-five lift requires
+it to pass $d_5$, contradicting Proposition~\ref{sq:d5}.
+Consequently $b^2$ has exactly filtration ten.
+
+Finally any other choice is $b+c$ with $c\in F^6\Pi_{62}$ by
+\cite[Lemma 7.10]{LWX}. Since $2c=0$ and the stem is even,
+\[
+ (b+c)^2-b^2=2bc+c^2=c^2\in F^{12}\Pi_{124}.
+\]
+Thus the nonzero grade-ten value is independent of the choice.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{BHS}
+R. Burklund, J. Hahn and A. Senger,
+\emph{On the boundaries of highly connected, almost closed manifolds},
+\arxiv{1910.14116v3}.
+
+\bibitem{BX}
+R. Burklund and Z. Xu,
+\emph{The Adams differentials on the classes $h_j^3$},
+\arxiv{2302.11869v3}.
+
+\bibitem{CDvN}
+C. Carrick, J. M. Davies and S. van Nigtevecht,
+\emph{Descent spectral sequences through synthetic spectra},
+\arxiv{2407.01507v2}.
+
+\bibitem{Chang}
+K. Chang, \emph{A $v_1$-banded vanishing line for the mod 2 Moore spectrum},
+\arxiv{2009.02834v2}.
+
+\bibitem{CH}
+D. Crowley and I. Hambleton, \emph{Finite group actions on Kervaire
+manifolds}, \arxiv{1305.6546v2}.
+
+\bibitem{Isaksen}
+D. C. Isaksen, \emph{Stable stems}, \arxiv{1407.8418v2}.
+
+\bibitem{IWX}
+D. C. Isaksen, G. Wang and Z. Xu,
+\emph{Stable homotopy groups of spheres: from dimension 0 to 90},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{137} (2023), 107--243,
+\recorddoi{10.1007/s10240-023-00139-1}. See also \arxiv{2001.04511v3}.
+
+\bibitem{IX}
+D. C. Isaksen and Z. Xu, \emph{Motivic stable homotopy and the stable
+51 and 52 stems}, \arxiv{1411.3447v1}.
+
+\bibitem{KM}
+N. J. Kuhn and J. B. McCarty,
+\emph{The mod 2 homology of infinite loopspaces}, \arxiv{1109.3694v3}.
+
+\bibitem{Charts}
+W. Lin, \emph{Interactive Adams spectral sequence charts},
+\href{https://waynelin92.github.io/ss/kervaire.html}{Kervaire collection},
+\href{https://github.com/WayneLin92/WayneLin92.github.io/tree/6aa18f44c615d767717024acdc526914db500913/ss/kervaire}{revision \textnormal{6aa18f44c615}}.
+
+\bibitem{LWX}
+W. Lin, G. Wang and Z. Xu, \emph{On the last Kervaire invariant problem},
+\arxiv{2412.10879v2}.
+
+\bibitem{Machine}
+W. Lin, G. Wang and Z. Xu, \emph{Machine proofs for Adams differentials
+and extension problems among CW spectra}, \arxiv{2412.10876v2}.
+
+\bibitem{Data210}
+W. Lin, G. Wang and Z. Xu, \emph{Machine proofs for Adams differentials
+and extension problems among CW spectra}, Zenodo (2024),
+210-spectrum data, \recorddoi{10.5281/zenodo.14475507}.
+
+\bibitem{Data49}
+W. Lin, G. Wang and Z. Xu, \emph{Machine proofs for Adams differentials
+and extension problems among CW spectra}, Zenodo (2025),
+49-spectrum data, \recorddoi{10.5281/zenodo.14875532}.
+
+\bibitem{Minami}
+H. Minami, \emph{A note on the divisibility of the Whitehead square},
+\arxiv{2106.14604v6}.
+
+\bibitem{Pst}
+P. Pstr\k{a}gowski, \emph{Synthetic spectra and the cellular motivic category},
+\arxiv{1803.01804v3}.
+
+\bibitem{WX}
+G. Wang and Z. Xu, \emph{The triviality of the 61-stem in the stable
+homotopy groups of spheres}, \arxiv{1601.02184v4}.
+\end{thebibliography}
+\end{document}
