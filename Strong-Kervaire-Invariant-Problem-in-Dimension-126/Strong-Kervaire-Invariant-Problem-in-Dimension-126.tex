@@ -37,7 +37,7 @@
 \raggedbottom
 \title[The Strong Kervaire Invariant Problem in Dimension 126]{The Strong Kervaire Invariant Problem\\in Dimension 126}
 \author{Zhong Haoyu}
-\date{December 28, 2026 \enspace (version 2)}
+\date{December 28, 2026 \enspace (version 2, revised)}
 \subjclass[2020]{55Q45, 55T15, 55Q40}
 \keywords{Kervaire invariant, Adams spectral sequence, Mahowald invariant, synthetic spectra, Toda brackets}
 \begin{document}
@@ -47,14 +47,14 @@ Lin, Wang and Xu asked whether a class detected by $h_6^2$ can have
 order two and whether one detected by $h_5^2$ can have square zero.
 We give an affirmative answer to the first question and a negative
 answer to the second, using their published Adams computations.
-We keep a nullhomotopy as part of each lift. For the order problem
-this specifies one Moore class and bounds the precision lost in
-lifting it. For the square problem a marked Toda bracket selects
-a representative, and a comparison of two filtrations removes
-all higher corrections at once. The square has Adams filtration
-ten. Its image in the mod two Moore spectrum has filtration eleven.
-We identify these classes as relative obstructions in the
-space-valued Mahowald construction.
+The Mah functor retains the nullhomotopies that specify the lifts.
+For the order problem a Hensel bound controls the precision lost in
+lifting a Moore class. For the square problem a Toda bracket shuffle
+selects a representative. The $\Theta$-stratification of a flag quotient
+records which corrections can affect the leading term.
+The square and its image in the mod two Moore spectrum have Adams
+filtrations ten and eleven, respectively. Both arise as relative
+obstructions in the projective tower.
 \end{abstract}
 \maketitle
 \section{Introduction}\label{intro}
@@ -66,8 +66,8 @@ a class detected by $h_j^2$. The survival of $h_6^2$ established in
 We address \cite[Questions 1.6 and 1.7]{LWX}.
 
 \begin{mainthm}\label{tha}
-There exists $\Theta\in\Pi_{126}$ detected by $h_6^2$ with
-$2\Theta=0$. In particular $\Theta$ has order two.
+There exists $\theta_6\in\Pi_{126}$ detected by $h_6^2$ with
+$2\theta_6=0$. In particular $\theta_6$ has order two.
 \end{mainthm}
 
 \begin{mainthm}\label{thb}
@@ -106,37 +106,32 @@ the first nonzero \emph{unmarked} projection one would also have
 to show $j_{63}b\ne0$ in the whole projective spectrum.
 
 \subsection*{Four tools for controlling the choices}
-A lift in this paper includes the path specifying its projection.
-The space-valued Mahowald functor records such paths. In the
-order problem a single path in an auxiliary pullback gives both the prescribed top cell and
-the error to be killed. In the square problem that path identifies the
-root to be tested. We use three operations on these paths and their components.
-
 \begin{itemize}
+\item \emph{The Mah functor.} A lift includes the path specifying its
+projection. The Mah functor records such paths in the projective tower
+and identifies the relative root to be tested. In the order problem
+the same pullback construction gives the prescribed top cell and
+the obstruction to lifting it from a single path.
 \item \emph{Hensel lifting.} A bound on the realization kernel
 converts a finite lift to a complete one after a controlled loss of
 precision. For the quadratic equation the linear term vanishes.
 A square-zero ideal then reduces all eight length-seven inputs to
 one multiplication, including the four inputs with no complete lift.
-\item \emph{Syn--Bruhat comparison.} We compare the image filtration
-with the target filtration on finite synthetic quotients. Five
+\item \emph{$\Theta$-stratification.} We compare the two flags induced
+by the source and target filtrations on the graded image. Five
 directions at length four suffice to show that every deeper
 correction has zero image in the decisive grade. This replaces
 the determination of an entire space of short boundaries.
-\item \emph{Marked Toda brackets.} Sharing a specified nullhomotopy
-between two brackets forces the value needed in stem $45$.
-It supplies the projection of the same Moore representative
+\item \emph{Toda brackets and the shuffle formula.} Using the same
+nullhomotopy in two adjacent brackets forces the value needed in
+stem $45$. It determines the projection of the Moore representative
 whose composite realizes the square.
 \end{itemize}
 
-Part~I proves Theorem~\ref{tha} in both possible filtration ranges
-of the square. Part~II is independent of that argument.
-The obstruction for Theorem~\ref{thb} is computed on a dual
-three-cell complex. Section~\ref{sec:closeB} compares its lift
-space with the space of nullhomotopies of the square.
-Section~\ref{sec:root} returns to the projective tower.
-The external computations are specified in
-Section~\ref{sec:inputs} and Appendix~\ref{sec:register}.
+Part~I proves Theorem~\ref{tha} in both filtration ranges of the
+square. Independently, Part~II computes an obstruction on a dual
+three-cell complex, compares lift spaces in Section~\ref{sec:closeB}
+and returns to the projective tower in Section~\ref{sec:root}.
 
 \section{Conventions and external inputs}\label{sec:inputs}
 
@@ -167,16 +162,12 @@ through $d_r$. Thus $Z_1=E_2$, $B_1=0$ and $E_{r+1}=Z_r/B_r$.
 We write $[v]_s$ for the class of a filtered element in grade $s$.
 
 \medskip\noindent\textit{External computational inputs.}
-We cite the two releases of the Adams calculations in \cite{Machine}
-as CW49 \cite{Data49} and CW210 \cite{Data210}, using the former
-by default for the short differentials. We use the sphere tables
-of \cite[Section~8]{LWX} in stems $124$ through $127$, including
-the additional differential in \eqref{core:extra-d4}. Other inputs
-are the indicated Ext groups, products and maps, and individual
-cycle and boundary entries of the archived spectral sequences.
-We give the reductions using these entries. The proofs rely on the
-published calculations, without reconstructing the underlying
-resolutions or the full machine proofs.
+For Ext groups, products, maps and differentials we use the releases
+CW49 \cite{Data49} and CW210 \cite{Data210} of \cite{Machine},
+defaulting to CW49 for short differentials. In stems $124$--$127$
+we also use \cite[Section~8]{LWX}, including \eqref{core:extra-d4}.
+Appendix~\ref{sec:register} locates the inputs. We rely on the published
+calculations without reconstructing the resolutions or machine proofs.
 
 A cellular name can allow several choices of attachment
 \cite[Notation~2.4 and Remark~2.6]{Machine}.
@@ -185,22 +176,15 @@ and the maps on cohomology. In Lemma~\ref{sq:attachment} we compare
 the choices needed in Part~II through $d_4$. Both fifth differentials
 in that part are computed for the same attachment.
 
-The symbols $s_i,m_i$ index the sphere and Moore monomials,
-respectively, in \cite{Charts}. Capital letters with subscripts are
-used for auxiliary spectra. A marked point in a chart can encode a sum.
-Local coordinates $[j_1,\ldots,j_t]$ number from zero and indicate
-a sum of basis vectors. All symbol spaces are over $\mathbb F_2$.
-We use level $9000$ only to exclude outgoing differentials and check
-incoming ones separately. An unassigned target (\texttt{NULL}) at level $10000-r$ gives
-survival through $d_{r-1}$ and leaves $d_r$ open
-\cite[Notation 3.5]{Machine}. An equality of targets on a page is
-read modulo the earlier boundaries.
-
-\medskip\noindent\textit{Locating the calculations.}
-Match the ordered monomials in each bidegree before
-using the database tables. Row numbers can differ from chart indices.
-The name $K$ in Appendix~\ref{app:dthree} is local. Throughout Part~II the symbols $K,D$ refer to the
-pair of Section~\ref{sec:duality}. We use the following three differentials.
+In \cite{Charts}, $s_i,m_i$ index sphere and Moore monomials.
+Local coordinates $[j_1,\ldots,j_t]$ denote sums over $\mathbb F_2$
+with indices starting at zero. A chart point can represent a sum.
+Match ordered monomials across releases, since row numbers can differ.
+Level $9000$ excludes only outgoing arrows. A \texttt{NULL} target at
+level $10000-r$ leaves $d_r$ open after survival through $d_{r-1}$
+\cite[Notation 3.5]{Machine}. Targets are read modulo earlier boundaries.
+The $K,D$ below are those of Section~\ref{sec:duality}. Appendix~\ref{app:dthree}
+uses a separate $K$.
 \begin{center}\small
 \begin{tabular}{@{}llccr@{}}
 \toprule
@@ -218,7 +202,7 @@ $D$ & $D_{3385}$ & $(125,5)$ & $(124,10)$ &
 
 \section{Marked lifts and finite precision}\label{sec:lifts}
 
-\subsection{The space-valued Mahowald functor}
+\subsection{The Mah functor}
 For a point $u$ of a pointed space $X$ write
 $\operatorname{Null}_X(u)=\operatorname{Path}_X(u,0)$.
 All fibers and pullbacks are homotopy fibers and pullbacks.
@@ -231,8 +215,8 @@ Fix $\alpha\colon S^k\to (S^0)^\wedge_2$. For positive $n,m$ put
 Here $I$ is a finite lower set of pairs, and $\alpha_I$ is induced
 by the compatible $j_n\alpha$. A morphism to $(J,y)$ consists of
 $J\subseteq I$ and a path $x|_J\simeq y$. Restriction followed by
-concatenation defines a functor to spaces, equivalently the family
-of path spaces over the Grothendieck construction of $I\mapsto X_I$.
+concatenation defines the \emph{Mah functor} $\mathfrak M_\alpha$
+from the Grothendieck construction of $I\mapsto X_I$ to spaces.
 We also use this definition for the classical tower
 $X_n=\operatorname{Map}(S^k,T_n)$ and for single triangles.
 
@@ -433,7 +417,8 @@ This gives $J_{m,d}^2=0$ even for classes with no complete lift.
 The cross term is $2zv=0$.
 \end{proof}
 
-\subsection{Syn--Bruhat comparison}
+\subsection{\texorpdfstring{$\Theta$}{Theta}-stratification for two flags}
+\label{sec:theta}
 For a homomorphism $f$ between finite filtered groups with elementary
 abelian grades, write
 \begin{equation}\label{eq:position}
@@ -441,11 +426,29 @@ abelian grades, write
  e_{s,t}(f)=\dim_{\mathbb F_2}
  \frac{R_{s,t}(f)}{R_{s+1,t}(f)+R_{s,t+1}(f)} .
 \end{equation}
-The two flags on the image are the source image flag and the induced
-target flag. We use \emph{Syn--Bruhat} for computing their relative
-position via synthetic quotients. The intersection quotient is the
-usual extension block \cite[\S2]{LWX}, \cite[(3.3)--(3.4)]{Machine}.
-Its row sum is $\log_2|f(F^s)/f(F^{s+1})|$, by filtering this last
+This is the extension block of \cite[\S2]{LWX} and
+\cite[(3.3)--(3.4)]{Machine}. To see its geometric meaning, filter
+$A=\operatorname{im} f$ by $A^t=A\cap F^t$ and put
+\[
+ V_t=A^t/A^{t+1},\qquad V=\bigoplus_t V_t,\qquad
+ U^s=\bigoplus_t R_{s,t}/R_{s,t+1}\ \subseteq V .
+\]
+Thus $U^\bullet$ and $V^{\ge t}=\bigoplus_{j\ge t}V_j$ are two
+flags on one vector space even if $A$ has higher torsion.
+The weight-$t$ part of $U^s/U^{s+1}$ has dimension $e_{s,t}(f)$.
+
+Give $V_t$ weight $t$ and let $Y$ parametrize flags of the type of
+$U^\bullet$. For a flag $L^\bullet$ the limit at zero has weight-$t$
+part $(L^s\cap V^{\ge t})/(L^s\cap V^{\ge t+1})$ at step $s$, by
+taking lowest weight terms of an adapted basis. Fixed flags with
+given multiplicities form a product of flag varieties in the $V_t$,
+hence a connected component. The attracting loci give a
+$\Theta$-stratification of $[Y/\mathbb G_m]$ for
+$\Theta=[\mathbb A^1/\mathbb G_m]$ \cite[Example 5.3.8]{HL}.
+Thus \eqref{eq:position} indexes the stratum of $U^\bullet$
+without splitting the original groups.
+
+The sum of row $s$ is $\log_2|f(F^s)/f(F^{s+1})|$, by filtering this last
 quotient by the target. In particular a zero row allows every class
 in grade $s$ to be corrected into the kernel. For $f=2$ on $\Pi_{126}$
 the row $s=2$ is zero exactly when Theorem~\ref{tha} holds, since
@@ -462,16 +465,20 @@ by adding $\tau$ times a lift of $u$. Lemma~\ref{sq:q4}
 proves this surjectivity with $r=5$. The test has to include the
 finite classes which do not extend.
 
-\subsection{Marked Toda brackets}
+\subsection{Toda brackets and the shuffle formula}\label{sec:shuffle}
 For composable $a,b,c$, keep nullhomotopies $H$ of $bc$ and $J$
-of $ab$. The loop obtained by comparing $aH$ and $Jc$ gives a
-specified value $[aH-Jc]$ in $\langle a,b,c\rangle$ up to the
-suspension sign. We call the bracket with these choices marked.
-For two adjacent triples the shared nullhomotopy must be the same
-before the loops can be pasted. In Section~\ref{sec:leading} this
-condition resolves a choice between two cosets. In
-Section~\ref{sec:closeB} it identifies a boundary with the
-first nonzero obstruction to continuing a nullhomotopy.
+of $ab$. Fixing the corresponding lift or extension gives a
+\emph{restricted Toda bracket} \cite[Definition 3.7]{CF}.
+Fixing both gives a representative $[aH-Jc]\in\langle a,b,c\rangle$
+up to the suspension sign. The shuffle formula
+\cite[Theorem 2.34(5)]{IWX} reads
+\[
+ a\langle b,c,d\rangle=\pm\langle a,b,c\rangle d .
+\]
+To realize it on representatives, use the same nullhomotopy of $bc$
+in both brackets. Section~\ref{sec:leading} uses this choice to
+distinguish two cosets. Section~\ref{sec:closeB} computes a restricted
+bracket by fixing the extension and varying the other nullhomotopy.
 
 \parttitle{I}{Lifting the marked order-two class}
 
@@ -2127,13 +2134,14 @@ $h_6x_{61,9}=h_1x_{123,9}+h_0^2x_{124,8}$ maps to
 $[5,7]\in B_2$ by $d_2s_{2588}$.
 \end{proof}
 
-\section{The dual differential by Syn--Bruhat reduction}\label{sec:trans}
+\section{The dual differential and \texorpdfstring{$\Theta$}{Theta}-stratification}\label{sec:trans}
 
 The calculation needs two positions in the boundary filtration of
 $E_D(124,10)$. Proposition~\ref{sq:low-prop} puts $h_6y$ in $B_4$.
 We separate the bottom class $j_{D*}s_{2666}$ from $B_4$ by lifting
 the four successive quotients of the Moore projection. The same argument
-bounds the effect of corrections in $F^6\pi_{94}M$.
+bounds the effect of corrections in $F^6\pi_{94}M$. This isolates
+the $(5,10)$ block of Section~\ref{sec:theta} for the map $e$.
 
 \begin{proposition}\label{sq:d5}
 The class $v=D_{3385}$ in $(125,5)$ survives to $E_5$ and
@@ -2311,15 +2319,15 @@ difference as $at$ and add $it$ to $W$. This changes $eW$ by $at$
 and leaves the prescribed projection unchanged.
 \end{proof}
 
-\section{Marked Toda brackets and the leading Moore symbol}
+\section{The Toda bracket shuffle and the leading Moore symbol}
 \label{sec:leading}
 
 \subsection{Fixing the extension in stem 45}
 Set $q_+=\sigma^2+\kappa\in\Pi_{14}$. Keep the extension
 $e$ of $a$ across $2$ fixed by the original $T$ and its pairing.
-For a coextension $V$ over $q_+$ the marked Toda value is
-$\delta=eV\in\langle a,2,q_+\rangle$. We need this $V$ again
-to test $X=eU$.
+Varying the coextension $V$ over $q_+$ gives the restricted Toda
+bracket with extension $e$ fixed. Write $\delta=eV$ for a
+representative. We need the same $V$ again to test $X=eU$.
 
 \begin{lemma}\label{geom:bracket}
 For $\kappa_2\in\Pi_{44}$ detected by $g_2$,
@@ -2347,7 +2355,8 @@ grade five. Thus $Tu$ has symbol $m_{226}$.
 The product $h_2m_{226}=m_{269}$ cannot be hit since
 $E_N(53,s)=0$ for $s\le4$. Hence $T\nu u$ has filtration six.
 
-Retain the two defining nullhomotopies for $u$. In the string
+Apply the shuffle formula of Section~\ref{sec:shuffle} while retaining
+the two defining nullhomotopies for $u$. In the string
 $\nu,\sigma,\nu,\sigma$ choose also a nullhomotopy of the first
 $\nu\sigma$. Pasting along the \emph{same} middle nullhomotopy
 of $\sigma\nu$ gives
@@ -2421,7 +2430,7 @@ The choices in \eqref{geom:ids} can be made with
 \end{equation}
 \end{proposition}
 \begin{proof}
-Use the marked $V$ of Lemma~\ref{geom:bracket} and an extension
+Use the coextension $V$ chosen in Lemma~\ref{geom:bracket} and an extension
 $v_+$ of $q_+$ across $2$. By \eqref{geom:brpair} and
 $\bar\eta i=\eta$, the difference of $Ve$ and $\pm Tv_+$
 on the bottom cell is the restriction of $\pm i\kappa_2\bar\eta$.
@@ -2510,7 +2519,7 @@ choice differs by $c\in F^6\Pi_{62}$ with $2c=0$
 $c^2\in F^{12}$.
 \end{proof}
 
-\subsection{What the two flags determine}
+\subsection{The multiplicities of the \texorpdfstring{$\Theta$}{Theta}-stratum}
 In fact for every $z\in\pi_{94,99}N[5]$ with $r_1z=\mu m_{1076}$
 we have
 \[
@@ -2526,13 +2535,15 @@ lie in $F^{11}$ by the lemma and $c^2\in F^{12}$, respectively.
 The square map on $\Pi_{62}$ is additive since this even stem
 has exponent two.
 
-\subsection{The value of the marked bracket}
+\subsection{The restricted Toda bracket of the square}
 Put $x=r_7\widehat b$, let $x_6$ be its restriction, and let
 $\partial\colon R_6\to\Sigma^{1,-6}R_1$ be the boundary in
 \eqref{eq:tower} for $(6,1)$. Regard $x,x_6$ as multiplication
 maps of $R_7$-modules with shifts understood. Choose a nullhomotopy
 $H$ of $x_6 x$. Use the lift $x$ to give the nullhomotopy $J$ of
-$\partial x_6$. Then
+$\partial x_6$. This fixes the extension in
+$\langle\partial,x_6,x\rangle$. As $H$ varies, the representatives
+of the restricted bracket have the common residue
 \begin{equation}\label{eq:toda-ob}
  [\partial H-Jx]=[y]\quad\text{in}\quad
  \pi_{124,134}R_1/\partial_*\pi_{125,128}R_6 .
@@ -2627,18 +2638,14 @@ Longer solutions would restrict to the first empty length.
 The complete solution spaces are empty, so equality of images
 in the definition of $\beta$ is exactly emptiness.
 
-Finally, the projective tower used in $\mathfrak M_b$ has source
-weight $62$. Its two bottom fiber sequences are short exact in mod
-two homology and hence remain fiber sequences under $\nu_H$
-\cite[Proposition 3.17]{LWX}. Applying $\nu_H$ to the paths of
-Lemma~\ref{lem:tate} gives the indicated marked lifts at each
-finite length. After shifting the bottom cell by $(62,62)$ the
-weight is $124$. At that weight the two classes are
-$\tau^4\widehat b^{\,2}$ and $\tau^4 i\widehat b^{\,2}$,
-by naturality and injectivity of sphere realization in weight $124$.
-Their first detections are therefore at lengths $11$ and $12$,
-respectively, by the classical filtrations just proved and
-\eqref{eq:finite}. For the fixed Tate marking the first nonzero values thus occur as follows.
+The Mah functor $\mathfrak M_b$ uses source weight $62$.
+The two bottom fiber sequences remain exact under $\nu_H$ by
+mod two homology exactness \cite[Proposition 3.17]{LWX}.
+Apply $\nu_H$ to the paths in Lemma~\ref{lem:tate} and shift by
+$(62,62)$. At weight $124$ the lifts are $\tau^4\widehat b^{\,2}$
+and $\tau^4 i\widehat b^{\,2}$ by naturality and injectivity of
+sphere realization. Formula~\eqref{eq:finite} gives the first
+detections for the Tate marking.
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -2649,10 +2656,8 @@ $T_{61}$ & $i b^2$ & $11$ & $8$ & $12$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Passing to the Moore fiber kills the first symbol and costs one
-layer. Changing the weight costs four in each row. Neither operation
-decides whether a different nullhomotopy on $T_{62}$ could
-extend to $T_{63}$.
+The Moore fiber costs one layer and the weight shift costs four.
+Whether another nullhomotopy on $T_{62}$ extends to $T_{63}$ remains open.
 \clearpage
 
 \appendix
@@ -2954,9 +2959,18 @@ C. Carrick, J. M. Davies and S. van Nigtevecht,
 K. Chang, \emph{A $v_1$-banded vanishing line for the mod 2 Moore spectrum},
 \arxiv{2009.02834v2}.
 
+\bibitem{CF}
+J. D. Christensen and M. Frankland,
+\emph{Higher Toda brackets and the Adams spectral sequence in
+triangulated categories}, \arxiv{1510.09216v3}.
+
 \bibitem{CH}
 D. Crowley and I. Hambleton, \emph{Finite group actions on Kervaire
 manifolds}, \arxiv{1305.6546v2}.
+
+\bibitem{HL}
+D. Halpern-Leistner, \emph{On the structure of instability in moduli theory},
+\arxiv{1411.0627}.
 
 \bibitem{Isaksen}
 D. C. Isaksen, \emph{Stable stems}, \arxiv{1407.8418v2}.

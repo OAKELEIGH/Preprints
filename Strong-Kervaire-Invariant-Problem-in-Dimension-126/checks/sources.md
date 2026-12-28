@@ -4,6 +4,10 @@ Use the numbering of the English paper and the zero-based coordinates of its app
 
 ## Section 3. Marked lifts and finite precision
 
+The Mah functor retains paths to a chosen target. For Θ-stratification, §3.4 constructs the two flags on the graded image. Their block multiplicities label the components of the fixed locus in the flag variety. The attracting loci on the quotient stack use [Halpern-Leistner, Example 5.3.8](https://arxiv.org/pdf/1411.0627#page=126). The lifting argument in Lemma 15.2 computes the required information about the original filtered groups.
+
+For a fixed extension or lift we use the term *restricted Toda bracket* in the sense of [Christensen and Frankland, Definition 3.7](https://arxiv.org/pdf/1510.09216v3#page=11). The shuffle formula is [Isaksen, Wang and Xu, Theorem 2.34(5)](https://arxiv.org/pdf/2001.04511v3#page=29). Section 17 implements this equality on representatives by keeping the same middle nullhomotopy. In §18.3 the chosen extension stays fixed while the other nullhomotopy varies.
+
 The first possible projective stage uses [Miller, §§1 and 3](https://math.mit.edu/~hrm/papers/miller-jones-kahn-priddy.pdf). The normalization of the Tate diagonal uses [Nikolaus and Scholze, Theorem III.1.7](https://arxiv.org/pdf/1707.01799#page=70). The finite quotient multiplications use [van Nigtevecht, Theorem 3.24 and Notation 4.29](https://svann.science/files/publications/intro-fil-syn.pdf#page=65). Lemma 3.3 keeps the same homotopy on both faces. Lemma 3.4 bounds the loss of precision for linear lifts and removes the quadratic ambiguity on the stated kernel.
 
 The input for the filtration quotients is [LWX, Theorem 3.8 and Propositions 3.11–3.12](https://arxiv.org/pdf/2412.10879v2). The image of realization is given by [Burklund, Hahn and Senger, Corollary 9.21](https://arxiv.org/pdf/1910.14116v3). The induction in Lemma 3.2 produces the complete torsion lifts used for corrections.
