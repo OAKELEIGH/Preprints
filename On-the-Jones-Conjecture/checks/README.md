@@ -27,7 +27,7 @@ The residue sizes sum to 64 and 128. The EIII line and EVI adjoint orbit attain 
 
 ## EVIII · Table 3
 
-[Weyl alternants](./check_alternant.py) and [fixed point localization](./check_eviii_newton.py) compute the EVIII rows independently. The latter uses 135 fixed points and two rational evaluations. A supplementary calculation over $(\mathbb{Z}/128)[t]/(t^8+t^4+t^3+t+1)$ verifies each denominator inverse by multiplication. The supplementary residues count each residue weight once. Multiply by the actual orbit multiplicities before interpreting them as integrated Newton numbers.
+[Weyl alternants](./check_alternant.py) and [fixed point localization](./check_eviii_newton.py) compute the EVIII rows independently. The latter uses 135 fixed points and two rational evaluations. A supplementary calculation over $(\text{ℤ}/128)[t]/(t^8+t^4+t^3+t+1)$ verifies each denominator inverse by multiplication. The supplementary residues count each residue weight once. Multiply by the actual orbit multiplicities before interpreting them as integrated Newton numbers.
 
 | Actual orbit size | Residue orbit size | Integrated Newton number divided by $n_{\mathrm{EVIII}}$ |
 | ---: | ---: | ---: |
