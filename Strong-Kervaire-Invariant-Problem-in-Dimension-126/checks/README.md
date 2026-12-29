@@ -1,4 +1,6 @@
-# Finite calculations for *The Strong Kervaire Invariant Problem in Dimension 126*
+# Stems 62 and 126 · Finite checks
+
+[Paper overview](../README.md) · [Open PDF](../Strong-Kervaire-Invariant-Problem-in-Dimension-126.pdf)
 
 The [section guide](sources.md) identifies the external calculations and their roles in the proofs.
 
