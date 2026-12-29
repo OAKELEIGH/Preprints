@@ -10,7 +10,7 @@ Version 2 extends the EVIII study to the Rosenfeld planes EIII and EVI. For each
 
 ## Three sharp bounds
 
-**Theorem 1.2** computes the image of the top Chern character pairing on all three planes. For $m=16,32,64$ the image is $2^{-7m/8}\mathbb Z_{(2)}$. The exponents come from integrated Newton numbers of minimal 2-adic valuation. The threshold is the exponent required to lift the Kervaire image through the comparison of cofibres in diagram (3.1), using [Minami’s Hurewicz calculation](https://doi.org/10.4064/fm-155-3-251-269).
+**Theorem 1.2** computes the image of the top Chern character pairing on all three planes. For $m=16,32,64$ the image is $2^{-7m/8}\mathbb{Z}_{(2)}$. The exponents come from integrated Newton numbers of minimal 2-adic valuation. The threshold is the exponent required to lift the Kervaire image through the comparison of cofibres in diagram (3.1), using [Minami’s Hurewicz calculation](https://doi.org/10.4064/fm-155-3-251-269).
 
 | Plane | Group | Stem | Minimal Newton valuation | Denominator exponent | Threshold | Lift in $J$-homology |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
