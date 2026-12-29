@@ -19,7 +19,7 @@ Part I treats both possible filtration ranges and can be read independently of P
 
 ## How Moore duality enters both arguments
 
-For the order problem, §4.2 starts with $y^2$ in the extended square after collapsing $x^2$. The operation $\mathrm{Sq}_*^1$ requires $Q^{64}y$ in the top class. Its $\mathrm{Sq}_*^2$ forces the addition of $Q^{65}x$. Lemma 4.1 uses Moore duality to realize the two homology classes as a single spherical class. Restoring $x^2$ gives the attaching map $\eta$ used in Proposition 4.3.
+For the order problem, §4.2 starts with $y^2$ in the extended square after collapsing $x^2$. The operation $`\mathrm{Sq}_*^1`$ requires $Q^{64}y$ in the top class. Its $`\mathrm{Sq}_*^2`$ forces the addition of $Q^{65}x$. Lemma 4.1 uses Moore duality to realize the two homology classes as a single spherical class. Restoring $x^2$ gives the attaching map $\eta$ used in Proposition 4.3.
 
 In §§6 and 11 the same two tests on a Moore class $W$ give a filtration bound for $\tau^2 W$. The tests use the top projection $pW$ and the extension $\bar\eta W$. Section 8 applies the extension once to the sum of the corrections. Section 11 divides in the complete Moore group before passing to the sphere.
 
