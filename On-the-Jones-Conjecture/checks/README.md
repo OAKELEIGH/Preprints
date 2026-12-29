@@ -1,4 +1,6 @@
-# Reproducing the calculations for On the Jones Conjecture
+# The three Rosenfeld planes · Reproducing the calculations
+
+[Paper overview](../README.md) · [Open PDF](../On-the-Jones-Conjecture.pdf)
 
 Run the following commands from this directory with Python 3.10 or later. Keep assertions enabled. All calculations use exact arithmetic and the standard library. No downloaded tables or network access are needed.
 
