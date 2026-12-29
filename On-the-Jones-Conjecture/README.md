@@ -2,7 +2,7 @@
 
 **Zhong Haoyu** · Preprint · Version 2 · 29 December 2026 · 18 pages
 
-[Read the paper](./On-the-Jones-Conjecture.pdf) · [LaTeX source](./On-the-Jones-Conjecture.tex) · [Reproduce the calculations](./checks/README.md) · [Version 1](https://github.com/infinity-topos/Preprint/tree/c140183c9ac71c8904c90c09584522269434bc91/On-the-Jones-Conjecture)
+[Read the PDF ↗](./On-the-Jones-Conjecture.pdf) · [LaTeX source](./On-the-Jones-Conjecture.tex) · [Reproduce the calculations](./checks/README.md) · [Version 1](https://github.com/infinity-topos/Preprint/tree/c140183c9ac71c8904c90c09584522269434bc91/On-the-Jones-Conjecture)
 
 John Jones asked whether six homogeneous spaces of dimensions $4,8,16,32,64,128$ explain the occurrence of framed manifolds of Kervaire invariant one two dimensions lower. The title refers to the question in his [October 2010 lecture](https://people.math.rochester.edu/faculty/doug/otherpapers/jones3.pdf). His [June 2010 lecture](https://people.math.rochester.edu/faculty/doug/otherpapers/Jones-KerInv.pdf) describes Bökstedt’s use of a top attaching map and its dual.
 
