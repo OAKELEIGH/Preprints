@@ -1,11 +1,11 @@
-% Self-contained source. Compile with Tectonic or run pdfLaTeX twice.
+% Self-contained source. Compile with Tectonic or run pdfLaTeX until references stabilize.
 \documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[textwidth=154mm,textheight=232mm,centering,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,needspace}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
-\hypersetup{pdftitle={Euler quotients and the Birch and Swinnerton-Dyer leading term in arbitrary rank},pdfauthor={Zhong Haoyu}}
+\hypersetup{pdftitle={The BiSyn motivic sphere and the Birch and Swinnerton-Dyer leading term in arbitrary rank},pdfauthor={Zhong Haoyu}}
 \raggedbottom
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{2em}
@@ -60,50 +60,71 @@
 \DeclareMathOperator{\Fr}{Fr}
 \DeclareMathOperator{\Div}{Div}
 \DeclareMathOperator{\sgn}{sgn}
-\title[Euler quotients and the BSD leading term]{Euler quotients and the Birch and Swinnerton-Dyer\\ leading term in arbitrary rank}
+\title[The motivic sphere and the BSD leading term]{The BiSyn motivic sphere and the\\ Birch and Swinnerton-Dyer leading term\\ in arbitrary rank}
 \author{Zhong Haoyu}
 \date{December 30, 2026}
 \subjclass[2020]{11G40, 11G50, 11G18, 14C15, 11F67}
-\keywords{Birch and Swinnerton-Dyer conjecture, quadratic twists, Euler quotients, 1-motives, arithmetic Stokes formula, regulators}
+\keywords{Motivic sphere, relative motives, 1-motives, arithmetic Stokes formula, Selmer groups, Birch and Swinnerton-Dyer conjecture, Euler quotients}
 
 \begin{document}
 \begin{abstract}
-For an elliptic curve over the rationals of given Mordell--Weil rank
-\(r\), we study a quotient \(U\) of products of elliptic \(L\)-functions
-whose denominator vanishes to order exactly \(r\). We give a formulation
-of the rank and leading-term assertions as one prescribed nonzero limit.
-We recover the entire principal part and constant term from absolutely
-convergent data. A reflection polynomial measures lower-order vanishing.
-On the arithmetic side we construct the point extension from sections of
-a double cover and compute a period determinant of a three-weight
-\(1\)-motive. A Stokes pairing on a punctured moduli space identifies
-the integral lattice of possible residues, including its real-component
-factor. We exhibit the maps from a motivic sphere to finite Selmer
-conditions and an oriented six-point realization on the curve 389a1.
-We compare these constructions in ranks two, three and four.
-The remaining equality between the analytic and arithmetic quantities
-is stated explicitly. We give no independent proof of that equality or
-of finiteness of the Tate--Shafarevich group.
+We construct a relative motive from a marked elliptic curve over
+\(\Q\) and compare the realizations of the resulting point extension.
+Our starting object is an affine model of the motivic sphere
+\(S^{2,1}\) with two ordered boundary divisors. Their logarithmic
+self-product recovers two filtration indices. For each independent
+point we give a map from a common double cover to this sphere.
+The pullbacks give integral columns in a relative Betti lattice
+and finite Kummer classes. Pairing the point extension with its
+dual gives a three-weight \(1\)-motive whose real period determinant
+is a scaled regulator times a connected period. We recover the
+same determinant by an arithmetic Stokes formula and describe the
+finite Selmer quotient under the comparison of synthetic arithmetic
+cohomology. On 389a1 a six-point modulus specifies the orientation
+and the incidence of two split characters. Finally we compare
+two mixed motives of equal ranks. Cancelling their Tate factors
+reduces the rank and prescribed leading coefficient to the evaluation
+of one Euler quotient. We recover its polar and constant coefficients
+from absolutely convergent data and specify the global comparison
+still needed to identify them arithmetically.
 \end{abstract}
 \maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
 
-\section{The reduction and its scope}\label{sec:intro}
-Write \(L(C,s)\) for the Hasse--Weil function of \(C/\Q\), with all
-finite Euler factors and centre \(s=1\). Let \(E/\Q\) have algebraic
-rank \(r\). Choose quadratic twists \(Z,T\) of \(E\) such that
-\begin{equation}\label{eq:aux}
- L(Z,1)\ne0,\qquad L(T,1)=0,\qquad L'(T,1)\ne0.
-\end{equation}
-Consider the two products and their quotient
-\begin{equation}\label{eq:U}
- A_+=E\times Z^r,\qquad A_-=Z\times T^r,\qquad
- U_{E,r}(s)=\frac{L(E,s)}{L(Z,s)}
-             \left(\frac{L(Z,s)}{L(T,s)}\right)^r .
-\end{equation}
-They have the same dimension and the same rational rank, and become
-isomorphic over \(\overline\Q\). The geometric isomorphism alone does
-not identify their Euler factors over \(\Q\).
+\section{The point extension and the leading coefficient}\label{sec:intro}
 
+Let \(E/\Q\) be an elliptic curve with origin \(O\), and let
+\(r=\rk E(\Q)\). A degree-zero divisor supported on rational points
+gives both a path with boundary on \(E(\C)\) and a division problem
+over \(\overline\Q\). The two constructions measure the same
+extension. Our question is how much of this extension must be
+retained in order to formulate the leading-term comparison integrally.
+
+Start with independent points \(P_i\) modulo torsion and put
+\(S_E=\{O,P_1,\ldots,P_r\}\). In homological notation the first
+object is the Deligne \(1\)-motive
+\[
+ N(S_E)=[\,\Z[S_E]^0\xrightarrow{\AJ}E\,],\qquad
+             [P_i]-[O]\longmapsto P_i .
+\]
+We construct it from the two branches of a pointed motivic sphere.
+An ordered pair of boundary multiplicities \((j,f)\) on the sphere has
+absolute line class \((f-j)u\). A separate pullback for each \(P_i\)
+takes \(u\) to its point class. A single surface realizes all of
+these pullbacks simultaneously and its relative motive gives
+the paths. The diagonal omitted from the sphere's compactification
+pulls back to two graphs on \(E^2\). Keeping the graph of negation
+recovers the Poincar\'e line for the dual height rows. Squaring
+integral frames of the Poincar\'e biextension then produces a
+three-weight motive \(\fM_E(a,q)\) on the intrinsic free point
+lattice, with two explicit positive integer multipliers \(a,q\).
+This construction allows us to change a basis while retaining the
+extension.
+
+\subsection{The comparison for a single motive}
+Write \(L(C,s)\) for the Hasse--Weil function of an elliptic
+curve \(C/\Q\), including all finite Euler factors, with centre \(1\).
 Fix a global minimal differential \(\omega_C\). Our real period, height
 and regulator conventions are
 \begin{align*}
@@ -125,372 +146,517 @@ finite, put
 These conventions give the coefficient of \((s-1)^r\), including the
 factor \(1/r!\) on the derivative side \cite{Tate,Miller}.
 
-\begin{theorem}[One prescribed limit]\label{thm:reduction}
-For every elliptic curve over \(\Q\), twists satisfying
-\eqref{eq:aux} exist. For \(r=\rk E(\Q)\ge0\) and any prescribed
-\(B\in\R^\times\), set
+Let \(\nu_C=\#\pi_0 C(\R)\). We use geometric Frobenius on
+homological realizations and denote their variable by \(z\).
+For a Laurent series the notation \([z^j]\) includes the factorial
+in Taylor's formula.
+
+\begin{theorem}[Real and Euler realizations]\label{thm:single}
+For every \(E/\Q\) and the multipliers of
+Section~\ref{sec:motive}, the motive \(\fM_E(a,q)\) of
+\eqref{eq:mix} has graded pieces
 \[
- K_r=L(Z,1)^{1-r}L'(T,1)^r .
+ L_E^{\rm MW}\otimes\Q,\qquad H_1(E),\qquad
+ \Hom(L_{E^\vee}^{\rm MW},\Q(1))
 \]
-Then
-\begin{equation}\label{eq:main}
- \boxed{\ \lim_{s\to1}U_{E,r}(s)=\frac{\Omega_E R_E B}{K_r}\ }
- \quad\Longleftrightarrow\quad
- \begin{cases}
- \ord_{s=1}L(E,s)=r,\\[2pt]
- L^{(r)}(E,1)/r!=\Omega_E R_E B .
- \end{cases}
+in weights \(0,-1,-2\), respectively. For the full point lattice,
+its positive real period lattice and its finite Euler factors give
+\begin{align}
+ C_E&:=\covol \fP_E(a,q)=
+           (2aq)^r\,\frac{\Omega_E}{\nu_E}R_E,\label{eq:singleperiod}\\
+ L(\fM_E(a,q),z)&=\zeta(z)^r\zeta(1+z)^r L(E,1+z).
+                                                    \label{eq:singleL}
+\end{align}
+For any prescribed \(B\in\R^\times\), the single equality
+\begin{equation}\label{eq:singlelimit}
+  \boxed{\quad
+  \lim_{z\to0}\frac{(-2)^r(2aq)^r}{\nu_E C_E}
+                       L(\fM_E(a,q),z)=B
+  \quad}
 \end{equation}
-The limit is taken in the meromorphic continuation. If
-\(\Sha(E/\Q)\) is finite, taking \(B=B_E\) gives exactly the rank
-and leading-term assertions of BSD. No auxiliary leading-term
-conjecture is required in \eqref{eq:main}.
+is equivalent to
+\(\ord_{s=1} L(E,s)=r\) and
+\(L^{(r)}(E,1)/r!=\Omega_E R_E B\).
 \end{theorem}
 
-\begin{proof}
-For a weight-two newform of trivial character the theorem of
-Bump, Friedberg and Hoffstein \cite[Introduction]{BFH} supplies a
-negative fundamental discriminant split at the primes of the level
-and at any further prescribed finite set of primes. The twist has
-nonzero central value if the original sign is negative, and nonzero
-central derivative with sign negative if the original sign is positive.
-Apply this first to \(E\) and then to the resulting twist, including
-2 and all primes of its conductor in the second splitting set.
-Modularity \cite{BCDT} applies at both steps. The signs alternate,
-and both curves are quadratic twists of \(E\). The two discriminants
-can be taken odd, relatively prime to each other and to the original
-conductor. Their product represents the second twist of \(E\).
-The rank-zero and rank-one theorems of Gross--Zagier and Kolyvagin
-give the stated rational ranks of the products
-\cite[Theorem 4.4]{Miller}.
-
-Write \(z=s-1\). The function
-\[
- D_r(z)=L(Z,1+z)^{1-r}\bigl(L(T,1+z)/z\bigr)^r
-\]
-is a holomorphic unit at zero with \(D_r(0)=K_r\). Hence
-\(U_{E,r}(1+z)=z^{-r}L(E,1+z)/D_r(z)\). A finite nonzero limit
-forces exactly \(r\) zeros counted with multiplicity. Evaluating
-the first surviving coefficient proves both directions, including
-\(r=0\).
-\end{proof}
-
-Equivalently, the arithmetic value to identify is
-\begin{equation}\label{eq:sha}
- \lim_{s\to1}\frac{K_r t_E^2}{\Omega_E R_E c_E}\,U_{E,r}(s)
-       =\#\Sha(E/\Q).
-\end{equation}
-Thus the rank, a saturated point lattice, the local data and a means
-of identifying the actual order of \(\Sha\) enter the problem.
-An accurate real approximation to the left side alone does not
-establish this identity. With the analytic rank already known, only
-the constant coefficient remains to be identified.
-
-\subsection{Relation to earlier work}
-The repeated-twist quotient in \eqref{eq:U}, after cancellation of
-a common factor for \(r\ge1\), occurs in the proof of the arbitrary-rank
-leading coefficient in the OpenAI preprint \cite[Theorem 1.8 and the
-subsequent proof]{OA}. That paper states a substantially stronger
-arithmetic evaluation of elliptic quotients. We use the elementary
-reduction as a starting point and make its dependence on analytic
-normalizations explicit. Section~\ref{sec:comparison} separates the
-effect of importing that preprint's comparison from the deductions
-here. Scholl's description of mixed critical periods \cite{Scholl}
-and Bloch's construction with extensions by tori \cite{Bloch}
-provide the arithmetic background.
-
-There are two questions one can ask of \(U\) before knowing the rank
-equality. Which Laurent coefficients obstruct regularity? Which
-lattice should measure the first nonzero term? We give independent
-constructions of these two objects. In particular, we will keep the
-distinction between a finite relative period and a limit of such
-periods. Our coefficient convention is that
-\([z^j]f\) is a Taylor or Laurent coefficient, with its factorial
-already incorporated.
-
-The arithmetic and analytic arguments can be read separately.
-Sections~\ref{sec:lists}--\ref{sec:scale} fix the auxiliary
-normalizations. Sections~\ref{sec:sphere}--\ref{sec:six} recover
-the point columns and exhibit a family of pairwise nonisogenous
-\(1\)-motives with identical finite Euler factors.
-Sections~\ref{sec:motive}--\ref{sec:stokes} compute the integral
-period and residue lattices. Theorems~\ref{thm:reflection}
-and~\ref{thm:samples} give two analytic procedures.
-Corollary~\ref{cor:period} brings the two constructions together.
+We prove the theorem in Section~\ref{sec:motive}. The period lattice
+uses the fixed part of the Betti realization and the quotient by
+\(F^0\) on the de Rham side. Its determinant measures criticality
+over \(\R\). Whether the meromorphic germ in
+\eqref{eq:singlelimit} is a unit is already the rank question.
+When \(\Sha(E/\Q)\) is finite, \(B=B_E\) gives the BSD target.
+Finiteness and the evaluation in \eqref{eq:singlelimit} are separate
+arithmetic assertions.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[font=\small,>=Stealth,
- obj/.style={align=center,inner sep=3pt},arr/.style={->,line width=.5pt}]
-\node[obj] (a) at (0,0) {twists of \(E\)\\\(h^1(A_\pm)\)};
-\node[obj] (b) at (4.7,0) {local Euler factors\\\(U(1+z)\)};
-\node[obj] (c) at (10,0) {Laurent coefficients\\\([z^j]U,\ -r\le j\le0\)};
-\node[obj] (d) at (0,-2.05) {sections and paths\\\(\fM_{A_\pm}\)};
-\node[obj] (e) at (4.7,-2.05) {period determinants\\\(\Omega_\pm R_\pm\)};
-\node[obj] (f) at (10,-2.05) {prescribed coefficients\\\(0,\ldots,0,\beta\)};
-\draw[arr] (a)--(b);\draw[arr] (b)--(c);
-\draw[arr] (d)--(e);\draw[arr] (e)--node[above,font=\scriptsize]{calibration}(f);
-\draw[<->,dashed] (c)--node[right,font=\scriptsize]{comparison}(f);
+\begin{tikzpicture}[>=Stealth,font=\small,align=center]
+\node (s) at (0,0) {\((J,o_J,D_q,D_\tau)\)};
+\node (x) at (4.55,0) {\((\mathcal X,E^\circ)\)};
+\node (n) at (8.5,0) {\(N(S_E)\)};
+\node (d) at (0,-1.75) {logarithmic descent\\\(\mathrm{BiFil}\)};
+\node (p) at (4.55,-1.75) {relative paths\\Stokes residue};
+\node (m) at (8.5,-1.75) {\(\fM_E(a,q)\)};
+\node (f) at (11.8,0) {Kummer\\classes};
+\node (l) at (11.8,-1.75) {Euler\\factors};
+\node (b) at (6.45,-3.22) {real period determinant};
+\draw[->] (x)--node[above]{\(\rho_i\)}(s);
+\draw[->] (s)--(d);
+\draw[->] (x)--node[above]{\(\Pic,\AJ\)}(n);
+\draw[->] (x)--(p);
+\draw[->] (n)--(f);
+\draw[->] (n)--node[right]{\scriptsize duality and frames}(m);
+\draw[->] (m)--(l);
+\draw[->] (p)--(b);\draw[->] (m)--(b);
 \end{tikzpicture}
-\caption{Two constructions for a fixed quotient. The dashed comparison
-includes both the vanishing of the principal part and the scale of the
-constant term.}\label{fig:two}
+\caption{The maps \(\rho_i\) go to the sphere. Pullback of its
+line class goes in the other direction. The vertical arrows denote
+constructions, including the choice of integral lifts.}\label{fig:route}
 \end{figure}
 
-\section{Two lists of twists and a common sign cover}\label{sec:lists}
+\subsection{Which data survive a realization?}
+We use the name \emph{BiSyn motivic sphere} for the particular
+pointed affine model with ordered boundary in \eqref{eq:J}--\eqref{eq:boundary}.
+We distinguish three levels of structure. In pointed
+\(\A^1\)-homotopy it is \(S^{2,1}\). On its logarithmic groupoid,
+coherent transport recovers a bifiltration
+(Theorem~\ref{thm:bifil}). In weight-one motivic cohomology,
+forgetting the boundary trivialization kills a diagonal copy of
+\(\Z\). Proposition~\ref{prop:spherecolumns} computes the image
+in the elliptic curve and Theorem~\ref{thm:sac} identifies the
+finite Selmer cokernel under the comparison of \cite{SACII}.
+These statements use different functors. We specify the extra
+arithmetic input to the last one.
 
-Let \(E_D\) denote the quadratic twist by the character \(\chi_D\),
-with \(E_1=E\), and abbreviate its function to \(L_D\). A list may
-have repetitions. Take two lists \(S_\pm\) of length \(m\). Distinguish
-one occurrence of \(1\) in \(S_+\), require all the other factors on
-that side to have order zero, and require \(r\) factors in \(S_-\)
-to have simple zeros, the others having order zero. Write
-\begin{align}
- A_\pm&=\prod_{D\in S_\pm}E_D,\qquad
- \cL_\pm(s)=\prod_{D\in S_\pm}L_D(s),\qquad U=\cL_+/\cL_-,\notag\\
- M_0&=(\cL_+/L_1)(1),\quad M_-=[z^r]\cL_-(1+z),\quad
- K=M_-/M_0,\quad \beta=\Omega_E R_E B/K.                    \label{eq:constants}
-\end{align}
-Both products have rank \(r\). Since \(M_0M_-\ne0\), the proof of
-Theorem~\ref{thm:reduction} gives the following version, valid even
-when \(U\) has a pole. In \(\R[z]/(z^{r+1})\) one must prove
-\begin{equation}\label{eq:jet}
- \mathcal J_r(z):=z^r U(1+z)\bmod z^{r+1}=\beta z^r .
-\end{equation}
-The left side can be formed without dividing by any unknown leading
-coefficient of \(E\). This is useful in specifying the order of the
-calculations.
+The real comparison can be read directly on the original relative
+motive. We prove in Section~\ref{sec:stokes} that a primitive link
+class on a punctured moduli space evaluates to the same determinant
+up to the lattice and real-component indices. In
+Section~\ref{sec:six} the six-point modulus on 389a1 records which
+columns belong to which characters. We exhibit pairwise
+nonisogenous \(1\)-motives with the same finite Euler factors.
+This explains why even exact Euler factors leave a choice of
+integral comparison to be made.
 
-\subsection{Distinct columns}
-Let \(N\) be the conductor of \(E\), \(w\) its functional equation
-sign, \(e=(1+w)/2\), and \(r\ge1\). Put \(m=1+r-e\). We often take
-\begin{equation}\label{eq:lists}
- S_+=S=(d_0=1,d_1,\ldots,d_{m-1}),\qquad S_-=bS,\qquad b<0.
+\subsection{Why compare two motives?}
+The two Tate factors of \eqref{eq:singleL} depend only on the
+rank. We construct two products \(A_+,A_-\) of twists of \(E\)
+with equal dimensions and equal rational ranks. The minus side
+uses only simple zeros and nonzero central values. Its mixed
+function is therefore a unit at zero. The ratio of the two
+mixed functions has a description purely in terms of elliptic
+Euler factors, which we denote by \(U\). Theorem~\ref{thm:quotient}
+and Corollary~\ref{cor:period} specify the exact value required
+of this ratio, including every period and index. Theorems
+\ref{thm:reflection} and \ref{thm:samples} describe how to
+recover its Laurent coefficients.
+
+The construction draws on the mixed critical periods of Scholl
+\cite{Scholl} and Bloch's use of extensions by tori \cite{Bloch}.
+The repeated-twist ratio of \eqref{eq:U}, after a common
+cancellation for \(r\ge1\), occurs in the
+\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L625-L663}{arbitrary-rank argument}
+following \cite[Theorem 1.8]{OA}. We give a motivic derivation of the
+reduction and separate the integral, local and analytic
+comparisons required for the evaluation. In
+Section~\ref{sec:comparison} we specify the additional consequences
+of assuming the global comparison in \cite{OA,SACIII}.
+
+\section{The BiSyn motivic sphere and its logarithmic self-product}\label{sec:sphere}
+
+The input in this section is a projector and a base point. Together
+they determine a tangent section with two irreducible components.
+First we compute the information retained by the corresponding
+line bundles. We then keep the sections and their isomorphisms.
+This gives a second construction in which even the diagonal
+direction acts nontrivially. We work over \(\Q\) for motives.
+The projector and the equations for the two branches are defined
+over \(\Z\).
+
+\subsection{The pointed Jouanolou model and its two boundary branches}
+The affine model and its tautological line are
+\begin{equation}\label{eq:J}
+ J=\left\{e=\begin{pmatrix}z&a\\c&w\end{pmatrix}:
+               z+w=1,\quad zw=ac\right\},\quad
+ o_J=\diag(1,0),\quad L=\im(e).
 \end{equation}
-Here \(b\) is an odd fundamental discriminant split at \(2N\), meaning
-that each prime dividing \(2N\) splits in \(\Q(\sqrt b)\). We require
+Cayley--Hamilton gives \(e^2=e\). Forgetting the complement to
+\(\im e\) is a Zariski locally trivial affine-line bundle over
+\(\PP^1\). Thus \((J,o_J)\simeq_{\A^1}(\PP^1,\infty)=S^{2,1}\),
+with \(L\) pulled back from \(\mathcal O(-1)\) under the convention
+that \(\PP^1\) parametrizes lines. See also
+\cite[Definitions 5--6]{BBHQW} for the affine model.
+The second column
+of \(e\) is a section of \(L\), the second coordinate a section of
+\(L^\vee\). Their product is \(w\), and their zero divisors give
+\begin{equation}\label{eq:boundary}
+ D_\tau=V(a,w),\quad D_q=V(c,w),\quad
+ u=c_1(L)=[D_\tau]=-[D_q],\qquad
+ H^2_{\cM}(J,\Z(1))=\Z u .
+\end{equation}
+For example on \(z\ne0\) the equation gives \(w=ac/z\), with
+both components of multiplicity one. The two supported divisors
+remain distinct. Their sum disappears in the absolute Picard group.
+
+The choice of projector and augmentation is important. In the
+matrix coordinates of \eqref{eq:J},
 \[
- \ord_1 L_b=e,\qquad L_{d_i}(1)L'_{bd_i}(1)\ne0,\quad
- w(E_{bd_i})=-1\quad (i>0).
+ w=-\det(e-o_J)=\Tr((1-o_J)e),\qquad
+ D_q=\{\im e=\im o_J\},\qquad D_\tau=\{\ker e=\ker o_J\}.
 \]
-All discriminants in a given column are taken prime to \(2N\), with
-\((b,d_i)=1\). The indices of the simple zeros are \(i>0\) together
-with \(0\) if \(e=1\). Call this ordered set \(I\).
+The tangent plane at \(o_J\) is \(w=0\) and cuts out
+\(D_q+D_\tau\). Both components lie in \(J_z=\{z\ne0\}\), where
+\[
+ X=c/z,\qquad Y=a/z,\qquad z=(1+XY)^{-1},\quad w=zXY .
+\]
+In these local coordinates \(D_q\) is \(X=0\), \(D_\tau\) is
+\(Y=0\). The symbols \(X,Y\) in this chart are independent of
+the coordinates on the double cover.
 
-\begin{proposition}[Existence with independent square classes]\label{prop:exist}
-Assume the simultaneous nonvanishing theorem of
-Burungale and Tian \cite[Theorem 9.1]{BT}. The data \eqref{eq:lists}
-can be chosen with \(b,d_1,\ldots,d_{m-1}\) independent in
-\(\Q^\times/\Q^{\times2}\).
+Put \(J^\circ=J_w\), and denote by \(\Pic(J,J^\circ)\) the
+group of lines with a specified trivialization on \(J^\circ\).
+The divisor of the resulting rational section identifies this
+group with the Cartier divisors supported on the boundary.
+Conversely a divisor gives its line and its canonical section on
+the complement. These operations are inverse since \(J\) is
+regular and integral. By \eqref{eq:boundary} the forgetful map
+therefore fits into the exact sequence
+\begin{equation}\label{eq:bisynpic}
+ \boxed{\quad
+ 0\longrightarrow\Z
+ \xrightarrow{\,1\mapsto D_q+D_\tau\,}
+ \underbrace{\Z D_q\oplus\Z D_\tau}_{\Pic(J,J^\circ)}
+ \xrightarrow{\ (j,f)\mapsto(f-j)u\ }
+ \underbrace{\Z u}_{\Pic(J)}\longrightarrow0 .\quad}
+\end{equation}
+The diagonal direction has the distinguished equation \(w\).
+It is invisible to \(c_1\) on the unframed line. The next
+construction detects it even at the point where \(w\) vanishes.
+
+\subsection{The sphere as the open set of independent evaluations}\label{sec:eval}
+Here is a compactification that will also supply the height kernel.
+Put \(Y_0=\PP^1\times\PP^1\), let \(d:\PP^1\to Y_0\) be the
+diagonal with image \(\Delta\), and write
+\(V_1=H^0(\PP^1,\mathcal O(1))\).
+
+\begin{proposition}\label{prop:evaluation}
+There is an exact sequence on \(Y_0\)
+\begin{equation}\label{eq:ev}
+ 0\longrightarrow V_1\otimes\mathcal O_{Y_0}
+ \xrightarrow{\rm ev} \mathcal O(1,0)\oplus\mathcal O(0,1)
+ \xrightarrow{\ \mathrm{res}_1-\mathrm{res}_2\ }
+ d_*\mathcal O_{\PP^1}(1)\longrightarrow0 .
+\end{equation}
+The open set on which evaluation is invertible is canonically
+isomorphic to \(J\) after fixing the underlying rank-two space.
+On this compactification one has
+\[
+ \operatorname{div}_{Y_0}(w)=\overline D_q+\overline D_\tau-\Delta .
+\]
 \end{proposition}
 \begin{proof}
-First choose \(b\) by \cite{BFH}. Choose \(h=1\) for \(w=-1\).
-For \(w=1\) take a negative odd fundamental discriminant \(h\) split
-at \(2Nb\). The sign formula \(w(E_H)=w\chi_H(-N)\) for \((H,N)=1\)
-gives signs \(-,+\) for \(E_h,E_{bh}\). Their conductors \(Nh^2\)
-and \(Nb^2h^2\) differ. Apply the cited theorem to these two newforms,
-in this order, converting its unitary centre to \(1\). It supplies
-arbitrarily large \(|\Delta|\) with \(\Delta<0\) fundamental,
-\(\Delta\equiv1\bmod8\), split at the primes of both levels and at
-any previously used primes, such that
-\(L_{h\Delta}(1)L'_{bh\Delta}(1)\ne0\).
-Take \(d_i=h\Delta\) successively. A prime of each new \(\Delta\)
-appears in no other column, and none divides \(b\). This proves
-independence and the claimed orders.
+In coordinates \(u=[u_0:u_1]\), \(v=[v_0:v_1]\), the determinant
+of evaluation is \(s_\Delta=u_0v_1-u_1v_0\).
+Locally a unit entry permits elementary reduction to a diagonal
+matrix with entries \(1,s_\Delta\), up to units. On the diagonal
+the two evaluations agree, identifying the cokernel by the
+displayed difference. Away from the diagonal the two lines are
+complementary. The mutually inverse morphisms are
+\[
+ e\longmapsto(\im e,\ker e),\qquad
+ (u,v)\longmapsto\frac1{s_\Delta}
+ \begin{pmatrix}u_0v_1&-u_0v_0\\ u_1v_1&-u_1v_0\end{pmatrix}.
+\]
+Thus \(w=-u_1v_0/s_\Delta\). Its zeros close up to the two
+rulings \(u_1=0\) and \(v_0=0\), giving the divisor formula.
 \end{proof}
 
-All arguments for specified lists use just their stated orders.
-The repeated lists \eqref{eq:U} dispense with the simultaneous
-nonvanishing input. When \(w\ne(-1)^r\) the target
-\eqref{eq:jet} is already impossible by the functional equation.
-
-\subsection{The rational projector and the Euler factors}
-Set \(k=\Q(\sqrt{d_i}:i>0)\), \(F=k(\sqrt b)\), \(G=\Gal(k/\Q)\)
-and \(\Gal(F/k)=\langle\tau\rangle\), assuming \(b\) nonsquare in
-\(k\) and the characters in \(S\) distinct. We select the part
-of the restriction of scalars cut out by the idempotent
-\[
- p_S=\frac1{|G|}\sum_{\sigma\in G}
-       \bigg(\sum_{d\in S}\chi_d(\sigma)\bigg)\sigma\in\Q[G].
-\]
-In degree one the pure realizations are
-\begin{equation}\label{eq:artin}
- V_+=h^1(E)\otimes\bigoplus_{d\in S}\chi_d,\qquad
- V_-=V_+\otimes\chi_b .
+If the pair varies over a smooth integral curve and the two
+evaluations are generically independent, the local length of the
+cokernel is the order of contact with \(\Delta\). This is the
+elementary geometric version of the evaluation construction
+discussed in \cite[Introduction]{SACI}. The support on the
+diagonal appears in the Gysin triangle over \(\Q\)
+\begin{equation}\label{eq:diagtriangle}
+ M(J)\longrightarrow M(Y_0)\longrightarrow
+          M(\Delta)(1)[2]\longrightarrow M(J)[1],
+ \qquad \widetilde M(J)=\Z(1)[2],
 \end{equation}
-Indeed the conjugate copies of the base change of a rational model
-are permuted regularly. Orthogonality of characters gives \(p_S\),
-and untwisting identifies each summand with \(h^1(E_d)\) or
-\(h^1(E_{bd})\). These are rational correspondences, also realized
-by maps of abelian varieties up to isogeny. The full base changes
-give \eqref{eq:artin} precisely when all characters are selected.
-No integral splitting at 2 is implicit here.
+by purity \cite{MV,MVW}. The two marked divisors lie inside
+\(J\), whereas the diagonal is its complement. The diagonal
+subgroup in \eqref{eq:bisynpic} comes from restricting the
+divisor of \(w\) to the open set. In Section~\ref{sec:kernel}
+we pull the omitted divisor back to \(E\times E\).
 
-At \(p\nmid 2Nb\prod d_i\) put \(P_p(T)=1-a_pT+pT^2\).
-Taking the determinant on each eigenspace gives
-\begin{equation}\label{eq:good}
- U_p(s)=
- \begin{cases}
- 1 &\chi_b(p)=1,\\
- \bigl(P_p(-p^{-s})/P_p(p^{-s})\bigr)^{\sum_{d\in S}\chi_d(p)}
-       &\chi_b(p)=-1 .
- \end{cases}
+\subsection{The logarithmic self-product and its weights}\label{sec:logproduct}
+Let \(\Theta=[\A^1/\Gm]\) classify a line with section. The two
+boundary lines with their canonical sections give
+\(\lambda:J\to\Theta^2\). The groupoid of isomorphisms of the two
+ordered pairs is
+\[
+ \mathcal G=J\times_{\Theta^2}J\rightrightarrows J .
+\]
+Equivalently, for each branch blow up \(D_i\times D_i\) in
+\(J\times J\), remove the strict transforms of \(D_i\times J\)
+and \(J\times D_i\), and take the fibre product of the resulting
+opens over \(J\times J\). This is the logarithmic product of
+\cite[Definition 1.1.1 and Lemma 1.1.2]{KS}. Indeed in the first
+chart, with subscripts labelling the two projectors, the equations are
+\begin{equation}\label{eq:logarrows}
+ X_1=\rho X_0,\qquad Y_1=\eta Y_0,\qquad
+             (\rho,\eta)\in\Gm^2 ,
 \end{equation}
-At every other prime first take inertia invariants of the actual
-twisted representations, then the corresponding determinant ratio.
-We use the Euler expansion only in its half-plane of absolute
-convergence.
+with \(1+X_0Y_0\) and \(1+\rho\eta X_0Y_0\) inverted. Over
+\(J_w\times J_w\) there is a unique arrow. The two charts cover
+since an isomorphism of a line with section preserves its zero
+locus. Composition multiplies the two ratios separately. At an
+interior point the stabilizer is trivial, on a single branch it
+is \(\Gm\), and at \(o_J\) it is \(\Gm^2\).
 
-\subsection{One family carrying the two sets of points}
-Take the simultaneous sign action and form
+\begin{proposition}[Characters of the two branches]\label{prop:weights}
+For \(0\le j,f\le n\) let \(m_+=\max(m,0)\) for an integer \(m\)
+and put
 \[
- Y=E^r\setminus E^r[2],\quad X=Y/\{\pm1\},\quad
- \mathcal E=(Y\times E)/\{\pm1\}\longrightarrow X .
+ g^{(n)}_{j,f}=
+ z^{n-\max(j,f)}c^{(j-f)_+}a^{(f-j)_+}w^{\min(j,f)} .
 \]
-Only tuples fixed by the simultaneous sign have been removed.
-The finite \'etale double cover \(Y\to X\) trivializes this family.
-The coordinate projections descend to sections \(s_i\), giving
-\([\,\underline{\Z}^r_X\xrightarrow{s}\mathcal E\,]\).
-For the twisting interpretation see \cite[\S2]{HP}.
-
-\begin{proposition}\label{prop:sections}
-Over \(\Q\) the group of sections is
-\[
- \mathcal E(X)=E(\Q)[2]\oplus\Hom_\Q(E^r,E)
-              =E(\Q)[2]\oplus\Z^r .
-\]
-Modulo torsion the section lattice therefore has an intrinsic
-description. A basis of \(E(\Q)\) modulo torsion and non-torsion
-\(Q_i\in E_{bd_i}(\Q)\) for \(i\in I\) give specializations over
-\(k\) with covering classes \(1,b\), respectively.
+The two vanishing orders of this function are \(j,f\).
+The ratio of the two evaluations of \(g^{(n)}_{j,f}/g^{(n)}_{0,0}\)
+on the arrow chart extends to the character \(\rho^j\eta^f\) at
+the corner. The diagonal character \(\rho\eta\) comes from a
+global invertible cocycle on \(\mathcal G\).
 \end{proposition}
 \begin{proof}
-A section is an odd morphism \(Y\to E\). The extension theorem for
-maps to abelian varieties and the rigidity lemma
-\cite[Theorem 3.2 and Corollary 3.7]{Milne} extend it to \(E^r\) and
-express it as a homomorphism plus a constant. Oddness is exactly the
-condition that the constant be killed by two. Rational endomorphisms
-of \(E\) act on the one-dimensional rational tangent space, so the
-endomorphism ring embeds into \(\Q\) and is integral over \(\Z\),
-hence equals \(\Z\). This argument includes CM curves.
-For the second specialization untwist the \(Q_i\) over \(F\).
-The resulting tuple is negated by \(\tau\), while the first tuple
-is rational. Their images in \(X(k)\) have the asserted torsors.
+On \(J_z\) the function is \(z^n X^jY^f\), which gives the
+orders and makes coefficient extraction in a linear combination
+possible after division by \(z^n\). On the locus of nonzero
+coordinates the ratio is \(\rho^j\eta^f\) by
+\eqref{eq:logarrows}. This monomial is a unit on the whole arrow
+chart. Its inverse and products also supply all integer characters.
+For the diagonal the two chart expressions
+\[
+ \delta_{01}=\frac{w_1}{w_0}
+      =\rho\eta\,\frac{1+X_0Y_0}{1+\rho\eta X_0Y_0}
+\]
+agree on the overlap. They give
+\(\delta_{02}=\delta_{12}\delta_{01}\) by cancellation on the
+dense interior and regularity. At the corner \(\delta_{01}=\rho\eta\).
+A coboundary of an everywhere invertible function on \(J\) is
+one on every stabilizer, proving nontriviality.
 \end{proof}
 
-Every change of integral coordinates acts on \(E^r\), preserves the
-removed locus and descends to the quotient. The free lattice is thus
-available without a prescribed ordering. Evaluation still remembers
-the point extension. In particular the minus columns, now viewed in
-\(E(F)\), have distinct Galois characters \(\chi_{bd_i}\).
-Galois invariance and bilinearity of the absolute height force every
-off-diagonal entry to vanish. Put
-\begin{equation}\label{eq:heights}
- D_+=R_E,\qquad D_-=\det(h_E(Q_i,Q_j))_{i,j\in I}
-                 =\prod_{i\in I} H_E(Q_i).
-\end{equation}
-No assertion about saturation in \(E(F)\) is needed.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\i in {0/0,7/1}{
+ \draw[->] (\x-1.35,0)--(\x+1.65,0) node[right]{\(X_{\i}\)};
+ \draw[->] (\x,-.72)--(\x,1.65) node[above]{\(Y_{\i}\)};
+ \fill (\x,0) circle (1.7pt);
+ \node[below left] at (\x,0) {\(o_J\)};
+ \node[left] at (\x,1.0) {\(D_q\)};
+ \node[below] at (\x+1.05,0) {\(D_\tau\)};
+}
+\draw[->] (2.42,.62)--(5.23,.62)
+ node[midway,above]{\((\rho,\eta)\)}
+ node[midway,below]{\(\rho^j\eta^f\)};
+\end{tikzpicture}
+\caption{Two copies of the pointed chart. At the crossing all
+positive-degree monomials vanish, but their relative changes
+distinguish the two indices.}\label{fig:bisyn}
+\end{figure}
 
-\section{Calibrating the two sides}\label{sec:scale}
+\subsection{Recovering the bifiltration}\label{sec:bifil}
 
-For each rank-zero auxiliary factor write \(\lambda_D=L_D(1)/\Omega_{E_D}\).
-For each simple zero choose a non-torsion point \(Q_i\) on the twist
-and put \(\mu_i=L'_{bd_i}(1)/(\Omega_{E_{bd_i}}H(Q_i))\).
-The same notation with the relevant subscripts works for repeated
-lists, where the points belong to separate factors. Define
+We give the precise spectral version, since the classical
+stabilizer at one point alone would give only the weights. Let
+\(\mathcal D_\partial=\Z D_q\oplus\Z D_\tau\) be ordered by
+effectivity of differences. Denote by \(\mathbb S_{(2)}\) the
+two-local sphere spectrum and by \(\mathrm{Sp}_{(2)}\) its
+module category. In this subsection \(S=\mathbb S_{(2)}\).
+The notation \(S[t_1,\dots,t_b]\) means the algebra of the
+discrete free commutative monoid. Inverting a homogeneous sum
+means localization at the indicated class of the graded
+\(\pi_0\).
+
+Write \(\mathcal G_{[m]}\) for the \((m+1)\)-fold fibre product
+of \(J\) over \(\Theta^2\). Use the following lift of its two
+charts to spectra. On the first chart use the monoid algebra
 \[
- \Pi_\pm=\prod_{D\in S_\pm}\Omega_{E_D},\qquad
- C_+=\prod_{S_+\setminus\{1\}}\lambda_D,\qquad
- C_-=\prod_{\substack{D\in S_-\\L_D(1)\ne0}}\lambda_D
-                  \prod_{i\in I}\mu_i .
+ S[X_0,Y_0,\rho_1^{\pm1},\eta_1^{\pm1},\ldots,
+              \rho_m^{\pm1},\eta_m^{\pm1}]
+        [(1+X_iY_i)^{-1}]_{0\le i\le m},
 \]
-Removing the distinguished occurrence once, one obtains
-\begin{equation}\label{eq:calibration}
- M_0=\Pi_+C_+/\Omega_E,\qquad M_-=\Pi_-C_-D_-,\qquad
- \boxed{\ \beta=\frac{\Pi_+}{\Pi_-}\frac{C_+}{C_-}
-                    B\,\frac{R_E}{D_-}\ } .
-\end{equation}
-Replacing columns of a height matrix by a sublattice of index \(j\)
-changes the Gram determinant by \(j^2\). This follows by applying the
-basis matrix on both sides of the form. A multiple of a minus column
-changes \(\mu_i\) inversely, so \(M_-\) stays fixed. The same index
-correction must be made explicitly to a nonsaturated plus lattice.
+where \(X_i=\rho_iX_{i-1}\), \(Y_i=\eta_iY_{i-1}\).
+On the second chart take \(m+1\) copies of the chart with
+coordinates \(\bar X=a/w,\bar Y=c/w\), inverting
+\(1+\bar X\bar Y\) in each copy. Glue by
+\(\bar X_i=X_i^{-1},\bar Y_i=Y_i^{-1}\). These are monomial
+changes on the overlap. The nerve maps multiply adjacent ratios,
+omit factors or insert units. Denote the resulting simplicial
+spectral scheme by \(\mathcal G^{\rm sp}_{[\bullet]}\).
 
-\begin{lemma}\label{lem:period}
-For \eqref{eq:lists}, let \(a>0\) and \(ia'\), \(a'>0\), be the
-primitive real and imaginary periods for \(\omega_E\). Then
-\[
- \frac{\Pi_+}{\Pi_-}
-       = |b|^{m/2}\,(a/a')^{\sum_{d\in S}\sgn d}.
-\]
-\end{lemma}
+\begin{theorem}[Coherent descent on the two branches]\label{thm:bifil}
+For this lift there is an equivalence of stable \(\infty\)-categories
+\begin{equation}\label{eq:bifil}
+ \underbrace{\operatorname{Fun}(\mathcal D_\partial^{\rm op},
+                \mathrm{Sp}_{(2)})}_{\mathrm{BiFil}(\mathrm{Sp}_{(2)})}
+ \ \simeq\
+ \mathcal C_\partial:=
+ \operatorname{Tot}_{[m]\in\Delta}
+              \operatorname{QCoh}(\mathcal G^{\rm sp}_{[m]}).
+\end{equation}
+The inverse evaluates a sheaf with coherent transport \(\mathcal E\)
+by mapping spectra
+\begin{equation}\label{eq:bifilinv}
+ F_{j,f}=\operatorname{map}_{\mathcal C_\partial}
+          \bigl(\mathcal O(jD_q+fD_\tau),\mathcal E\bigr).
+\end{equation}
+An effective difference of divisors induces the transition by
+precomposition with its canonical section.
+\end{theorem}
 \begin{proof}
-For odd fundamental \(D\) prime to \(N\) the untwisting map pulls
-\(\omega_E\) back to \(\pm\sqrt D\,\omega_{E_D}\). Indeed at a
-prime of \(D\) one can complete the square, and the integral twisted
-equation has discriminant valuation six, hence is minimal. Elsewhere
-minimal differentials agree up to units over the unramified splitting
-extension, including at 2. The ratio after dividing by \(\sqrt D\)
-is a rational unit everywhere. The discriminant sign and hence the
-number \(\nu=\#\pi_0 E(\R)\) are unchanged. The connected period
-is obtained from the real axis for \(D>0\), from the imaginary axis
-for \(D<0\). Thus the full period is \(\nu a/\sqrt D\) or
-\(\nu a'/\sqrt{|D|}\), respectively. Pair the factors columnwise.
+The argument uses the graded description of filtrations, as in
+\cite{Moulinos}. We give the changes of rings for this particular
+two-branch presentation.
+
+Give \(R=S[U,V]\) degrees \((-1,0),(0,-1)\) on its variables.
+The forgetful functors from bifiltered objects and from bigraded
+\(R\)-modules to families of spectra are conservative and preserve
+geometric realizations. The two free-object monads have value
+\(\bigoplus_{i,b\ge0}M_{j+i,f+b}\) at \((j,f)\), with composition
+given by addition of shifts. Monadicity identifies the two categories.
+
+Set
+\[
+ C=R[x,y,(xy+UV)^{-1}],\quad
+ C^{[m]}=C^{\otimes_R(m+1)},\qquad A^m=(C^{[m]})_{0,0},
+\]
+with \(x,y\) of the same degrees as \(U,V\), respectively.
+In the \(i\)-th factor write \(d_i=x_i y_i+UV\). On \(\pi_0\)
+the projector coordinates are
+\[
+ e_i=\frac1{d_i}
+ \begin{pmatrix}x_i y_i&x_i V\\ U y_i&UV\end{pmatrix}.
+\]
+All \(w_i\) differ by units \(d_j/d_i\). Consequently the opens
+where all \(z_i\) are invertible and where all \(w_i\) are invertible
+cover \(\Spec A^m\). In the former one may remove the two
+invertible graded variables \(x_0,y_0\) by taking degree zero.
+The remaining coordinates are
+\[
+ X_0=U/x_0,\quad Y_0=V/y_0,\quad
+ \rho_i=x_{i-1}/x_i,\quad\eta_i=y_{i-1}/y_i .
+\]
+In the latter one removes \(U,V\) and obtains \(x_i/U,y_i/V\).
+These monomial substitutions and localizations give precisely the
+two spectral charts and their gluing, compatibly with the nerve.
+Thus \(\Spec A^m=\mathcal G^{\rm sp}_{[m]}\).
+The diagonal cocycle is \(d_0/d_1\).
+
+To see descent, put \(d=xy+UV\). As a graded \(R\)-module \(C\)
+has homogeneous basis
+\[
+ x^i d^h\ (i\ge0),\qquad y^b d^h\ (b>0),\qquad h\in\Z.
+\]
+Indeed on homotopy groups one adjoins \(d^{\pm1}\) and reduces
+\(xy\) by the monic relation \(xy=d-UV\). The normal monomials
+are independent by division by this single relation. The maps
+of shifted free modules specified by the displayed elements are
+therefore an equivalence on every homotopy group. The summand
+\(1\) splits the unit as an \(R\)-module map. Thus \(C\) is
+descendable, and graded \(R\)-modules are the totalization of
+graded \(C^{[m]}\)-modules by \cite[Proposition 3.22]{Mathew}.
+
+Finally, in a single factor
+\[
+ 1=x(y/d)+U(V/d)=y(x/d)+V(U/d).
+\]
+Products of these decompositions express \(1=\sum a_i b_i\) in
+opposite degrees \(\gamma,-\gamma\) for every \(\gamma\in\Z^2\).
+For \(B=C^{[m]}\), multiplication
+\(B_\gamma\otimes_{B_0}M_0\to M_\gamma\) has inverse represented
+by \(m\mapsto\sum a_i\otimes b_i m\). Both composites are the
+identity by the decomposition of one and balancing over \(B_0\).
+Thus taking degree zero is an equivalence at every stage, with
+inverse extension of scalars. The latter commutes with the nerve
+maps, proving \eqref{eq:bifil}. The free generator in degree
+\((j,f)\) descends to the indicated line, since multiplication
+by \(U,V\) cuts out \(X=0,Y=0\) in the first chart and is
+invertible in the second. Maps out of this generator evaluate
+that degree. This gives \eqref{eq:bifilinv} with its transitions.
 \end{proof}
 
-\subsection{A source of nonzero columns}
-Here is one way to specify a column independently of an auxiliary
-strong BSD formula. For \(T=E_{bd_i}\) of analytic rank one choose
-a negative fundamental \(\Delta\) split at the primes of \(2N_T\),
-with \(L(T_\Delta,1)\ne0\), by \cite{BFH}. Let
-\(k'=\Q(\sqrt\Delta)\), let \(\phi_T:X_0(N_T)\to T\) send
-\(\infty\) to \(O\), and take the sum \(y\) of the images of the
-class group orbit of a Heegner point of conductor one. In the
-notation and relative height convention of
-\cite[Theorem 1.1]{CST}, the split case gives
+The equivalence describes coherent diagrams on the ordered
+boundary. The point motive uses a different operation, namely
+forgetting the trivialization in \eqref{eq:bisynpic} and pulling
+back the resulting line class. Neither the spectral lift nor the
+arithmetic local conditions are determined by the bare pointed
+homotopy type. We return to the distinction in
+Section~\ref{sec:sac}.
+
+\subsection{The two bifiltered realizations}\label{sec:twofil}
+We specify the use of the term BiSyn in the comparison. Each
+realization carries \emph{both} indices of
+\eqref{eq:bifilinv}. We call the analytic diagram
+\(\mathrm{AnSyn}\) and the algebraic diagram \(\mathrm{AlgSyn}\).
+Here is the version needed for a finite family of character
+components over a field of characteristic zero containing their
+values. For each primitive character \(\chi\) in the family put
+\(h(\chi)=\#\{p:p\mid\operatorname{cond}\chi\}\).
+In cohomological notation a marked diagram is a bifiltered
+complex with a specified map from a fixed test complex. A map of
+marked diagrams must commute with these maps, with a specified
+homotopy in a derived model. In the scalar applications the
+test picks the source or target generator. On point lattices
+it picks the actual columns.
+
+At a finite level with auxiliary primes \(\mathcal P\), set
 \[
- L'(T,1)L(T_\Delta,1)=
- \frac{8\pi^2(f_T,f_T)}{u_{k'}^2\sqrt{|\Delta|}\deg\phi_T}
-                 \widehat h^{\,\mathrm{CST}}_{k'}(y),
- \qquad u_{k'}=[\mathcal O_{k'}^\times:\{\pm1\}].
+ S_{\rm an}=\C[[t]],\qquad
+ S_{\rm alg}=\C[[u,(X_p-1)_{p\in\mathcal P}]],\qquad
+ \mathfrak m=(u,(X_p-1)_{p\in\mathcal P}).
 \]
-Here \(f_T\) is normalized and the sum has no division by the class
-number. In particular \(y\) is non-torsion. Since \(T_\Delta(\Q)\)
-has rank zero the anti-invariant part of \(T(k')\otimes\Q\)
-vanishes. Hence \(Q_i=y+\bar y\) is rational and
-\(H(Q_i)=4H(y)\) in the absolute convention of this paper.
-Using the definition of \(\mu_i\) avoids any implicit identification
-of the two height conventions.
+Here \(u\) is a deformation variable, independent of the class
+\(c_1(L)\). For component complexes over these rings use
+\begin{equation}\label{eq:twofil}
+ \begin{aligned}
+ F^{j,f}_{\rm an}C&=\bigoplus_{h(\chi)\ge j}
+                         t^f C^{\rm an}_\chi,\\
+ F^{j,f}_{\rm alg}C&=\bigoplus_{h(\chi)\ge j}
+                          \mathfrak m^f C^{\rm alg}_\chi .
+ \end{aligned}
+\end{equation}
+Nonpositive powers here mean the whole module. The first index
+records the conductor of the primitive character, even if it is
+used at a higher level. Maps to additional levels must be specified
+separately. The second index records vanishing of Mellin moments
+on one side and the order in a deformation ideal on the other.
+In particular these are two diagrams on the same ordered set.
+Identifying each branch of \(J\) with one of the two realizations
+would discard one index in each diagram.
 
-There is a useful variant on \(X_0(N)\) itself. For \(i>0\) use
-\(k_b=\Q(\sqrt b)\), order of conductor \(|d_i|\), and the genus
-character \(\psi_i=\chi_{d_i}|_{G_{k_b}}\). Its induction is
-\(\chi_{d_i}\oplus\chi_{bd_i}\). Indeed the character is the
-restriction of either extension. Locally at \(p\mid d_i\) the norm
-on residue units of the split or unramified quadratic algebra is
-onto, and the pullback is nontrivial there, trivial on principal
-units and on diagonal rational units. This gives the claimed ring
-class conductor. Take the \(\psi_i\)-weighted sum of the CM orbit
-of that order, with the cusp subtracted, and push it to \(E\).
-The character is nontrivial. By CM reciprocity this sum has character
-\(\psi_i\) over \(k_b\). Complex conjugation reverses the cyclic
-isogeny and translates the ideal class by the chosen level ideal
-up to inversion. The Fricke eigenvalue is \(-w\), and its constant
-translation disappears from the weighted sum. The resulting sign
-is \(-w\chi_{d_i}(N)=-\sgn d_i=\sgn(bd_i)\).
-This selects the \(bd_i\) extension. The split Gross--Zagier
-formula applied to \(L_{d_i}L_{bd_i}\) proves nonvanishing
-\cite{GZ,CST}. This variant explains why the same modular curve
-can carry several independent columns.
+The substitution \(u=t,\ X_p=\exp(t\log p)\) sends
+\(\mathfrak m^f\) onto \((t^f)\), since every generator vanishes
+at the origin and \(u\) maps to \(t\). This assertion concerns
+ideals. If \(\mathcal P\ne\varnothing\), the substitution kills
+\(X_p-\exp(u\log p)\) and cannot recover the whole diagram.
+We use the primitive trivial component for the central comparison
+of \(E\). Its horizontal degree is zero. The auxiliary twists
+in the reduction are separate curves, so we need no assertion
+that they arise inside a preassigned finite level.
+Section~\ref{sec:persyn} constructs the central terms of both
+diagrams from the point motive and the Mellin integral.
 
-\section{A double cover with prescribed boundary and a motivic sphere}\label{sec:sphere}
+\section{The relative motive of a marked double cover}\label{sec:surface}
 
-The sign torsor of Section~\ref{sec:lists} organizes twists. We now
-construct a branched double cover which realizes the relative paths
-of a chosen list of points. The two covers have different bases.
-All motives in the following geometric argument are over \(\Q\)
-with integral coefficients.
+We now work in pointed motivic spaces and, for cofibres of
+motives, in effective motives over \(\Q\) with integral coefficients.
+There are two uses of a double cover in this paper. The first
+provides the normal directions to the marked points. The second,
+in Section~\ref{sec:lists}, changes the Galois descent of a
+whole list of curves.
 
+\subsection{One surface for all columns}
 \begin{proposition}[A surface for a list of points]\label{prop:surface}
 Write \(E\) as \(Y^2=F_3(x)\) with \(F_3\) a separable cubic.
 Take \(r\ge1\) points \(P_i=(x_i,Y_i)\) with \(x_i\) distinct and
@@ -553,27 +719,7 @@ A list independent modulo torsion satisfies the hypotheses, since
 equal abscissas force equality up to sign. The lines are a convenient
 way to avoid dividing an anti-invariant divisor by two.
 
-\subsection{The two boundary branches of the sphere}
-The affine model and its tautological line are
-\begin{equation}\label{eq:J}
- J=\left\{e=\begin{pmatrix}z&a\\c&w\end{pmatrix}:
-               z+w=1,\quad zw=ac\right\},\quad
- o_J=\diag(1,0),\quad L=\im(e).
-\end{equation}
-Cayley--Hamilton gives \(e^2=e\). Forgetting the complement to
-\(\im e\) is a Zariski locally trivial affine-line bundle over
-\(\PP^1\). Thus \((J,o_J)\simeq_{\A^1}(\PP^1,\infty)=S^{2,1}\),
-with \(L\) pulled back from \(\mathcal O(-1)\). The second column
-of \(e\) is a section of \(L\), the second coordinate a section of
-\(L^\vee\). Their product is \(w\), and their zero divisors give
-\begin{equation}\label{eq:boundary}
- D_\tau=V(a,w),\quad D_q=V(c,w),\quad
- u=c_1(L)=[D_\tau]=-[D_q],\qquad
- H^2_{\cM}(J,\Z(1))=\Z u .
-\end{equation}
-For example on \(z\ne0\) the equation gives \(w=ac/z\), with
-both components of multiplicity one. The two supported divisors
-remain distinct. Their sum disappears in the absolute Picard group.
+\subsection{Pulling the two branches back to the point lattice}
 
 By the weight-one calculation \cite[Corollary 4.2]{MVW},
 \begin{equation}\label{eq:pic}
@@ -586,6 +732,109 @@ back \(u\). In fact for an invertible module \(I\) over the Dedekind
 ring of \(E^\circ\), \(I\oplus I^{-1}\) is free of rank two by the
 Steinitz classification. A trivialization gives an idempotent with
 image \(I\). This proves existence, without making the map canonical.
+
+\begin{proposition}[Integral point columns from a single sphere]\label{prop:spherecolumns}
+For the surface of Proposition~\ref{prop:surface} there are
+morphisms \(\rho_i:\mathcal X\to J\) with
+\(\rho_i^*D_\tau=L_i^+\) as Cartier divisors. Put
+\(f_i=\rho_i|_{E^\circ}\). The composite
+\begin{equation}\label{eq:pullall}
+ \Pic(J,J^\circ)^{\oplus r}\longrightarrow
+ \Pic(J)^{\oplus r}\xrightarrow{\ \sum\rho_i^*\ }
+ \Pic(\mathcal X)\longrightarrow E(\Q)
+\end{equation}
+takes \(((j_i,f'_i))_i\) to \(\sum_i(f'_i-j_i)P_i\).
+The middle arrow is an isomorphism. If the \(P_i\) are independent
+modulo torsion the kernel of the composite consists exactly of
+the \(r\) diagonal summands. On the pointed purity quotients
+each \(\rho_i\) projects to the corresponding sphere summand,
+with normal coordinate \(x-x_i\).
+\end{proposition}
+\begin{proof}
+Use the equation \(Y^2=F_3(x)-D(x)t\). The required matrix is
+\begin{equation}\label{eq:rhomatrix}
+ \rho_i(x,Y,t)=
+ \begin{pmatrix}
+ \dfrac{Y_i+Y}{2Y_i} & x-x_i\\[6pt]
+ \dfrac{Y_i^2-F_3(x)+D(x)t}{4Y_i^2(x-x_i)}
+             &\dfrac{Y_i-Y}{2Y_i}
+ \end{pmatrix}.
+\end{equation}
+The lower left entry is a polynomial in \(x,t\), since the
+numerator vanishes identically at \(x=x_i\). The trace is one
+and the determinant is zero. Pullback of the ideal \((a,w)\)
+gives \((x-x_i,Y-Y_i)\), the ideal of \(L_i^+\). Along this line
+\(Y+Y_i\) is a unit, so \(x-x_i\) is a normal parameter. The
+multiplicity is one. Consequently the absolute generators pull
+back to the basis of Proposition~\ref{prop:surface}. On restriction
+to \(E^\circ\) their images are \(P_i\) by \eqref{eq:pic}.
+Now apply \eqref{eq:bisynpic} to each summand and use independence.
+
+For the last assertion put \(J'=J-D_\tau\). On this open
+\(b=z/a=c/w\) is regular on the two indicated charts, and
+\(z=ab,\ w=1-ab,\ c=b(1-ab)\). Thus \(J'=\A^2_{a,b}\).
+The map of pairs \((\mathcal X,\mathcal U)\to(J,J')\) factors
+through \((\mathcal X,\mathcal X-L_i^+)\) on passage to
+quotients. The first map collapses the other summands. On the
+remaining Thom space purity gives the map of normal lines over
+\(L_i^+\to D_\tau\). The bases are contractible affine lines
+and \(a\) pulls back to \(x-x_i\). This identifies the two
+trivialized Thom spaces by an equivalence. The pointed map here
+is a map of quotients. It does not require \(\rho_i(o)=o_J\).
+\end{proof}
+
+There is a useful check on the orientation. The involution
+\(Y\mapsto-Y\) interchanges \(L_i^+\) and \(L_i^-\).
+Their sum is the divisor of \(x-x_i\). The difference of these
+two divisors therefore represents twice the required generator.
+The second column in \eqref{eq:rhomatrix} fixes a primitive
+choice before reduction at the prime two.
+
+\subsection{The connecting map of the relative motive}
+With \(\widetilde M\) denoting the fibre of the degree map to
+the unit, purity for \(V\subset E^\circ\) and \eqref{eq:relative}
+give the distinguished triangle
+\begin{equation}\label{eq:relativeTriangle}
+ \widetilde M(V)\longrightarrow\widetilde M(E^\circ)
+ \xrightarrow{\ (\gamma_i)_i\ }\bigoplus_{i=1}^r\Z(1)[2]
+ \longrightarrow M(\mathcal X,E^\circ).
+\end{equation}
+Indeed taking fibres of the two augmentations leaves the cofiber
+of \(M(V)\to M(E^\circ)\) unchanged. Each component is the
+Gysin class of \(P_i\), hence is represented on \(E^\circ\)
+by \(f_i^*u\). Equivalently one can use the purity square in
+Proposition~\ref{prop:surface} to pull the class of \(L_i^+\)
+back to the central fibre. This identifies the actual arrows
+of the triangle in weight one.
+
+Write \(Y_S=\Z[S_E]^0\). The relative Betti group in
+\eqref{eq:relative} fits into
+\[
+ 0\longrightarrow H_1(E(\C),\Z)\longrightarrow
+ H_1(E(\C),S_E;\Z)\xrightarrow{\partial}Y_S\longrightarrow0 .
+\]
+It is the Betti realization of \(N(S_E)\). Indeed integration
+of a holomorphic differential sends a relative class to a logarithm
+of \(\AJ(\partial)\). It gives an isomorphism to the pullback of
+\(\Lie E(\C)\to E(\C)\) along \(\AJ\), since it identifies the
+period kernels and is the identity on \(Y_S\).
+
+For a positive integer \(n\), the division realization of this
+point motive is
+\[
+ T_n N(S_E)=
+ \{(y,T)\in Y_S\times E(\overline\Q):nT=\AJ(y)\}
+       /\{(ny',\AJ(y')):y'\in Y_S\}.
+\]
+Projection gives an extension of \(Y_S/n\) by \(E[n]\). The
+connecting class of \([P_i]-[O]\) is represented by
+\(\sigma\mapsto\sigma T_i-T_i\) with \(nT_i=P_i\).
+This is the same class obtained by taking an \(n\)-th root in
+\(\Pic^0(\bar E)\) of \([P_i]-[O]\). In particular the Betti
+paths and the finite classes used below have a specified common
+source. We use these explicit realizations without requiring an
+integral equivalence of an entire category of motives with
+\(1\)-motives.
 
 \subsection{The two maps for 389a1}\label{sec:maps}
 
@@ -600,13 +849,15 @@ We use as separate arithmetic inputs
 \end{equation}
 See the lattice proposition of \cite{Z389} and the two-descent and
 point bounds in \cite[Proposition 22.1 and its preparatory lemmas]{OA}.
-Only these inputs are needed for the finite comparison below.
+For the specialization of Theorem~\ref{thm:sac} these are the
+only additional curve-specific inputs.
 
 For \(i=0,1,\ j=1-i\), define \(f_i:E^\circ\to J\) by the matrix
 \[
  e_i=\begin{pmatrix}1+y&x-i\\-(x-j)(x+2)&-y\end{pmatrix}.
 \]
-The determinant vanishes by the equation of \(E\), and the trace is
+These are the restrictions of \eqref{eq:rhomatrix} for
+\(Y=y+1/2\) and \(Y_i=1/2\). The determinant vanishes by the equation of \(E\), and the trace is
 one. The three zeros of \(y\) are simple. It follows that
 \[
  f_i^*D_\tau=[P_i],\qquad f_i^*D_q=[P_j]+[B_0],\qquad
@@ -692,7 +943,546 @@ is \(W_0,W_1\) in the smooth branch model. The six ramification
 points on \(C\) are unrelated as a set to the six rational frames
 on \(E\) in Section~\ref{sec:six}.
 
-\section{From the sphere to arithmetic cohomology}\label{sec:sac}
+\section{The three-weight motive of the point lattice}\label{sec:motive}
+
+\subsection{From the relative motive to an intrinsic lattice}
+Let \(L_E=E(\Q)/E(\Q)_{\tors}\). The marked set presents a map
+\(\pi_S:Y_S\to L_E\) by Abel sum followed by projection. If the
+marks lift a basis, it is an isomorphism of lattices. For any
+positive \(a\) annihilating the rational torsion the formula
+\(x\mapsto a\widetilde x\) defines a map \(L_E\to E\) independent
+of the lifts. The square
+\[
+\begin{tikzpicture}[>=Stealth,baseline=(current bounding box.center)]
+\node (y) at (0,1.32) {\(Y_S\)};\node (e) at (3.8,1.32) {\(E\)};
+\node (l) at (0,0) {\(L_E\)};\node (b) at (3.8,0) {\(E\)};
+\draw[->](y)--node[above]{\(\AJ\)}(e);
+\draw[->](y)--node[left]{\(\pi_S\)}(l);
+\draw[->](e)--node[right]{\([a]\)}(b);
+\draw[->](l)--node[below]{\(x\mapsto a\widetilde x\)}(b);
+\end{tikzpicture}
+\]
+defines an isogeny \(N(S_E)\to N_E(a)\) for independent marks
+of full rank, where the lower row defines \(N_E(a)\).
+Its map on the lattices remembers the index of the marks.
+Cartier duality applied to the analogous point motive on \(E^\vee\)
+gives the semiabelian extension on the other side of the
+biextension. To combine the two into a single \(1\)-motive one
+still has to lift the lower horizontal arrow to that extension.
+
+\subsection{The missing diagonal gives the height kernel}\label{sec:kernel}
+Let \(x:E\to\PP^1=E/\{\pm1\}\) be the abscissa morphism with
+\(x(O)=\infty\). We return to \eqref{eq:ev}. For a line bundle
+\(\mathcal B\) on \(E^2\) define its rigidification on both
+axes by
+\[
+ \mathcal B^0=\mathcal B\otimes
+ p_1^*(\mathcal B|_{E\times O})^{-1}
+ \otimes p_2^*(\mathcal B|_{O\times E})^{-1}
+ \otimes\mathcal B_{O,O},
+\]
+where the last factor denotes a constant line. Write \(\mu_+\)
+for addition, \(\Theta_E=\mathcal O_E([O])\), and
+\(\cP_+=(\mu_+^*\Theta_E)^0\).
+
+\begin{proposition}[The two graphs and the primitive pairing]\label{prop:graphs}
+Let \(\Gamma_-\) be the graph of negation. The degeneracy
+divisor of the pulled-back evaluation is
+\[
+ D=(x\times x)^*\Delta=\Delta_E+\Gamma_-,
+ \qquad \Delta_E\cap\Gamma_-\simeq E[2].
+\]
+Writing \(\mathcal T=p_1^*x^*\mathcal O(1)\), its cokernel is
+\(\mathcal T|_D\). The two branches are glued by
+\begin{equation}\label{eq:twographs}
+ 0\to\mathcal T|_D\to
+ \mathcal T|_{\Delta_E}\oplus\mathcal T|_{\Gamma_-}
+ \xrightarrow{\ \mathrm{res}_1-\mathrm{res}_2\ }
+ \mathcal T|_{E[2]}\to0 .
+\end{equation}
+The normalized lines satisfy
+\begin{equation}\label{eq:primitivekernel}
+ \boxed{\quad
+ \mathcal O(\Gamma_-)^0=\cP_+,\qquad
+ \mathcal O(\Delta_E)^0\simeq\cP_+^\vee,\qquad
+ \mathcal O(\Gamma_--\Delta_E)^0\simeq\cP_+^{\otimes2}.
+ \quad}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The quotient map is finite flat and generically \'etale. Equality
+of abscissas gives the two graphs, each of generic multiplicity
+one. The intersection is the equalizer of \(1\) and \([-1]\).
+Flat pullback gives the cokernel in \eqref{eq:ev}. Locally the
+two distinct prime equations have intersection ideal equal to
+their product. The sequence of a union of closed subschemes,
+tensored with \(\mathcal T\), gives \eqref{eq:twographs}.
+Finally \(\Gamma_-=\mu_+^{-1}(O)\), and the line of their sum
+is pulled back from \(\mathcal O(1,1)\). The latter becomes
+trivial on rigidification. These two identities give all three
+formulas.
+\end{proof}
+
+For a point \(P_i\) of \eqref{eq:rhomatrix}, let
+\(\mathcal L_i=\mathcal O_E([P_i]-[O])\) be the degree-zero
+extension of \(f_i^*L\). The restriction of
+\(\mathcal O(\Delta_E)^0\) to \(E\times P_i\) represents
+\(\mathcal L_i\). The restriction of \(\cP_+\) represents
+\(\mathcal O_E([-P_i]-[O])\simeq\mathcal L_i^\vee\).
+Thus the sign between the Abel convention and the polarization
+\(P\mapsto t_P^*\Theta_E\otimes\Theta_E^{-1}\) is fixed.
+Taking the anti-diagonal graph once gives the line for a single
+height row. The square in the last expression of
+\eqref{eq:primitivekernel} arises from subtracting graphs.
+The squaring of integral generators below has a separate purpose.
+
+For any pointed modular parametrization \(f:(C,c)\to(E,O)\)
+one obtains the same kernel on the square of the modular curve.
+If \(D_f=(f\times f)^*\Delta_E\), then
+\[
+       \mathcal O_{C^2}(-D_f)^0\simeq(f\times f)^*\cP_+ .
+\]
+Here rigidification uses \(c\). The correspondence of \(D_f\)
+acts on the Jacobian as \(f^*f_*\), by pullback of a fibre with
+its multiplicities. Consequently any other integral correspondence
+with this action gives the same rigidified line after changing
+the sign of its divisor, by \cite[Corollary 6.3]{MilneJ}.
+This gives the kernel for \(C=X_0(389)\) in the six-point example
+without dividing by the modular degree. Comparing rational sections
+or their norms is a further step.
+
+\subsection{Integral lifts from the biextension}
+Let \(A\) be a product of \(g\) elliptic curves with the product
+principal polarization. Put \(L_A=A(\Q)/\tors\),
+\(D_A=A^\vee(\Q)/\tors\), of rank \(k\). One can also use
+corresponding independent sublattices of rank \(k\) under the
+polarization. Write \(\Theta\) for the symmetric product of the
+origin bundles on the factors, using exterior tensor product.
+Via the polarization we use the sign convention
+\[
+ \cP_{X,Y}=\Theta_{X+Y}\otimes\Theta_0\otimes
+                    \Theta_X^{-1}\otimes\Theta_Y^{-1}
+\]
+for the Poincar\'e pairing. Its height at polarized points is
+\(h_A(X,Y)\), the sum of the pairings on the factors. Indeed
+the height of \(\Theta\) is \(H_A/2\), so the displayed bundle
+gives \((H_A(X+Y)-H_A(X)-H_A(Y))/2\).
+
+Choose an even integer \(a>0\) annihilating rational torsion on
+\(A\). Choose \(q>0\) killing rational torsion on \(A^\vee\) and
+all geometric component groups of its N\'eron model at finite
+places. Barsotti--Weil duality gives an extension
+\[
+ 0\to T_A=\underline{\Hom}(D_A,\Gm)\to G_{A,q}\to A\to0
+\]
+whose pushout by \(y\in D_A\) corresponds to \(2q\widetilde y\).
+Tildes here denote arbitrary representatives. The Poincar\'e
+biextension extends uniquely to
+\(\mathcal A\times(\mathcal A^\vee)^0\) over \(\Z\)
+\cite[Exp.~VIII, 7.1(b)]{SGA7}. Thus
+\[
+ I_{x,y}=\cP^{\rm N}(a\widetilde x,q\widetilde y)
+\]
+is an invertible \(\Z\)-module. Its generators differ by a sign.
+For any generator \(g_{x,y}\) the square \(g_{x,y}^{\otimes2}\)
+therefore defines a distinguished element in
+\(\cP^{\rm N}(a\widetilde x,2q\widetilde y)\).
+Both addition laws carry generators to generators up to sign,
+so the squares are compatible in both variables. In particular
+we obtain a homomorphism \(s_{a,q}\) and a Deligne \(1\)-motive
+in degrees \(-1,0\),
+\begin{equation}\label{eq:mix}
+ \boxed{\quad\fM_A(a,q)=[\,\underline{L_A}\xrightarrow{s_{a,q}}
+                       G_{A,q}\,],\qquad
+        s_{a,q}(x)_y=g_{x,y}^{\otimes2}.\quad}
+\end{equation}
+The use of \(\Z^\times=\{\pm1\}\) matters. Over a number field
+one cannot discard the units in this fashion. The lifts are
+bounded at every finite place. No section of \(G_{A,q}\) on all
+of \(A\) was used.
+
+For the full lattices, functoriality of the biextension for
+\(f:A\to A'\) and \(f^\vee\) gives functoriality of \eqref{eq:mix}
+with common multipliers. Changing \((a,q)\) to \((ha,jq)\)
+gives an isogeny with identity on the source lattice, \([h]\) on
+the abelian part and \([hj]\) on the torus. These multipliers
+must be retained in integral statements.
+
+There are two termwise exact sequences of complexes of fppf sheaves
+\begin{equation}\label{eq:twoextensions}
+\begin{aligned}
+ 0&\to[0\to T_A]\to\fM_A(a,q)\to N_A(a)\to0,\\
+ 0&\to[0\to G_{A,q}]\to\fM_A(a,q)\to[L_A\to0]\to0 ,
+\end{aligned}
+\end{equation}
+where \(N_A(a)=[\,L_A\to A\,]\) as above. Pushing out the
+kernel of the first sequence by \(y\) extracts just the
+biextension coordinate on that row. Pulling the second sequence
+back along \(1\mapsto x\) extracts a single lifted column.
+Together these operations recover each of the squared frames
+in \eqref{eq:mix}. Thus the passage from the relative motive
+to the weight filtration has retained the point and dual point
+extensions simultaneously.
+
+\subsection{The real comparison}
+Let \(\nu_A=\#\pi_0 A(\R)\), \(\Pi_A\) the product of full real
+periods, and \(H_{A,k}\) the height matrix of the two chosen
+lattices. Set
+\[
+ \fP_A(a,q)=\{(x,v)\in L_A\times\Lie G_{A,q}(\R):
+                         \exp(v)=s_{a,q}(x)\},\qquad
+ \Gamma_A=H_1(A(\R)^0,\Z).
+\]
+
+\begin{theorem}[The period lattice]\label{thm:period}
+In minimal differential coordinates on the base and character
+coordinates \(\dd\log\) on the torus,
+\begin{align}
+ 0&\longrightarrow\Gamma_A\longrightarrow\fP_A(a,q)
+       \longrightarrow L_A\longrightarrow0,\label{eq:periodseq}\\
+ \covol\fP_A(a,q)&=\frac{\Pi_A}{\nu_A}(2aq)^k|\det H_{A,k}|.
+                                                       \label{eq:volume}
+\end{align}
+The positive Betti to de Rham comparison modulo \(F^0\) is an
+isomorphism over \(\R\).
+\end{theorem}
+\begin{proof}
+The even multiple \(a\widetilde x\) belongs to \(A(\R)^0\).
+Every real character line in the extension is a square of the
+half-parameter line. Its positive ray is intrinsic. The positive
+torus above \(A(\R)^0\) has contractible fibres and contains the
+specified lifts. Lifting paths gives \eqref{eq:periodseq}.
+In the Betti description of a \(1\)-motive as the pullback by
+the exponential, the conjugation-fixed lattice is exactly this
+group and the de Rham quotient is \(\Lie G_{A,q}\)
+\cite{Deligne,Jossen}. The comparison sends \((x,v)\) to \(v\).
+
+Replace the last \(k\) real rows by negative log norms of the
+characters of \(\exp v\) in the canonical metric. These are
+additive by the biextension law and continuous, thus real linear.
+Their restriction to torus directions changes only signs. They
+vanish on loops and on point columns give
+\[
+ -\log\|s_{a,q}(x)_y\|_\infty
+     =h_A(a\widetilde x,2q\widetilde y)=2aq\,h_A(x,y),
+\]
+since the finite norms are one. The matrix becomes block triangular
+with diagonal blocks the connected period matrix and \(2aqH_{A,k}\).
+The first determinant has absolute value \(\Pi_A/\nu_A\) by
+translation between components. Positive definiteness proves
+invertibility and the covolume formula.
+\end{proof}
+
+This is criticality in the real comparison sense of Scholl
+\cite[\S\S II,V]{Scholl}. It gives no assertion of regularity of
+the associated \(L\)-function. The doubled path convention of
+\cite{SACIII} gives a height block \(-2mH\) with log norms and
+extension parameter \(m\). Here we take negative log norms and
+parameter \(2q\). Equation \eqref{eq:volume} fixes all
+basis and component factors in our convention.
+
+\subsection{Local splitting and global extension data}
+The three homological graded pieces have weights \(0,-1,-2\)
+and are \(L_A\otimes\Q,\ H_1(A),\ \Hom(D_A,\Q(1))\).
+We use the quotient \(N_A(a)\) in \eqref{eq:twoextensions}.
+
+\begin{proposition}\label{prop:Euler}
+For \(p\ne\ell\) the rational Tate realization of \eqref{eq:mix}
+splits over \(G_{\Q_p}\) as the sum of its three graded pieces.
+With geometric Frobenius and the homological variable \(z\),
+\begin{equation}\label{eq:scholl}
+ L(\fM_A(a,q),z)=\zeta(z)^k\,\zeta(1+z)^k L(A,1+z).
+\end{equation}
+Equivalently the cohomological dual has function
+\(\zeta(s)^k\zeta(s-1)^k L(A,s)\). For the dual of \(N_A(a)\)
+the function is \(\zeta(s)^k L(A,s)\).
+\end{proposition}
+\begin{proof}
+A compact open subgroup of local points contains a finite-index
+open pro-\(p\) subgroup, by the formal group at the identity.
+Multiplication by \(\ell\) is invertible on the latter. Hence a
+nonzero multiple of any bounded point has compatible local
+\(\ell\)-power divisions. Its rational Kummer class vanishes.
+This splits the extension by the lattice, since the connecting
+map of the Tate realization is the Kummer map of its endpoints.
+For the torus extension use the same argument on \(A^\vee(\Q_p)\)
+for the parameters \(2q\widetilde y\), followed by Cartier
+duality \cite[\S1]{HS}. We may now take inertia invariants of
+an actual direct sum, including at bad primes. On \(\Q_\ell(1)\)
+geometric Frobenius acts by \(p^{-1}\), and the polarization gives
+\(V_\ell A=H^1_{\et}(\bar A,\Q_\ell)(1)\). This proves all factors.
+\end{proof}
+
+Globally the Kummer boundary of \(N_A(a)\) is \(a\kappa_\ell\)
+on \(V=L_A\otimes\Q_\ell\). To see injectivity, clear
+denominators. A zero class is killed by a common \(\ell\)-power
+in integral cohomology and Kummer injectivity modulo every
+\(\ell^n\) then kills the free completed point vector. For \(k>0\)
+the same map in exterior coordinates is
+\[
+ x_1\wedge\cdots\wedge x_k\longmapsto
+ \sum_{i=1}^k(-1)^{k-i}
+ (x_1\wedge\cdots\widehat{x_i}\cdots\wedge x_k)
+              \otimes a\kappa_\ell(x_i).
+\]
+Indeed \(\bigwedge^{k-1}V\simeq V^\vee\otimes\det V\), with the
+last slot used for evaluation. The determinant with this contraction
+retains the entire linear map. The bare determinant line does not.
+Thus one may suppress a choice of ordered generators while keeping
+the intrinsic lattice and extension.
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+The sequences \eqref{eq:twoextensions} give the three indicated
+weights. Specialize Theorem~\ref{thm:period} and
+Proposition~\ref{prop:Euler} to \(A=E\) and the full lattice.
+At zero the function
+\[
+ V_r(z)=(-2)^r\zeta(z)^r\bigl(z\zeta(1+z)\bigr)^r
+\]
+is a holomorphic unit with \(V_r(0)=1\) by
+\(\zeta(0)=-1/2\) and the residue at one. Thus the left side of
+\eqref{eq:singlelimit} is the limit of
+\[
+        V_r(z)\,\frac{z^{-r}L(E,1+z)}{\Omega_E R_E}.
+\]
+A finite nonzero limit is equivalent to exact order \(r\).
+Its prescribed value is equivalent to the coefficient assertion.
+The proof includes rank zero with empty lattices of point columns
+and trivial torus.
+\end{proof}
+
+We next compute the same determinant starting from
+\eqref{eq:relativeTriangle}, before the two multipliers have
+been introduced into the point and its dual.
+
+\section{The real realization and arithmetic Stokes}\label{sec:stokes}
+
+The lower row in the square defining \(N_E(a)\) changes the
+primitive real paths, especially when a mark is on the other
+real component. We compute this change using the top exterior
+power of the invariant paths in the original relative motive.
+Throughout this argument \(r\ge1\), and the marks are
+independent modulo torsion.
+
+\subsection{The relative extension and its exterior power}
+Let \(d=r+1\),
+\[
+ \cM=\cM_{1,r+1}(\C),\qquad m_0=(E;O,P_1,\dots,P_r),\qquad
+ \mathcal V=\cM-\{m_0\}.
+\]
+Use the analytic moduli stack with ordered distinct markings.
+At least one non-torsion mark ensures that \(m_0\) has trivial
+stabilizer, since a nonidentity automorphism fixing the origin
+has only a finite fixed subgroup. On \(\cM\) put
+\[
+ \mathbb W_m=H_1(C_m,S_m;\Z),\qquad
+ \mathbb L=\bigwedge^d\mathbb W,\qquad W=\mathbb W_{m_0},\
+ L=\mathbb L_{m_0}.
+\]
+There is an integral exact sequence
+\begin{equation}\label{eq:paths}
+ 0\to H_1(E,\Z)\to W\xrightarrow{\partial}
+                Y=\Z[S_E]^0\to0 .
+\end{equation}
+Orient \(Y\) by \([P_i]-[O]\). A path has endpoint minus
+starting point as boundary. As in Section~\ref{sec:surface}, sending that boundary to its Abel
+sum identifies \(W\) with the Betti realization of
+\([Y\xrightarrow{\AJ}E]\). The integral pairing by intersection
+with closed paths on the punctured curve gives
+\[
+ L=W^\vee\otimes\det W\simeq W^\vee(1)
+            \simeq H_1(E-S_E,\Z).
+\]
+Here \(\det W=\det H_1(E)\otimes\det Y\) retains the complex
+orientation. Equivalently the last group is the realization of
+the generalized Jacobian for the reduced modulus \(S_E\).
+Cartier duality gives the corresponding Tate module statement
+with the same twist at every coefficient prime \cite{Deligne,HS}.
+Thus we take an exterior power of coefficients before taking a
+single residue.
+
+\begin{lemma}\label{lem:residue}
+With complex conjugation denoted by \(c\), restriction to the
+oriented link gives
+\[
+ (H^{2d-1}(\mathcal V,\mathbb L)/\tors)^{c=(-1)^d}
+               \xrightarrow[\sim]{\Res} L^+=\Z\delta ,
+\]
+where \(\delta\) is a primitive generator of
+\(\bigwedge^d W^+\), with the orientation specified below.
+\end{lemma}
+\begin{proof}
+On a full level cover of level at least three, the initial modular
+curve is noncompact, of cohomological dimension one for local
+systems. Each of the \(r\) forgetful fibrations has a punctured
+elliptic curve as fibre and adds at most one by Leray. Transfer for
+the finite cover therefore makes \(H^{2d-1}(\cM,\mathbb L)\)
+torsion, since \(2d-1>d\). The link exact sequence has next map
+the point Gysin \(L\to H^{2d}(\cM,\mathbb L)\).
+This map vanishes integrally. Fix the underlying curve and all
+marks except the last one. The point inclusion factors through
+the smooth noncompact curve obtained by varying the last point.
+Its map to the stack is the base change of the inclusion of the
+previous marked object, a proper map (a finite cover of the
+residual gerbe followed by a closed immersion). The point Gysin
+factors through ordinary \(H^2\) of this noncompact curve with
+the pulled back coefficients, which vanishes. Equivalently a
+path from the removed point to a collision, with its coefficient
+transported along the open arc, gives the dual locally finite
+cycle with the prescribed residue.
+
+The target \(L\) is free. Thus residue is an isomorphism after
+dividing the source by torsion. Conjugation has degree \((-1)^d\)
+on the link. On \(W_\Q\) there is one negative direction and
+\(d\) positive directions by \eqref{eq:paths}. The invariant
+lattice \(W^+\) is saturated, so its top wedge is primitive and
+spans \(L^+\). This proves the assertion without dividing by two.
+\end{proof}
+
+\subsection{The real index and the flux}
+Let
+\[
+ d_\infty=\#\im\big(Y\xrightarrow{\AJ} E(\R)
+                      \longrightarrow\pi_0 E(\R)\big),
+ \qquad \nu=\#\pi_0 E(\R).
+\]
+Then \(\partial W^+\) is the kernel of the component map on \(Y\).
+Indeed integrating \(\omega_E\) realizes \(W\) as the pullback
+of \(\C\to E(\C)\) by \(\AJ\). An invariant lift is precisely a
+real logarithm, which exists on \(E(\R)^0\). Its ambiguity is the
+primitive positive real loop \(e\), of period \(\Omega_E/\nu\).
+Orient \(\delta\) by \(e\) followed by a positively oriented
+basis of this kernel lifted to \(W^+\). Put
+\begin{align*}
+ l(z)&=\Re\int_z\omega_E,\qquad
+ b_i(z)=h_E(P_i,\AJ(\partial z)),\\
+ \mathcal H&=l\wedge b_1\wedge\cdots\wedge b_r,\qquad
+ R_P=\det(h_E(P_i,P_j)).
+\end{align*}
+
+\begin{theorem}[Arithmetic Stokes formula]\label{thm:stokes}
+Extend \(\mathcal H\) flatly over a small ball at \(m_0\).
+Let \(\chi\) be a smooth cutoff there, one near the centre and
+zero near the outer boundary. If \(\Res\alpha=n\delta\) in
+Lemma~\ref{lem:residue}, then
+\begin{equation}\label{eq:stokes}
+ \boxed{\quad\St(\alpha)=
+ \int_{\mathcal V}(-\dd\chi)\wedge\mathcal H(\alpha)
+ =\mathcal H(\Res\alpha)=n\,\frac{d_\infty}{\nu}\Omega_E R_P .\quad}
+\end{equation}
+Here \(\mathcal H(\alpha)\) contracts the local coefficients. All
+integers \(n\) occur.
+\end{theorem}
+\begin{proof}
+On the annulus the integrand is
+\(-\dd(\chi\mathcal H(\alpha))\) for a closed de Rham representative.
+The inner boundary has the opposite orientation, giving
+\(+\mathcal H(\Res\alpha)\). In the oriented columns for \(\delta\)
+all \(b_i\) vanish on \(e\). Their remaining matrix is the height
+matrix times a basis matrix of \(\partial W^+\) in \(Y\).
+Its latter determinant is \(d_\infty\), which proves the formula.
+Surjectivity follows from Lemma~\ref{lem:residue}.
+\end{proof}
+
+\begin{corollary}[The integral map on real paths]\label{cor:pathindex}
+Let \(j=[L_E:\pi_S Y]\) and let \(\alpha_0\) have residue
+\(\delta\). There is an injection \(W^+\to\fP_E(a,q)\)
+with finite cokernel of order \(a j d_\infty\). For the full
+lattice on the target one has
+\begin{equation}\label{eq:stokesvolume}
+ \boxed{\qquad C_E=\frac{(2aq)^r}{j^2d_\infty}\St(\alpha_0).\qquad}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Represent a fixed path by its boundary \(y\) and its real
+logarithm \(v\). Over \(a v\) in the Lie algebra of the base
+there is exactly one real logarithm of
+\(s_{a,q}(\pi_S y)\). Indeed any lift of \(a v\) exponentiates
+into the positive part of the extension. The ratio to the desired
+endpoint belongs to a positive split torus whose real exponential
+is bijective. Uniqueness makes this assignment additive. It
+multiplies the loop by \(a\), and its map on boundaries is
+\(\pi_S|_{\partial W^+}\). The latter has index \(j d_\infty\)
+in \(L_E\). The two short exact sequences of paths prove the
+index assertion. For the determinant both height arguments use
+the marked lattice, so \(R_P=j^2R_E\). Comparing
+\eqref{eq:singleperiod} and \eqref{eq:stokes} proves
+\eqref{eq:stokesvolume}.
+\end{proof}
+
+The index in the homomorphism of paths involves one copy of \(j\).
+The second copy in the flux comes from the height rows. In rank
+zero the connected period in \eqref{eq:singleperiod} already
+describes the whole positive lattice.
+
+\subsection{The primitive five-class and differential forms for 389a1}
+For this example only, \(a\) denotes the primitive real period
+and \(t_O=-x/y\) is the local parameter at \(O\). Use periods \(a,ia'\), with \(\Omega_E=2a\). The real curve has
+two components, \(P\) on the bounded one and \(Q\) on the identity
+component, as seen by completing the square. In a basis \(e,f,p,q\)
+of \(W\) the integrals are \(a,ia',x_P+ia'/2,x_Q\) with the last
+two real parts real logarithmic coordinates. Thus \(c\) sends this
+basis to \(e,-f,p-f,q\). In particular
+\[
+ W^+=\Z e+\Z(2p-f)+\Z q,\qquad
+ \delta=e\wedge(2p-f)\wedge q,\qquad
+ \delta\wedge p=e\wedge f\wedge p\wedge q .
+\]
+Consequently \(d_\infty=\nu=2\), and the integral anti-invariant
+five-classes give precisely \(\Omega_E R_E\Z\).
+The class remains primitive even though its closed path on the
+filled elliptic curve projects, up to orientation, to \(2e\).
+
+Here one can produce the height rows from rational differentials
+before evaluating the determinant. Put \(\omega=\dd x/(2y+1)\),
+\(r_0=(x+y)/x\), and for \(T=P_i,\ i=0,1\), put
+\begin{equation}\label{eq:third}
+ \nu_T=-\frac{y}{x-i}\omega,\qquad
+ \theta_T=\nu_T+\dd\log r_0+\omega,\qquad
+ l_T(z)=\Re\int_z\theta_T .
+\end{equation}
+The divisor of \(r_0\) is \([-Q]+[Q-P]-[-P]-[O]\).
+The residues of \(\nu_T\) at \(O,-T\) are \(1,-1\).
+Thus the new forms are regular at \(O,P,Q\) and the remaining
+residues are integral. Detours add only imaginary periods to these
+integrals. We claim that
+\begin{equation}\label{eq:rows}
+ l_T-\frac{l_T(e)}a\,l=h_E(T,\AJ\partial\,\cdot\,).
+\end{equation}
+To see this, normalize the archimedean Green function \(L_\infty\)
+for the origin to have expansion \(-\log|w|+o(1)\) in
+\(w=\int_O^Z\omega\). Put
+\(F_T(Z)=L_\infty(Z+T)-L_\infty(Z)-L_\infty(T)\).
+The curvature terms cancel, and \(2\partial F_T-\nu_T\)
+is holomorphic, hence a real multiple of \(\omega\) by conjugation.
+The function \(F_T+\log|r_0|\) has limit zero at \(O\)
+since \(r_0=1-1/t_O\). Its logarithmic correction vanishes at
+\(P,Q\) because \(r_0(P)=-1,\ r_0(Q)=1\) by continuation.
+Subtracting the loop period therefore gives the differences of
+this function at the endpoints. For \(U,T\in\{P,Q\}\), the points
+\(U,T,U+T\) have integral coordinates, including \(P+Q=(-2,-1)\).
+The curve has only an \(I_1\) bad fibre. The local height formula
+\(H(Z)/2=\log d(Z)+L_\infty(Z)\) for this model, with
+\(x(Z)\) of reduced denominator \(d(Z)^2\), gives
+\(F_T(U)=h_E(T,U)\) \cite[local height formula]{Z389}.
+This proves \eqref{eq:rows} by additivity on boundaries. Hence
+\(l\wedge l_P\wedge l_Q=\mathcal H\). In particular the integral
+in \eqref{eq:stokes} has degree \(1+5=6\).
+
+Put \(A=L''(E,1)/(2\Omega_E)\). The analytic value \(L''(E,1)/2\) determines a unique real residue
+\((A/R_E)\delta\) under this identification. Its integrality is
+an additional assertion. No choice of cutoff can imply it.
+
+\section{Finite realizations of the point motive and arithmetic cohomology}\label{sec:sac}
+
+The primitive class of \eqref{eq:relativeTriangle} has a finite
+realization before a bounded lift is chosen. We first impose
+Kummer local conditions on this class. We then compare the result
+with the finite labels of synthetic arithmetic cohomology and
+explain what changes when we use the doubled paths of the real
+comparison.
+
+\subsection{The finite realization of a marked divisor}
 Let \(n=\ell^a\), \(a\ge1\), and let \(k\) be a number field in
 this section. Write \(H_{\cM}^2(X)=H^2_{\cM}(X,\Z(1))\).
 The vanishing of \(H^3_{\cM}(X,\Z(1))\) for smooth \(X\)
@@ -734,8 +1524,14 @@ SAC II. Fix a positive rectangle \(\mathcal D\) with two active axes
 and an admissible set \(\Sigma\) containing the archimedean places,
 those above \(2\ell\), bad reduction and the required ramification
 places. Outside \(\Sigma\) the Kummer conditions are unramified.
-Write \(W_{\mathcal D}\) for its exact functor on finite labels.
-It is important to use the finite coefficient construction.
+Write \(W_{\mathcal D}\) for the
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L208-L244}{finite-label functor of SAC II}.
+For a finite abelian group \(B\), it uses partitions of the unit
+in the Boolean algebra sheaf of \(\mathcal D\), indexed by \(B\),
+modulo labels from the common Boolean subalgebra. Refinement
+defines addition. The two properties we use are exactness in
+\(B\) and the normalized length \(\log\# B\).
+Tensoring a rational space of sections with \(B\) would give zero.
 
 To specify the middle term, choose local extensions
 \[
@@ -752,7 +1548,8 @@ obtained by Laurent restriction followed by change of coefficients,
 using the notation for the complexes in \cite{SACII}.
 
 \begin{theorem}[Sphere and Selmer conditions]\label{thm:sac}
-Assume the finite-label exactness and the two-axis Selmer comparison
+Assume the finite-label exactness and the
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L376-L435}{two-axis Selmer comparison}
 of \cite{SACII}. There is a natural exact sequence
 \begin{equation}\label{eq:sac}
 \begin{split}
@@ -784,13 +1581,50 @@ isomorphisms compatible with reduction, giving an isomorphism of
 the two inverse systems without commuting a functor with a limit.
 \end{proof}
 
-More generally, if the sphere maps generate a subgroup
-\(\Gamma\subset E(k)\), the quotient of the middle term by their
-images is an extension of \(W_{\mathcal D}(\Sha[n])\) by
-\(W_{\mathcal D}(E(k)/(\Gamma+nE(k)))\).
-This follows by quotienting \eqref{eq:sac}. It separates a failure
-of saturation from a genuine torsor. In the length convention of
-SAC II a full set of generators leaves length \(\log\#\Sha[n]\).
+\begin{corollary}[The two defects of a list of sphere maps]\label{cor:twodefects}
+Assume the comparison in Theorem~\ref{thm:sac}. For independent
+marks let \(\Gamma=\sum_i\Z P_i\subset E(k)\) and set
+\[
+ \Psi_n:W_{\mathcal D}\big((H^2_{\cM}(J)/n)^{\oplus r}\big)
+  \xrightarrow{\ W_{\mathcal D}(\sum f_i^*)\ }
+ W_{\mathcal D}(H^2_{\cM}(E^\circ)/n)
+  \xrightarrow{\ \kappa_{\mathcal D,n}\ } K_{\mathcal D,n}.
+\]
+Then
+\begin{align}
+ \ker\Psi_n&\simeq W_{\mathcal D}
+       \big((\Gamma\cap nE(k))/n\Gamma\big),\label{eq:sphereker}\\
+ 0\ \longrightarrow\ W_{\mathcal D}\big(E(k)/(\Gamma+nE(k))\big)
+ &\longrightarrow \operatorname{coker}\Psi_n
+ \longrightarrow W_{\mathcal D}\big(\Sha(E/k)[n]\big)
+ \longrightarrow 0 .\label{eq:spherecoker}
+\end{align}
+\end{corollary}
+\begin{proof}
+The integral map before reduction identifies the source lattice
+with \(\Gamma\) by \eqref{eq:pullall}. The kernel of
+\(\Gamma/n\Gamma\to E(k)/nE(k)\) is the intersection quotient
+displayed above. Taking its image and then the quotient in
+\eqref{eq:sel} gives the other sequence by exactness of the
+finite-label functor.
+\end{proof}
+
+If \(E(k)[\ell]=0\) and the index of the marks in the free
+quotient is prime to \(\ell\), the point map modulo \(n\) is
+an isomorphism. In that case the sphere sequence itself reads
+\begin{equation}\label{eq:directsac}
+\boxed{\begin{aligned}
+ 0\longrightarrow W_{\mathcal D}
+        \big((H^2_{\cM}(J)/n)^{\oplus r}\big)
+        &\xrightarrow{\ \Psi_n\ }K_{\mathcal D,n}\\
+        &\longrightarrow W_{\mathcal D}(\Sha(E/k)[n])
+          \longrightarrow 0 .
+\end{aligned}}
+\end{equation}
+In the length convention of SAC II the remaining term has length
+\(\log\#\Sha(E/k)[n]\). In general the kernel and the point
+quotient in \eqref{eq:sphereker}--\eqref{eq:spherecoker} must
+also be retained.
 
 \subsection{Why a doubled period column requires care}\label{sec:doublepoint}
 
@@ -826,6 +1660,44 @@ the primitive point class. Reduction by \([2]\) would give the
 doubled class again. This observation concerns the projected global
 point classes only.
 
+\subsection{Where real loops enter a strict Selmer condition}
+Let \(J'\) be a semiabelian extension as in \eqref{eq:mix} over
+\(\Q\), with bounded local subgroups \(D_p\) at finite places.
+Enlarge the finite set \(\Sigma_f\) to contain \(\ell,2\), bad
+primes and primes required by the markings. Write
+\(\Sigma=\Sigma_f\cup\{\infty\}\). For \(n=\ell^a\) put
+\(F_{p,n}=[D_p\xrightarrow{[n]}D_p]^{0,1}\) and define
+\begin{equation}\label{eq:strict}
+\begin{split}
+ C_n=\operatorname{fib}\bigg(
+ R\Gamma(G_{\Q,\Sigma},J'[n])\oplus\bigoplus_{p\in\Sigma_f}F_{p,n}
+   \xrightarrow{\mathrm{res}-j}\ &
+ \bigoplus_{p\in\Sigma_f}R\Gamma(\Q_p,J'[n])\\[-2pt]
+ &{}\oplus R\Gamma(\R,J'[n])\bigg).
+\end{split}
+\end{equation}
+Here \(j\) is induced by the local multiplication sequence, with
+no term at the real place. Use ordinary real cochains. If
+\(J'(\Q_p)/D_p\) is torsion free, the finite local maps are
+isomorphisms in degree zero and injections in degree one. The
+long exact sequence therefore gives
+\[
+ 0\to J'(\R)[n]/\im J'(\Q)[n]\to H^1C_n
+       \to\Sel_n^{\mathrm{bd},0_\infty}(J')\to0 ,
+\]
+where the right group consists of global classes in the indicated
+Galois cohomology, bounded at finite places and zero at infinity.
+For a lattice path \((x,v)\) with bounded endpoint set
+\(D_n=\exp(v/n)\). This is algebraic, being in a finite division
+fibre. The cocycle \(\sigma D_n-D_n\), local endpoint witnesses
+and the zero real primitive give a relative class. For a loop it
+is a global coboundary, but subtracting this coboundary changes the
+real primitive to \(-D_n\). This is exactly the left term. The
+finite Selmer group in \eqref{eq:sel} and the relative complex
+\eqref{eq:strict} have different real conditions. This calculation
+explains why simply discarding coboundaries before taking the
+relative complex loses period information.
+
 \subsection{What the two boundary coordinates encode}
 For clarity we record a geometric interpretation of the two axes.
 Suppose a system of sections as in \cite{SACI} is given with
@@ -838,7 +1710,7 @@ The remaining torus \(T_0=\Gm^2\) acts by
 \((r,t)[z:a:c:w]=[z:ta:rc:rtw]\). The chart
 \(J_*=\{z+a+c-w\ne0\}\) is isomorphic to \(J\) by a change of
 basis in one ruling, since the defining bilinear form has rank two.
-It meets every geometric orbit: \(z+ta+rc-rtw\) is a nonzero
+It meets every geometric orbit since \(z+ta+rc-rtw\) is a nonzero
 Laurent polynomial. Thus \(J_*\to[Y_0/T_0]\) is a smooth cover with
 arrows \((x,g)\) for \(x,gx\in J_*\). On \(z\ne0\), the boundary
 coordinates \(c/z,a/z\) are scaled by \(r,t\) independently.
@@ -854,17 +1726,92 @@ the trace pairing, and the latter is acyclic, being
 \(\mathcal O(-1,1)\). Thus this geometric description alone cannot
 reconstruct the arithmetic coefficient system or its local maps.
 
-\section{The oriented six-point model on 389a1}\label{sec:six}
+\subsection{A finite diagram of sections from a boundary branch}
+We can go in the other direction for a specified finite diagram
+of rational pole bounds. This construction displays explicitly
+the additional choices. Compactify a boundary line of \(J\)
+to \(C=\PP^1_\Q\) and choose an affine coordinate \(x\), with
+point at infinity \(\infty_0\). Put distinct rational labels
+\(a_\alpha\) on this line. For a finite partially ordered family
+of integral divisors \(D_B=\sum b_\alpha(B)[a_\alpha]\)
+use the componentwise order and put
+\(L_B=\prod_\alpha(x-a_\alpha)^{b_\alpha(B)}\).
+Signed bounds are allowed.
 
-We give the additional construction of \cite[appendix on local
-frames]{Z389} explicitly. Its purpose is to retain the order of
-the two height columns and the finite characters on the same
-algebraic group. The example of 389a1 in \cite{OA} compares the
-twists \(1,-2,-1,-1\), while \cite{SACIII} gives a general
-construction with bounded lifts in a toric extension. The following
-choice of reduced modulus, integral characters and ordered frames
-is additional data in our realization. We do not claim priority
-for generalized Jacobians or the height construction.
+\begin{proposition}\label{prop:modulus}
+There is a contravariant diagram of effective motives with
+modulus \(N_B\) such that, in the coefficient theory
+\(\mathbf M\mathcal O\) of \cite{KM},
+\[
+ \Hom(N_B,\mathbf M\mathcal O[i])
+      \simeq H^i(C,\mathcal O(D_B-[\infty_0])) .
+\]
+In degree zero the transitions for \(B\le B'\) are the inclusions
+\[
+ \{g/L_B:\ \deg g<\deg D_B\}
+ \ \longrightarrow\
+ \{g'/L_{B'}:\ \deg g'<\deg D_{B'}\},\qquad
+                  g'=g\,L_{B'}/L_B,
+\]
+where the numerators are polynomials, with zero always allowed.
+\end{proposition}
+\begin{proof}
+Choose a common lower bound \(D_*\) supported on the labels with
+\(\deg D_*\le0\). Choose a reduced divisor \(Z\) of
+\(1-\deg D_*\) other finite rational points. Write
+\(R_0=\sum_\alpha[a_\alpha]\) and \(F_B=R_0+D_B-D_*\).
+Use the relative motive with modulus
+\[
+ N_B=\operatorname{cofib}\bigl(M(Z,\varnothing)
+                       \longrightarrow M(C,F_B)\bigr).
+\]
+The maps of modulus pairs for increasing bounds go from \(F_{B'}\)
+to \(F_B\) and are the identity on \(Z\). On this smooth curve
+in characteristic zero the modulus realization of
+\cite[Theorems 1.1 and 1.3]{KM} gives the sheaf
+\(\mathcal O(F_B-(F_B)_{\rm red})=\mathcal O(D_B-D_*)\).
+Restriction to \(Z\) and the divisor sequence give
+\(\mathcal O(D_B-D_*-Z)\) for the relative object.
+Fix a single linear equivalence \(D_*+Z\sim[\infty_0]\) on
+\(\PP^1\), which works for the whole diagram. The pole condition
+on a rational function now gives the displayed space. Inclusion
+of rational functions proves the formula for transitions.
+\end{proof}
+
+On two axes one can take exterior products of these diagrams.
+There is a separate geometric operation that changes the ratio of
+contact orders. Replace each isomorphism of lines with section
+in \eqref{eq:logarrows} by an isomorphism from its \(N\)-th
+tensor power to the target. Its equations are
+\(X_1=\rho X_0^N,\ Y_1=\eta Y_0^N\). The orders multiply under
+composition. For \(N=p^h\) the Frobenius graph over \(\F_p\),
+with axes interchanged, has local equation \(u=v^N\) in centred
+coordinates. The order of \(u^i v^j\) in units of the first
+parameter is \(i+j/N\). For a sum one may use \(u=\lambda v^N\)
+with \(\lambda\) indeterminate to prevent cancellation of initial
+terms. A unit in the original groupoid preserves contact orders.
+
+These examples realize specified transitions and rational depths.
+The labels, the two-axis arithmetic complexes and the local
+restriction maps in Theorem~\ref{thm:sac} require further data.
+In particular \eqref{eq:bifil} alone supplies no Galois action
+and gives no global product formula.
+
+\section{An oriented six-point realization of the motive on 389a1}\label{sec:six}
+
+The three points \(O,P,Q\) suffice for the relative Betti
+extension and its exterior residue. We now enlarge the modulus
+to record identities among the points and to specify the lifts
+on which split characters are evaluated. This produces the
+following additional data in our model of \cite[appendix on
+local frames]{Z389}. The
+\href{https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L12581-L12612}{conductor-389 comparison}
+in \cite{OA} uses twists \(1,-2,-1,-1\), and the
+\href{https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L819-L865}{general construction} in
+\cite{SACIII} uses bounded lifts in a toric extension.
+Here the specific reduced modulus, integral change of characters
+and assignment of CM labels can all be written on one generalized
+Jacobian.
 
 \subsection{The six places and three scalar characters}
 With the notation of Section~\ref{sec:maps}, take the reduced
@@ -877,7 +1824,7 @@ modulus supported on the six distinct rational points
 \]
 These coordinates follow from the tangent and chord law on the
 displayed model. Here \(T_0\) denotes a point, independent of the
-torus used in the preceding subsection. Write
+torus used in Section~\ref{sec:sac}. Write
 \[
  \Theta=\mathcal O_E([O]),\qquad
  \cP_{X,U}=\Theta_{X+U}\otimes\Theta_O\otimes
@@ -979,12 +1926,57 @@ direction \(K'\) cannot determine the coefficient of \(B'\).
 This is why recording a primitive exterior class is useful and
 why it does not by itself prove the analytic comparison.
 
+\subsection{Comparison with the three-weight motive}
+Let \(M_h=[\,\Z C+\Z B'\to G_{P,Q}\,]\) be the projection
+of the indicated two columns of \eqref{eq:mark}. Use the
+identification of its lattice with \(L_E\) given by
+\(C\mapsto Q,\ B'\mapsto-P\).
+
+\begin{proposition}\label{prop:sixisog}
+Under \eqref{eq:389input}, for every admissible \(q\) there is an
+isogeny
+\[
+ M_h\longrightarrow\fM_E(2,q)
+\]
+with this lattice map, multiplication by \(2\) on \(E\) and by
+\(4q\) on the two-dimensional torus in the \(P,Q\) coordinates.
+The ordered lattice map preserves the positive determinant.
+\end{proposition}
+\begin{proof}
+All geometric component groups of this curve are trivial. The
+smooth part of its minimal equation is its N\'eron model, with
+only an \(I_1\) bad fibre. On it the rigidified origin line and
+the two addition laws give the extended Poincar\'e bundle. One
+can check the integral normalization by extending each generic
+biextension identity. The divisor of a rational isomorphism
+between the two line bundles is vertical. Each fibre of a power
+of this smooth group is irreducible, so this divisor is pulled
+back from the base. Rigidification at the origin makes each
+coefficient zero.
+
+For \(X,U\in\{P,Q\}\), the three sections \(X,U,X+U\)
+avoid \(O\) at every finite place by the integral coordinates
+in Section~\ref{sec:stokes}. The vector \(e_O\) is integral and
+primitive by the minimal parameter. Thus \(j_U(X)\) generates
+the integral fibre at every finite place. The biextension laws
+send \(v_U\in\cP_{X,U}^\times\) to
+\(v_U^{\otimes4q}\in\cP_{2X,2qU}^\times\). These maps give the
+asserted homomorphism of algebraic groups. On the chosen lifts
+each resulting vector is the square of a generator of
+\(\cP^{\rm N}_{2X,qU}\), hence agrees with \eqref{eq:mix}.
+Inverses handle the negative column. The maps on all graded
+pieces are isogenies, and the orientation follows from
+Proposition~\ref{prop:six}.
+\end{proof}
+
+In particular the height part of the six-point model realizes
+the same rational \(1\)-motive as the intrinsic construction.
+The next question concerns the two remaining split coordinates.
+
 \subsection{What the Euler factors forget}\label{sec:forget}
 There is a precise way to test whether the incidence between the
 CM labels and the split characters can be recovered. Work on
-\(Y=\Z C+\Z B'+\Z K'\) with coordinates \(c,b,s\). Let
-\(M_h=[\,\Z C+\Z B'\to G_{P,Q}\,]\) retain the first coordinate
-of \eqref{eq:mark}. For each \(t\in\Z\) put
+\(Y=\Z C+\Z B'+\Z K'\) with coordinates \(c,b,s\). For each \(t\in\Z\) put
 \[
  M_t=[\,Y\to G_{P,Q}\times\Gm^2\,],\qquad
  (c,b,s)\longmapsto(c\widetilde Q-b\widetilde P,5^{c+tb},81^s).
@@ -1013,8 +2005,7 @@ their exterior product by four, with the finite sign reversed.
 Both restrictions with first argument \(C\) are independent of
 \(t\). The finite reading on \((B',K')\) is \(tL_0\).
 
-Use the homological convention of Proposition~\ref{prop:Euler}
-below. For \(\ell\ne p\), write \(P_p(M,T)\) for
+Use the homological convention of Proposition~\ref{prop:Euler}. For \(\ell\ne p\), write \(P_p(M,T)\) for
 \(\det(1-T\Fr_p\mid (V_\ell M)^{I_p})\). At 3 and 5 the height
 part is unramified since \(E\) has good reduction there and the
 frames are units. Indeed their orders are
@@ -1065,172 +2056,193 @@ does not assert that their arithmetic cohomology cannot distinguish
 the family. A geometric definition of the extra \((B',K')\) test
 on the original CM tower would require further work.
 
-\section{The three-weight motive and its period determinant}\label{sec:motive}
+\subsection{A height integral in arbitrary rank}\label{sec:green}
 
-\subsection{Removing an ordered basis}
-Let \(A\) be a product of \(g\) elliptic curves with the product
-principal polarization. Put \(L_A=A(\Q)/\tors\),
-\(D_A=A^\vee(\Q)/\tors\), of rank \(k\). One can also use
-corresponding independent sublattices of rank \(k\) under the
-polarization. Use the Poincar\'e pairing with the sign of
-\(\cP\) in Section~\ref{sec:six}, so that the height of the
-biextension, evaluated on a point and its polarized image, is
-\(H\). Indeed the height of \(\Theta\) is \(H/2\), and its
-biextension has height \((H(X+Y)-H(X)-H(Y))/2\).
-
-Choose an even integer \(a>0\) annihilating rational torsion on
-\(A\). Choose \(q>0\) killing rational torsion on \(A^\vee\) and
-all geometric component groups of its N\'eron model at finite
-places. Barsotti--Weil duality gives an extension
+There is a complementary description of the determinant in
+\eqref{eq:stokes}. Let \(T=E(\C)\) with Haar probability, let
+\(g\) be the even mean-zero Green function of \(O\) with singularity
+\(-\log|w|\), and write
+\(D_Ug(Z)=g(Z)-g(Z-U)\), \(D_U^*=D_{-U}\).
+For nonzero \(U,V\in E(\Q)\) choose a rational frame
+\(s_{UV}\in\cP_{U,V}^\times\), using \(j_V\) of
+Proposition~\ref{prop:six} on this curve. Set
 \[
- 0\to T_A=\underline{\Hom}(D_A,\Gm)\to G_{A,q}\to A\to0
+ \ell_{UV}(Z)=
+ \log\left|\frac{j_V(Z+U-V)}{j_V(Z-V)s_{UV}}\right|
+                    -\sum_{p<\infty}\log\|s_{UV}\|_p .
 \]
-whose pushout by \(y\in D_A\) corresponds to \(2q\widetilde y\).
-Tildes here denote arbitrary representatives. The Poincar\'e
-biextension extends uniquely to
-\(\mathcal A\times(\mathcal A^\vee)^0\) over \(\Z\)
-\cite[Exp.~VIII, 7.1(b)]{SGA7}. Thus
-\[
- I_{x,y}=\cP^{\rm N}(a\widetilde x,q\widetilde y)
-\]
-is an invertible \(\Z\)-module. Its generators differ by a sign.
-For any generator \(g_{x,y}\) the square \(g_{x,y}^{\otimes2}\)
-therefore defines a distinguished element in
-\(\cP^{\rm N}(a\widetilde x,2q\widetilde y)\).
-Both addition laws carry generators to generators up to sign,
-so the squares are compatible in both variables. In particular
-we obtain a homomorphism \(s_{a,q}\) and a Deligne \(1\)-motive
-in degrees \(-1,0\),
-\begin{equation}\label{eq:mix}
- \boxed{\quad\fM_A(a,q)=[\,\underline{L_A}\xrightarrow{s_{a,q}}
-                       G_{A,q}\,],\qquad
-        s_{a,q}(x)_y=g_{x,y}^{\otimes2}.\quad}
+The ratio is a scalar by the first biextension law. Rescaling the
+frame changes the expression by zero by the product formula.
+The metric gives
+\(\log\|j_V(Z)\|_\infty=-g(Z+V)+g(Z)+\mathrm{const}_V\).
+Taking differences and adding the finite norms gives
+\begin{equation}\label{eq:heightkernel}
+ \ell_{UV}(Z)=h_E(U,V)+D_U^*D_Vg(Z).
 \end{equation}
-The use of \(\Z^\times=\{\pm1\}\) matters. Over a number field
-one cannot discard the units in this fashion. The lifts are
-bounded at every finite place. No section of \(G_{A,q}\) on all
-of \(A\) was used.
 
-For the full lattices, functoriality of the biextension for
-\(f:A\to A'\) and \(f^\vee\) gives functoriality of \eqref{eq:mix}
-with common multipliers. Changing \((a,q)\) to \((ha,jq)\)
-gives an isogeny with identity on the source lattice, \([h]\) on
-the abelian part and \([hj]\) on the torus. These multipliers
-must be retained in integral statements.
-
-\subsection{The real comparison}
-Let \(\nu_A=\#\pi_0 A(\R)\), \(\Pi_A\) the product of full real
-periods, and \(H_{A,k}\) the height matrix of the two chosen
-lattices. Set
+\begin{proposition}\label{prop:mean}
+If \(r\ge2\), for every \(\Delta\in T\),
 \[
- \fP_A(a,q)=\{(x,v)\in L_A\times\Lie G_{A,q}(\R):
-                         \exp(v)=s_{a,q}(x)\},\qquad
- \Gamma_A=H_1(A(\R)^0,\Z).
+ \int_{\sum_i Z_i=\Delta}\det[\ell_{P_iP_j}(Z_i)]_{i,j=1}^r
+                                       \,\dd\mu_\Delta=R_P,
 \]
-
-\begin{theorem}[The period lattice]\label{thm:period}
-In minimal differential coordinates on the base and character
-coordinates \(\dd\log\) on the torus,
-\begin{align}
- 0&\longrightarrow\Gamma_A\longrightarrow\fP_A(a,q)
-       \longrightarrow L_A\longrightarrow0,\label{eq:periodseq}\\
- \covol\fP_A(a,q)&=\frac{\Pi_A}{\nu_A}(2aq)^k|\det H_{A,k}|.
-                                                       \label{eq:volume}
-\end{align}
-The positive Betti to de Rham comparison modulo \(F^0\) is an
-isomorphism over \(\R\).
-\end{theorem}
-\begin{proof}
-The even multiple \(a\widetilde x\) belongs to \(A(\R)^0\).
-Every real character line in the extension is a square of the
-half-parameter line. Its positive ray is intrinsic. The positive
-torus above \(A(\R)^0\) has contractible fibres and contains the
-specified lifts. Lifting paths gives \eqref{eq:periodseq}.
-In the Betti description of a \(1\)-motive as the pullback by
-the exponential, the conjugation-fixed lattice is exactly this
-group and the de Rham quotient is \(\Lie G_{A,q}\)
-\cite{Deligne,Jossen}. The comparison sends \((x,v)\) to \(v\).
-
-Replace the last \(k\) real rows by negative log norms of the
-characters of \(\exp v\) in the canonical metric. These are
-additive by the biextension law and continuous, thus real linear.
-Their restriction to torus directions changes only signs. They
-vanish on loops and on point columns give
-\[
- -\log\|s_{a,q}(x)_y\|_\infty
-     =h_A(a\widetilde x,2q\widetilde y)=2aq\,h_A(x,y),
-\]
-since the finite norms are one. The matrix becomes block triangular
-with diagonal blocks the connected period matrix and \(2aqH_{A,k}\).
-The first determinant has absolute value \(\Pi_A/\nu_A\) by
-translation between components. Positive definiteness proves
-invertibility and the covolume formula.
-\end{proof}
-
-This is criticality in the real comparison sense of Scholl
-\cite[\S\S II,V]{Scholl}. It gives no assertion of regularity of
-the associated \(L\)-function. The doubled path convention of
-\cite{SACIII} gives a height block \(-2mH\) with log norms and
-extension parameter \(m\), as opposed to the negative log norms
-and parameter \(2q\) here. Equation \eqref{eq:volume} fixes all
-basis and component factors in our convention.
-
-\subsection{Local splitting and global extension data}
-The three homological graded pieces have weights \(0,-1,-2\)
-and are \(L_A\otimes\Q,\ H_1(A),\ \Hom(D_A,\Q(1))\).
-Write \(N_A(a)=[\,\underline L_A\xrightarrow{a}A\,]\) for the
-quotient by the torus, using multiplication on representatives.
-
-\begin{proposition}\label{prop:Euler}
-For \(p\ne\ell\) the rational Tate realization of \eqref{eq:mix}
-splits over \(G_{\Q_p}\) as the sum of its three graded pieces.
-With geometric Frobenius and the homological variable \(z\),
-\begin{equation}\label{eq:scholl}
- L(\fM_A(a,q),z)=\zeta(z)^k\,\zeta(1+z)^k L(A,1+z).
-\end{equation}
-Equivalently the cohomological dual has function
-\(\zeta(s)^k\zeta(s-1)^k L(A,s)\). For the dual of \(N_A(a)\)
-the function is \(\zeta(s)^k L(A,s)\).
+where the first \(r-1\) variables have independent Haar probability.
+For \(r=1\) take the mean over the whole torus.
 \end{proposition}
 \begin{proof}
-A compact open subgroup of local points contains a finite-index
-open pro-\(p\) subgroup, by the formal group at the identity.
-Multiplication by \(\ell\) is invertible on the latter. Hence a
-nonzero multiple of any bounded point has compatible local
-\(\ell\)-power divisions. Its rational Kummer class vanishes.
-This splits the extension by the lattice, since the connecting
-map of the Tate realization is the Kummer map of its endpoints.
-For the torus extension use the same argument on \(A^\vee(\Q_p)\)
-for the parameters \(2q\widetilde y\), followed by Cartier
-duality \cite[\S1]{HS}. We may now take inertia invariants of
-an actual direct sum, including at bad primes. On \(\Q_\ell(1)\)
-geometric Frobenius acts by \(p^{-1}\), and the polarization gives
-\(V_\ell A=H^1_{\et}(\bar A,\Q_\ell)(1)\). This proves all factors.
+Expand the determinant. Each permutation contributes a convolution.
+The Fourier coefficient at \(\chi\) is therefore the determinant
+of the matrix of coefficients. At the trivial character this is
+\(R_P\). Otherwise the matrix has entries
+\(\widehat g(\chi)(1-\chi(P_i))(1-\overline{\chi(P_j)})\),
+of rank at most one. The logarithmic singularities are in \(L^2\).
+Convolving the first two factors, even in absolute value, gives
+a continuous function by translation continuity in \(L^2\).
+All remaining factors are in \(L^1\), so Fourier uniqueness gives
+the equality at every \(\Delta\).
 \end{proof}
 
-Consequently the quotient of either pair of mixed functions for
-\(A_+,A_-\) with the same \(k\) is \(U\), prime by prime. A
-one-sided alternative is \(L(E,s)\zeta(s)^r\). Its ratio to
-\eqref{eq:U} tends to \(K_r\), as a quotient of meromorphic germs.
-This alternative loses the symmetry of the equal-dimensional lists.
+This identifies a reason for the negative square in rank two.
+For \(\Delta=0\) the determinant is
+\(\ell_{PP}(Z)\ell_{QQ}(Z)-\ell_{PQ}(Z)^2\), by evenness of
+\(g\) and symmetry of \(h\). The finite-place corrections in
+\eqref{eq:heightkernel} are part of the formula.
 
-Globally the Kummer boundary of \(N_A(a)\) is \(a\kappa_\ell\)
-on \(V=L_A\otimes\Q_\ell\). It is injective: after clearing
-denominators, a zero class is killed by a common \(\ell\)-power
-in integral cohomology and Kummer injectivity modulo every
-\(\ell^n\) then kills the free completed point vector. For \(k>0\)
-the same map in exterior coordinates is
+\section{Two point motives on a common sign cover}\label{sec:lists}
+
+We pass from one curve to a pair of products. The geometric
+requirement is that both carry the same number of independent
+point columns. We first construct the pair with prescribed
+\emph{algebraic} ranks. The analytic orders needed to use the
+second product as a reference will be imposed in
+Section~\ref{sec:quotient}.
+
+Let \(E_D\) denote the twist by the quadratic character \(\chi_D\)
+and put \(E_1=E\). Choose lists \(S_\pm\) of square classes of
+equal length \(m\), allowing repetitions. Distinguish one occurrence
+of \(1\) in \(S_+\). Suppose the remaining positive factors have
+rank zero, and that in \(S_-\) precisely \(r\) factors have rank
+one, the others having rank zero. Call the ordered set of indices
+of the rank-one factors \(I\). Form
 \[
- x_1\wedge\cdots\wedge x_k\longmapsto
- \sum_{i=1}^k(-1)^{k-i}
- (x_1\wedge\cdots\widehat{x_i}\cdots\wedge x_k)
-              \otimes a\kappa_\ell(x_i).
+ A_\pm=\prod_{D\in S_\pm}E_D,\qquad
+ \fM_\pm=\fM_{A_\pm}(a,q),\qquad
+ \fP_\pm=\fP_{A_\pm}(a,q).
 \]
-Indeed \(\bigwedge^{k-1}V\simeq V^\vee\otimes\det V\), with the
-last slot used for evaluation. The determinant with this contraction
-retains the entire linear map. The bare determinant line does not.
-Thus one may suppress a choice of ordered generators while keeping
-the intrinsic lattice and extension.
+Use common admissible multipliers. On the plus side take the full
+lattice of \(E\). On the minus side choose one non-torsion point
+\(Q_i\) per rank-one factor, using its span and the polarized dual
+span. The height determinants of the chosen lattices are
+\(D_+=R_E\) and \(D_-=\prod_{i\in I}H(Q_i)\).
+Write \(\Pi_\pm\) for the products of full real periods.
+For \(r=0\) the same definitions use the empty determinant.
+
+\begin{proposition}[Comparison of the graded and real data]\label{prop:pair}
+The two motives have the same dimensions in each weight, namely
+\(r,2m,r\). The two outer graded pieces are isomorphic over \(\Q\).
+The middle pieces become isomorphic over \(\overline\Q\). Write
+\[
+ \mathcal R_\infty=
+ \frac{\nu_{A_+}}{\nu_{A_-}}
+ \frac{\covol\fP_+}{\covol\fP_-}.
+\]
+Then
+\begin{equation}\label{eq:pairperiod}
+ \mathcal R_\infty=\frac{\Pi_+}{\Pi_-}\frac{R_E}{D_-}.
+\end{equation}
+In these twist lists \(\nu_{A_+}=\nu_{A_-}\).
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:twoextensions} and untwist each geometric elliptic
+factor. In \eqref{eq:volume} the torus multipliers cancel.
+The component equality follows since a quadratic twist changes
+the discriminant by a sixth power up to a twelfth power.
+\end{proof}
+
+\subsection{Twisting all factors by one sign}
+For a geometric realization with distinct columns, take \(r\ge1\)
+and suppose
+\begin{equation}\label{eq:lists}
+ S_+=S=(d_0=1,d_1,\ldots,d_{m-1}),\qquad S_-=bS,\qquad b<0.
+\end{equation}
+Assume the characters in \(S\) are distinct and that \(b\) is
+nonsquare in \(k=\Q(\sqrt{d_i}:i>0)\). Put \(F=k(\sqrt b)\)
+and \(\Gal(F/k)=\langle\tau\rangle\).
+Here \(I\) consists of the indices of the rank-one \(E_{bd_i}\).
+
+\subsection{One family carrying the two sets of points}
+Take the simultaneous sign action and form
+\[
+ Y=E^r\setminus E^r[2],\quad X=Y/\{\pm1\},\quad
+ \mathcal E=(Y\times E)/\{\pm1\}\longrightarrow X .
+\]
+Only tuples fixed by the simultaneous sign have been removed.
+The finite \'etale double cover \(Y\to X\) trivializes this family.
+The coordinate projections descend to sections \(s_i\), giving
+\([\,\underline{\Z}^r_X\xrightarrow{s}\mathcal E\,]\).
+For the twisting interpretation see \cite[\S2]{HP}.
+
+\begin{proposition}\label{prop:sections}
+Over \(\Q\) the group of sections is
+\[
+ \mathcal E(X)=E(\Q)[2]\oplus\Hom_\Q(E^r,E)
+              =E(\Q)[2]\oplus\Z^r .
+\]
+Modulo torsion the section lattice therefore has an intrinsic
+description. A basis of \(E(\Q)\) modulo torsion and non-torsion
+\(Q_i\in E_{bd_i}(\Q)\) for \(i\in I\) give specializations over
+\(k\) with covering classes \(1,b\), respectively.
+\end{proposition}
+\begin{proof}
+A section is an odd morphism \(Y\to E\). The extension theorem for
+maps to abelian varieties and the rigidity lemma
+\cite[Theorem 3.2 and Corollary 3.7]{Milne} extend it to \(E^r\) and
+express it as a homomorphism plus a constant. Oddness is exactly the
+condition that the constant be killed by two. Rational endomorphisms
+of \(E\) act on the one-dimensional rational tangent space, so the
+endomorphism ring embeds into \(\Q\) and is integral over \(\Z\),
+hence equals \(\Z\). This argument includes CM curves.
+For the second specialization untwist the \(Q_i\) over \(F\).
+The resulting tuple is negated by \(\tau\), while the first tuple
+is rational. Their images in \(X(k)\) have the asserted torsors.
+\end{proof}
+
+Every change of integral coordinates acts on \(E^r\), preserves the
+removed locus and descends to the quotient. The free lattice is thus
+available without a prescribed ordering. Evaluation still remembers
+the point extension. In particular the minus columns, now viewed in
+\(E(F)\), have distinct Galois characters \(\chi_{bd_i}\).
+Galois invariance and bilinearity of the absolute height force every
+off-diagonal entry to vanish. Put
+\begin{equation}\label{eq:heights}
+ D_+=R_E,\qquad D_-=\det(h_E(Q_i,Q_j))_{i,j\in I}
+                 =\prod_{i\in I} H_E(Q_i).
+\end{equation}
+No assertion about saturation in \(E(F)\) is needed.
+
+\subsection{The rational correspondence on the middle weight}
+Set \(G=\Gal(k/\Q)\). We select the part of the restriction
+of scalars from \(k\) cut out by the idempotent
+\[
+ p_S=\frac1{|G|}\sum_{\sigma\in G}
+       \bigg(\sum_{d\in S}\chi_d(\sigma)\bigg)\sigma\in\Q[G].
+\]
+In degree one the pure realizations are
+\begin{equation}\label{eq:artin}
+ V_+=h^1(E)\otimes\bigoplus_{d\in S}\chi_d,\qquad
+ V_-=V_+\otimes\chi_b .
+\end{equation}
+Indeed the conjugate copies of the base change of a rational model
+are permuted regularly. Orthogonality of characters gives \(p_S\),
+and untwisting identifies each summand with \(h^1(E_d)\) or
+\(h^1(E_{bd})\). These are rational correspondences, also realized
+by maps of abelian varieties up to isogeny. The full base changes
+give \eqref{eq:artin} precisely when all characters are selected.
+No integral splitting at 2 is implicit here.
+
+The two sign specializations can also be compared over \(\Z\).
+This requires a calculation with the lattices before passing to
+the rational projector.
 
 \section{Integral comparison for a pair of signs}\label{sec:integral}
 
@@ -1284,45 +2296,7 @@ is over the indicated quadratic base with \(A_+=E\). If one
 restricts to \(\Q\) and pushes the two torus coordinates out by
 the norm, the abelian part has dimension two and the rank of the
 torus remains two. The analogous group has order 64. These are
-orders of finite group schemes, not determinant indices.
-
-\subsection{Where real loops enter a strict Selmer condition}
-Let \(J'\) be a semiabelian extension in this construction over
-\(\Q\), with bounded local subgroups \(D_p\) at finite places.
-Enlarge the finite set \(\Sigma_f\) to contain \(\ell,2\), bad
-primes and primes required by the markings. Write
-\(\Sigma=\Sigma_f\cup\{\infty\}\). For \(n=\ell^a\) put
-\(F_{p,n}=[D_p\xrightarrow{[n]}D_p]^{0,1}\) and define
-\begin{equation}\label{eq:strict}
-\begin{split}
- C_n=\operatorname{fib}\bigg(
- R\Gamma(G_{\Q,\Sigma},J'[n])\oplus\bigoplus_{p\in\Sigma_f}F_{p,n}
-   \xrightarrow{\mathrm{res}-j}\ &
- \bigoplus_{p\in\Sigma_f}R\Gamma(\Q_p,J'[n])\\[-2pt]
- &{}\oplus R\Gamma(\R,J'[n])\bigg).
-\end{split}
-\end{equation}
-Here \(j\) is induced by the local multiplication sequence, with
-no term at the real place. Use ordinary real cochains. If
-\(J'(\Q_p)/D_p\) is torsion free, the finite local maps are
-isomorphisms in degree zero and injections in degree one. The
-long exact sequence therefore gives
-\[
- 0\to J'(\R)[n]/\im J'(\Q)[n]\to H^1C_n
-       \to\Sel_n^{\mathrm{bd},0_\infty}(J')\to0 ,
-\]
-where the right group consists of global classes in the indicated
-Galois cohomology, bounded at finite places and zero at infinity.
-For a lattice path \((x,v)\) with bounded endpoint set
-\(D_n=\exp(v/n)\). This is algebraic, being in a finite division
-fibre. The cocycle \(\sigma D_n-D_n\), local endpoint witnesses
-and the zero real primitive give a relative class. For a loop it
-is a global coboundary, but subtracting this coboundary changes the
-real primitive to \(-D_n\). This is exactly the left term. The
-finite Selmer group in \eqref{eq:sel} and the relative complex
-\eqref{eq:strict} have different real conditions. This calculation
-explains why simply discarding coboundaries before taking the
-relative complex loses period information.
+orders of finite group schemes. The determinant index requires a separate calculation.
 
 \subsection{Gluing on determinant lines}
 For rank-one free integral lattices \(B_\pm\), there is a unique
@@ -1381,249 +2355,315 @@ at denominator \(2^d\), which is maximal by multilinearity.
 If \(d=r\) the half-sums are a free \(\Lambda\)-basis and the
 equal-parity condition follows.
 
-\section{Arithmetic Stokes on a punctured moduli space}\label{sec:stokes}
+\section{The Euler realization of the pair and the reduction to \texorpdfstring{\(U\)}{U}}\label{sec:quotient}
 
-We now construct the arithmetic functional directly on the relative
-cohomology of \eqref{eq:relative}. This construction works for
-\(r\ge1\) and requires no auxiliary twist. It also describes the
-lattice against which one could test a class produced analytically.
-
-\subsection{The relative extension and its exterior power}
-Let \(d=r+1\),
-\[
- \cM=\cM_{1,r+1}(\C),\qquad m_0=(E;O,P_1,\dots,P_r),\qquad
- \mathcal V=\cM-\{m_0\}.
-\]
-Use the analytic moduli stack with ordered distinct markings.
-At least one non-torsion mark ensures that \(m_0\) has trivial
-stabilizer, since a nonidentity automorphism fixing the origin
-has only a finite fixed subgroup. On \(\cM\) put
-\[
- \mathbb W_m=H_1(C_m,S_m;\Z),\qquad
- \mathbb L=\bigwedge^d\mathbb W,\qquad W=\mathbb W_{m_0},\
- L=\mathbb L_{m_0}.
-\]
-There is an integral exact sequence
-\begin{equation}\label{eq:paths}
- 0\to H_1(E,\Z)\to W\xrightarrow{\partial}
-                Y=\Z[S_E]^0\to0 .
+\subsection{Cancelling the outer weights}
+Write \(L_D(s)=L(E_D,s)\) and \(\cL_\pm(s)=\prod_{D\in S_\pm}L_D(s)\).
+The meromorphic quotient of the two mixed motives defines our
+analytic comparison
+\begin{equation}\label{eq:motivicU}
+ \boxed{\quad U(1+z):=\frac{L(\fM_+,z)}{L(\fM_-,z)}
+           =\frac{\cL_+(1+z)}{\cL_-(1+z)}.\quad}
 \end{equation}
-Orient \(Y\) by \([P_i]-[O]\). A path has endpoint minus
-starting point as boundary. Sending that boundary to its Abel
-sum identifies \(W\) with the Betti realization of
-\([Y\xrightarrow{\AJ}E]\). The integral pairing by intersection
-with closed paths on the punctured curve gives
-\[
- L=W^\vee\otimes\det W\simeq W^\vee(1)
-            \simeq H_1(E-S_E,\Z).
-\]
-Here \(\det W=\det H_1(E)\otimes\det Y\) retains the complex
-orientation. Equivalently the last group is the realization of
-the generalized Jacobian for the reduced modulus \(S_E\).
-Cartier duality gives the corresponding Tate module statement
-with the same twist at every coefficient prime \cite{Deligne,HS}.
-Thus we take an exterior power of coefficients before taking a
-single residue.
+Indeed the two powers of \(\zeta\) in \eqref{eq:scholl} cancel
+prime by prime. At each prime the proof of that formula applies
+even in the presence of bad reduction. Global point extensions
+do not in general split, as witnessed by the injective Kummer
+boundary in Section~\ref{sec:motive}.
 
-\begin{lemma}\label{lem:residue}
-With complex conjugation denoted by \(c\), restriction to the
-oriented link gives
-\[
- (H^{2d-1}(\mathcal V,\mathbb L)/\tors)^{c=(-1)^d}
-               \xrightarrow[\sim]{\Res} L^+=\Z\delta ,
-\]
-where \(\delta\) is a primitive generator of
-\(\bigwedge^d W^+\), with the orientation specified below.
-\end{lemma}
-\begin{proof}
-On a full level cover of level at least three, the initial modular
-curve is noncompact, of cohomological dimension one for local
-systems. Each of the \(r\) forgetful fibrations has a punctured
-elliptic curve as fibre and adds at most one by Leray. Transfer for
-the finite cover therefore makes \(H^{2d-1}(\cM,\mathbb L)\)
-torsion, since \(2d-1>d\). The link exact sequence has next map
-the point Gysin \(L\to H^{2d}(\cM,\mathbb L)\).
-This map vanishes integrally. Fix the underlying curve and all
-marks except the last one. The point inclusion factors through
-the smooth noncompact curve obtained by varying the last point.
-Its map to the stack is the base change of the inclusion of the
-previous marked object, a proper map (a finite cover of the
-residual gerbe followed by a closed immersion). The point Gysin
-factors through ordinary \(H^2\) of this noncompact curve with
-the pulled back coefficients, which vanishes. Equivalently a
-path from the removed point to a collision, with its coefficient
-transported along the open arc, gives the dual locally finite
-cycle with the prescribed residue.
-
-The target \(L\) is free. Thus residue is an isomorphism after
-dividing the source by torsion. Conjugation has degree \((-1)^d\)
-on the link. On \(W_\Q\) there is one negative direction and
-\(d\) positive directions by \eqref{eq:paths}. The invariant
-lattice \(W^+\) is saturated, so its top wedge is primitive and
-spans \(L^+\). This proves the assertion without dividing by two.
-\end{proof}
-
-\subsection{The real index and the flux}
-Let
-\[
- d_\infty=\#\im\big(Y\xrightarrow{\AJ} E(\R)
-                      \longrightarrow\pi_0 E(\R)\big),
- \qquad \nu=\#\pi_0 E(\R).
-\]
-Then \(\partial W^+\) is the kernel of the component map on \(Y\).
-Indeed integrating \(\omega_E\) realizes \(W\) as the pullback
-of \(\C\to E(\C)\) by \(\AJ\). An invariant lift is precisely a
-real logarithm, which exists on \(E(\R)^0\). Its ambiguity is the
-primitive positive real loop \(e\), of period \(\Omega_E/\nu\).
-Orient \(\delta\) by \(e\) followed by a positively oriented
-basis of this kernel lifted to \(W^+\). Put
-\begin{align*}
- l(z)&=\Re\int_z\omega_E,\qquad
- b_i(z)=h_E(P_i,\AJ(\partial z)),\\
- \mathcal H&=l\wedge b_1\wedge\cdots\wedge b_r,\qquad
- R_P=\det(h_E(P_i,P_j)).
-\end{align*}
-
-\begin{theorem}[Arithmetic Stokes formula]\label{thm:stokes}
-Extend \(\mathcal H\) flatly over a small ball at \(m_0\).
-Let \(\chi\) be a smooth cutoff there, one near the centre and
-zero near the outer boundary. If \(\Res\alpha=n\delta\) in
-Lemma~\ref{lem:residue}, then
-\begin{equation}\label{eq:stokes}
- \boxed{\quad\St(\alpha)=
- \int_{\mathcal V}(-\dd\chi)\wedge\mathcal H(\alpha)
- =\mathcal H(\Res\alpha)=n\,\frac{d_\infty}{\nu}\Omega_E R_P .\quad}
+For the common sign cover \eqref{eq:lists}, one can read the
+local factor \(U_p\) directly from the rational correspondence
+\eqref{eq:artin}. Denote the conductor of \(E\) by \(N\).
+At \(p\nmid 2Nb\prod d_i\) put \(P_p(T)=1-a_pT+pT^2\).
+Taking the determinant on each eigenspace gives
+\begin{equation}\label{eq:good}
+ U_p(s)=
+ \begin{cases}
+ 1 &\chi_b(p)=1,\\
+ \bigl(P_p(-p^{-s})/P_p(p^{-s})\bigr)^{\sum_{d\in S}\chi_d(p)}
+       &\chi_b(p)=-1 .
+ \end{cases}
 \end{equation}
-Here \(\mathcal H(\alpha)\) contracts the local coefficients. All
-integers \(n\) occur.
+At every other prime first take inertia invariants of the actual
+twisted representations, then the corresponding determinant ratio.
+We use the Euler expansion only in its half-plane of absolute
+convergence.
+
+\subsection{A reference motive regular at zero}
+Assume now that every rank-zero auxiliary factor has nonzero
+central value and every rank-one factor on the minus side has
+a simple zero. No analytic order is imposed on the distinguished
+occurrence of \(E\). With a prescribed real \(B\ne0\), write
+\begin{align}
+ M_0&=(\cL_+/L_1)(1),\quad M_-=[z^r]\cL_-(1+z),\quad
+ K=M_-/M_0,\quad \beta=\Omega_E R_E B/K.                    \label{eq:constants}
+\end{align}
+Here the quotient in \(M_0\) means deletion of one occurrence
+of the distinguished factor, so \(M_0M_-\ne0\).
+
+\begin{theorem}[Reduction by a mixed reference motive]\label{thm:quotient}
+Under these assumptions \(L(\fM_-,z)\) is a unit at \(z=0\)
+with value \((-1/2)^r M_-\). The rank and leading coefficient
+assertions of Theorem~\ref{thm:single} are equivalent to
+\(\lim_{s\to1}U(s)=\beta\), or equivalently to the identity
+in \(\R[z]/(z^{r+1})\)
+\begin{equation}\label{eq:jet}
+ \boxed{\quad\mathcal J_r(z):=z^r U(1+z)\bmod z^{r+1}
+                        =\beta z^r .\quad}
+\end{equation}
+In particular the left side of this identity is defined even
+if the quotient has a pole.
 \end{theorem}
 \begin{proof}
-On the annulus the integrand is
-\(-\dd(\chi\mathcal H(\alpha))\) for a closed de Rham representative.
-The inner boundary has the opposite orientation, giving
-\(+\mathcal H(\Res\alpha)\). In the oriented columns for \(\delta\)
-all \(b_i\) vanish on \(e\). Their remaining matrix is the height
-matrix times a basis matrix of \(\partial W^+\) in \(Y\).
-Its latter determinant is \(d_\infty\), which proves the formula.
-Surjectivity follows from Lemma~\ref{lem:residue}.
+Put \(D(z)=z^{-r}\cL_-(1+z)\) and let \(P(z)\) be the product
+of the non-distinguished positive factors at \(1+z\). Both
+are holomorphic units at zero. Equation \eqref{eq:scholl}
+gives \(L(\fM_-,z)=(-1/2)^r V_r(z)D(z)\), with \(V_r\)
+as in the proof of Theorem~\ref{thm:single}. The same formula
+on the numerator gives
+\[
+ z^r\frac{L(\fM_+,z)}{L(\fM_-,z)}
+       =L(E,1+z)\frac{P(z)}{D(z)},\qquad
+              \frac{P(0)}{D(0)}=\frac1K .
+\]
+Multiplication by a unit preserves the first nonzero order and
+scales its coefficient by the constant term of that unit. This
+proves both equivalences. In particular all lower terms, including
+every possible pole coefficient of \(U\), enter the assertion.
 \end{proof}
 
-For a full basis the positive generator is \(d_\infty\Omega_E R_E/\nu\).
-One must multiply by \(\nu/d_\infty\) to compare with the full
-period in \eqref{eq:main}. When \(r=0\) the required arithmetic
-period is simply \(\Omega_E\), and the puncture argument is
-unnecessary.
-
-\subsection{The primitive five-class and differential forms for 389a1}
-Use periods \(a,ia'\), with \(\Omega_E=2a\). The real curve has
-two components, \(P\) on the bounded one and \(Q\) on the identity
-component, as seen by completing the square. In a basis \(e,f,p,q\)
-of \(W\) the integrals are \(a,ia',x_P+ia'/2,x_Q\) with the last
-two real parts real logarithmic coordinates. Thus \(c\) sends this
-basis to \(e,-f,p-f,q\). In particular
-\[
- W^+=\Z e+\Z(2p-f)+\Z q,\qquad
- \delta=e\wedge(2p-f)\wedge q,\qquad
- \delta\wedge p=e\wedge f\wedge p\wedge q .
-\]
-Consequently \(d_\infty=\nu=2\), and the integral anti-invariant
-five-classes give precisely \(\Omega_E R_E\Z\).
-The class remains primitive even though its closed path on the
-filled elliptic curve projects, up to orientation, to \(2e\).
-
-Here one can produce the height rows from rational differentials
-before evaluating the determinant. Put \(\omega=\dd x/(2y+1)\),
-\(r_0=(x+y)/x\), and for \(T=P_i,\ i=0,1\), put
-\begin{equation}\label{eq:third}
- \nu_T=-\frac{y}{x-i}\omega,\qquad
- \theta_T=\nu_T+\dd\log r_0+\omega,\qquad
- l_T(z)=\Re\int_z\theta_T .
+\subsection{Existence for every rational elliptic curve}
+For the simplest choice of products one can repeat the same
+auxiliary twists. Take quadratic twists \(Z,T\) of \(E\) with
+\begin{equation}\label{eq:aux}
+ L(Z,1)\ne0,\qquad L(T,1)=0,\qquad L'(T,1)\ne0.
 \end{equation}
-The divisor of \(r_0\) is \([-Q]+[Q-P]-[-P]-[O]\).
-The residues of \(\nu_T\) at \(O,-T\) are \(1,-1\).
-Thus the new forms are regular at \(O,P,Q\) and the remaining
-residues are integral. Detours add only imaginary periods to these
-integrals. We claim that
-\begin{equation}\label{eq:rows}
- l_T-\frac{l_T(e)}a\,l=h_E(T,\AJ\partial\,\cdot\,).
+Consider the two products and their quotient
+\begin{equation}\label{eq:U}
+ A_+=E\times Z^r,\qquad A_-=Z\times T^r,\qquad
+ U_{E,r}(s)=\frac{L(E,s)}{L(Z,s)}
+             \left(\frac{L(Z,s)}{L(T,s)}\right)^r .
 \end{equation}
-To see this, normalize the archimedean Green function \(L_\infty\)
-for the origin to have expansion \(-\log|w|+o(1)\) in
-\(w=\int_O^Z\omega\). Put
-\(F_T(Z)=L_\infty(Z+T)-L_\infty(Z)-L_\infty(T)\).
-The curvature terms cancel, and \(2\partial F_T-\nu_T\)
-is holomorphic, hence a real multiple of \(\omega\) by conjugation.
-The function \(F_T+\log|r_0|\) has limit zero at \(O\)
-since \(r_0=1-1/t_O\). Its logarithmic correction vanishes at
-\(P,Q\) because \(r_0(P)=-1,\ r_0(Q)=1\) by continuation.
-Subtracting the loop period therefore gives the differences of
-this function at the endpoints. For \(U,T\in\{P,Q\}\), the points
-\(U,T,U+T\) have integral coordinates, including \(P+Q=(-2,-1)\).
-The curve has only an \(I_1\) bad fibre. The local height formula
-\(H(Z)/2=\log d(Z)+L_\infty(Z)\) for this model, with
-\(x(Z)\) of reduced denominator \(d(Z)^2\), gives
-\(F_T(U)=h_E(T,U)\) \cite[local height formula]{Z389}.
-This proves \eqref{eq:rows} by additivity on boundaries. Hence
-\(l\wedge l_P\wedge l_Q=\mathcal H\). In particular the integral
-in \eqref{eq:stokes} has degree \(1+5=6\).
+They have the same dimension and the same rational rank, and become
+isomorphic over \(\overline\Q\). The geometric isomorphism alone does
+not identify their Euler factors over \(\Q\).
 
-An analytic value \(L''(E,1)/2\) determines a unique real residue
-\((A/R_E)\delta\) under this identification. Its integrality is
-an additional assertion. No choice of cutoff can imply it.
-
-\subsection{A height integral in arbitrary rank}\label{sec:green}
-
-There is a complementary description of the determinant in
-\eqref{eq:stokes}. Let \(T=E(\C)\) with Haar probability, let
-\(g\) be the even mean-zero Green function of \(O\) with singularity
-\(-\log|w|\), and write
-\(D_Ug(Z)=g(Z)-g(Z-U)\), \(D_U^*=D_{-U}\).
-For nonzero \(U,V\in E(\Q)\) choose a rational frame
-\(s_{UV}\in\cP_{U,V}^\times\), using \(j_V\) of
-Proposition~\ref{prop:six} on this curve. Set
+\begin{theorem}[One prescribed limit]\label{thm:reduction}
+For every elliptic curve over \(\Q\), twists satisfying
+\eqref{eq:aux} exist. For \(r=\rk E(\Q)\ge0\) and any prescribed
+\(B\in\R^\times\), set
 \[
- \ell_{UV}(Z)=
- \log\left|\frac{j_V(Z+U-V)}{j_V(Z-V)s_{UV}}\right|
-                    -\sum_{p<\infty}\log\|s_{UV}\|_p .
+ K_r=L(Z,1)^{1-r}L'(T,1)^r .
 \]
-The ratio is a scalar by the first biextension law. Rescaling the
-frame changes the expression by zero by the product formula.
-The metric gives
-\(\log\|j_V(Z)\|_\infty=-g(Z+V)+g(Z)+\mathrm{const}_V\).
-Taking differences and adding the finite norms gives
-\begin{equation}\label{eq:heightkernel}
- \ell_{UV}(Z)=h_E(U,V)+D_U^*D_Vg(Z).
+Then
+\begin{equation}\label{eq:main}
+ \boxed{\ \lim_{s\to1}U_{E,r}(s)=\frac{\Omega_E R_E B}{K_r}\ }
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \ord_{s=1}L(E,s)=r,\\[2pt]
+ L^{(r)}(E,1)/r!=\Omega_E R_E B .
+ \end{cases}
 \end{equation}
+The limit is taken in the meromorphic continuation. If
+\(\Sha(E/\Q)\) is finite, taking \(B=B_E\) gives exactly the rank
+and leading-term assertions of BSD. No auxiliary leading-term
+conjecture is required in \eqref{eq:main}.
+\end{theorem}
 
-\begin{proposition}\label{prop:mean}
-If \(r\ge2\), for every \(\Delta\in T\),
+\begin{proof}
+For a weight-two newform of trivial character the theorem of
+Bump, Friedberg and Hoffstein \cite[Introduction]{BFH} supplies a
+negative fundamental discriminant split at the primes of the level
+and at any further prescribed finite set of primes. The twist has
+nonzero central value if the original sign is negative, and nonzero
+central derivative with sign negative if the original sign is positive.
+Apply this first to \(E\) and then to the resulting twist, including
+2 and all primes of its conductor in the second splitting set.
+Modularity \cite{BCDT} applies at both steps. The signs alternate,
+and both curves are quadratic twists of \(E\). The two discriminants
+can be taken odd, relatively prime to each other and to the original
+conductor. Their product represents the second twist of \(E\).
+The rank-zero and rank-one theorems of Gross--Zagier and Kolyvagin
+give the required rational ranks of the auxiliary factors
+\cite[Theorem 4.4]{Miller}.
+The mixed motives for these products therefore satisfy
+Theorem~\ref{thm:quotient}, with \(M_0=L(Z,1)^r\) and
+\(M_-=L(Z,1)L'(T,1)^r\). Thus \(K=K_r\), giving \eqref{eq:main}
+also for \(r=0\).
+\end{proof}
+
+Equivalently, the arithmetic value to identify is
+\begin{equation}\label{eq:sha}
+ \lim_{s\to1}\frac{K_r t_E^2}{\Omega_E R_E c_E}\,U_{E,r}(s)
+       =\#\Sha(E/\Q).
+\end{equation}
+Thus the rank, a saturated point lattice, the local data and a means
+of identifying the actual order of \(\Sha\) enter the problem.
+An accurate real approximation to the left side alone does not
+establish this identity. With the analytic rank already known, only
+the constant coefficient remains to be identified.
+
+\subsection{Distinct columns}
+Let \(N\) be the conductor of \(E\), \(w\) its functional equation
+sign and \(e=(1+w)/2\). For \(r\ge1\) choose \(m=1+r-e\)
+and take the sign cover \eqref{eq:lists} with the following
+additional conditions.
+Here \(b\) is an odd fundamental discriminant split at \(2N\), meaning
+that each prime dividing \(2N\) splits in \(\Q(\sqrt b)\). We require
 \[
- \int_{\sum_i Z_i=\Delta}\det[\ell_{P_iP_j}(Z_i)]_{i,j=1}^r
-                                       \,\dd\mu_\Delta=R_P,
+ \ord_1 L_b=e,\qquad L_{d_i}(1)L'_{bd_i}(1)\ne0,\quad
+ w(E_{bd_i})=-1\quad (i>0).
 \]
-where the first \(r-1\) variables have independent Haar probability.
-For \(r=1\) take the mean over the whole torus.
+All discriminants in a given column are taken prime to \(2N\), with
+\((b,d_i)=1\). The indices of the simple zeros are \(i>0\) together
+with \(0\) if \(e=1\). These are the indices in \(I\).
+
+\begin{proposition}[Existence with independent square classes]\label{prop:exist}
+Assume the simultaneous nonvanishing theorem of
+Burungale and Tian \cite[Theorem 9.1]{BT}. The data \eqref{eq:lists}
+can be chosen with \(b,d_1,\ldots,d_{m-1}\) independent in
+\(\Q^\times/\Q^{\times2}\).
 \end{proposition}
 \begin{proof}
-Expand the determinant. Each permutation contributes a convolution.
-The Fourier coefficient at \(\chi\) is therefore the determinant
-of the matrix of coefficients. At the trivial character this is
-\(R_P\). Otherwise the matrix has entries
-\(\widehat g(\chi)(1-\chi(P_i))(1-\overline{\chi(P_j)})\),
-of rank at most one. The logarithmic singularities are in \(L^2\).
-Convolving the first two factors, even in absolute value, gives
-a continuous function by translation continuity in \(L^2\).
-All remaining factors are in \(L^1\), so Fourier uniqueness gives
-the equality at every \(\Delta\).
+First choose \(b\) by \cite{BFH}. Choose \(h=1\) for \(w=-1\).
+For \(w=1\) take a negative odd fundamental discriminant \(h\) split
+at \(2Nb\). The sign formula \(w(E_H)=w\chi_H(-N)\) for \((H,N)=1\)
+gives signs \(-,+\) for \(E_h,E_{bh}\). Their conductors \(Nh^2\)
+and \(Nb^2h^2\) differ. Apply the cited theorem to these two newforms,
+in this order, converting its unitary centre to \(1\). It supplies
+arbitrarily large \(|\Delta|\) with \(\Delta<0\) fundamental,
+\(\Delta\equiv1\bmod8\), split at the primes of both levels and at
+any previously used primes, such that
+\(L_{h\Delta}(1)L'_{bh\Delta}(1)\ne0\).
+Take \(d_i=h\Delta\) successively. A prime of each new \(\Delta\)
+appears in no other column, and none divides \(b\). This proves
+independence and the claimed orders.
 \end{proof}
 
-This identifies a reason for the negative square in rank two.
-For \(\Delta=0\) the determinant is
-\(\ell_{PP}(Z)\ell_{QQ}(Z)-\ell_{PQ}(Z)^2\), by evenness of
-\(g\) and symmetry of \(h\). The finite-place corrections in
-\eqref{eq:heightkernel} are part of the formula.
+All arguments for specified lists use just their stated orders.
+The repeated lists \eqref{eq:U} dispense with the simultaneous
+nonvanishing input. When \(w\ne(-1)^r\) the target
+\eqref{eq:jet} is already impossible by the functional equation.
 
-\section{Mellin moments and relative periods}\label{sec:mellin}
+\section{Calibrating the period ratio of the two motives}\label{sec:scale}
+
+The unit \(K\) was defined by actual special values. We now
+factor it into the real periods of the two products, the
+heights of the chosen negative columns, and scalar auxiliary
+values. This will allow a comparison with
+\eqref{eq:pairperiod} without assuming the leading-term formula
+on either product.
+
+For each rank-zero auxiliary factor write \(\lambda_D=L_D(1)/\Omega_{E_D}\).
+For each simple zero choose a non-torsion point \(Q_i\) on the twist
+and put \(\mu_i=L'_{bd_i}(1)/(\Omega_{E_{bd_i}}H(Q_i))\).
+The same notation with the relevant subscripts works for repeated
+lists, where the points belong to separate factors. Define
+\[
+ \Pi_\pm=\prod_{D\in S_\pm}\Omega_{E_D},\qquad
+ C_+=\prod_{S_+\setminus\{1\}}\lambda_D,\qquad
+ C_-=\prod_{\substack{D\in S_-\\L_D(1)\ne0}}\lambda_D
+                  \prod_{i\in I}\mu_i .
+\]
+Removing the distinguished occurrence once, one obtains
+\begin{equation}\label{eq:calibration}
+ M_0=\Pi_+C_+/\Omega_E,\qquad M_-=\Pi_-C_-D_-,\qquad
+ \boxed{\ \beta=\frac{\Pi_+}{\Pi_-}\frac{C_+}{C_-}
+                    B\,\frac{R_E}{D_-}\ } .
+\end{equation}
+Replacing columns of a height matrix by a sublattice of index \(j\)
+changes the Gram determinant by \(j^2\). This follows by applying the
+basis matrix on both sides of the form. A multiple of a minus column
+changes \(\mu_i\) inversely, so \(M_-\) stays fixed. The same index
+correction must be made explicitly to a nonsaturated plus lattice.
+
+In these terms the prescribed value of the meromorphic germ is
+\begin{equation}\label{eq:pairgoal}
+ \beta=B\,\frac{C_+}{C_-}\mathcal R_\infty.
+\end{equation}
+Here \(C_\pm\) are scalar calibrations, distinguished from the
+single-curve covolume \(C_E\) in \eqref{eq:singleperiod}.
+Changing a negative generator scales its height and the
+corresponding \(\mu_i\) reciprocally, exactly as required by
+\eqref{eq:pairgoal}.
+
+\begin{lemma}\label{lem:period}
+For \eqref{eq:lists}, let \(a>0\) and \(ia'\), \(a'>0\), be the
+primitive real and imaginary periods for \(\omega_E\). Then
+\[
+ \frac{\Pi_+}{\Pi_-}
+       = |b|^{m/2}\,(a/a')^{\sum_{d\in S}\sgn d}.
+\]
+\end{lemma}
+\begin{proof}
+For odd fundamental \(D\) prime to \(N\) the untwisting map pulls
+\(\omega_E\) back to \(\pm\sqrt D\,\omega_{E_D}\). Indeed at a
+prime of \(D\) one can complete the square, and the integral twisted
+equation has discriminant valuation six, hence is minimal. Elsewhere
+minimal differentials agree up to units over the unramified splitting
+extension, including at 2. The ratio after dividing by \(\sqrt D\)
+is a rational unit everywhere. The discriminant sign and hence the
+number \(\nu=\#\pi_0 E(\R)\) are unchanged. The connected period
+is obtained from the real axis for \(D>0\), from the imaginary axis
+for \(D<0\). Thus the full period is \(\nu a/\sqrt D\) or
+\(\nu a'/\sqrt{|D|}\), respectively. Pair the factors columnwise.
+\end{proof}
+
+\subsection{A source of nonzero columns}
+Here is one way to specify a column independently of an auxiliary
+strong BSD formula. For \(T=E_{bd_i}\) of analytic rank one choose
+a negative fundamental \(\Delta\) split at the primes of \(2N_T\),
+with \(L(T_\Delta,1)\ne0\), by \cite{BFH}. Let
+\(k'=\Q(\sqrt\Delta)\), let \(\phi_T:X_0(N_T)\to T\) send
+\(\infty\) to \(O\), and take the sum \(y\) of the images of the
+class group orbit of a Heegner point of conductor one. In the
+notation and relative height convention of
+\cite[Theorem 1.1]{CST}, the split case gives
+\[
+ L'(T,1)L(T_\Delta,1)=
+ \frac{8\pi^2(f_T,f_T)}{u_{k'}^2\sqrt{|\Delta|}\deg\phi_T}
+                 \widehat h^{\,\mathrm{CST}}_{k'}(y),
+ \qquad u_{k'}=[\mathcal O_{k'}^\times:\{\pm1\}].
+\]
+Here \(f_T\) is normalized and the sum has no division by the class
+number. In particular \(y\) is non-torsion. Since \(T_\Delta(\Q)\)
+has rank zero the anti-invariant part of \(T(k')\otimes\Q\)
+vanishes. Hence \(Q_i=y+\bar y\) is rational and
+\(H(Q_i)=4H(y)\) in the absolute convention of this paper.
+Using the definition of \(\mu_i\) avoids any implicit identification
+of the two height conventions.
+
+There is a useful variant on \(X_0(N)\) itself. For \(i>0\) use
+\(k_b=\Q(\sqrt b)\), order of conductor \(|d_i|\), and the genus
+character \(\psi_i=\chi_{d_i}|_{G_{k_b}}\). Its induction is
+\(\chi_{d_i}\oplus\chi_{bd_i}\). Indeed the character is the
+restriction of either extension. Locally at \(p\mid d_i\) the norm
+on residue units of the split or unramified quadratic algebra is
+onto, and the pullback is nontrivial there, trivial on principal
+units and on diagonal rational units. This gives the claimed ring
+class conductor. Take the \(\psi_i\)-weighted sum of the CM orbit
+of that order, with the cusp subtracted, and push it to \(E\).
+The character is nontrivial. By CM reciprocity this sum has character
+\(\psi_i\) over \(k_b\). Complex conjugation reverses the cyclic
+isogeny and translates the ideal class by the chosen level ideal
+up to inversion. The Fricke eigenvalue is \(-w\), and its constant
+translation disappears from the weighted sum. The resulting sign
+is \(-w\chi_{d_i}(N)=-\sgn d_i=\sgn(bd_i)\).
+This selects the \(bd_i\) extension. The split Gross--Zagier
+formula applied to \(L_{d_i}L_{bd_i}\) proves nonvanishing
+\cite{GZ,CST}. This variant explains why the same modular curve
+can carry several independent columns.
+
+\section{Mellin realizations and relative periods}\label{sec:mellin}
+
+After cancellation in \eqref{eq:motivicU} the analytic problem
+involves only the middle weight. We describe its Taylor
+coefficients by modular forms. Products of their integrals
+give periods on products of modular curves. At finite stages
+we specify a relative pair. Passing to a limit of such integrals
+requires an analytic argument and does not automatically yield
+a single integral motivic class.
+
 For each factor write \(N_D\) for its actual conductor,
 \(\alpha_D=2\pi/\sqrt{N_D}\), and \(f_D\) for its normalized
 weight-two newform. Set
@@ -1750,7 +2790,6 @@ the decreasing Gaussian series with its integral gives
 \(w_l(t)\ge\log t-2\log(1+\sqrt t)\ge-2\log2\).
 By inversion this yields a uniform integrable majorant after multiplication by the cusp densities.
 
-
 To realize the moment geometrically remove the zeros and poles of
 \(G_l\) from the modular curve, retaining both cusps of the path.
 On the product of \(m\) copies put \(g_l=\prod_iG_l(\xi_i)\).
@@ -1791,7 +2830,14 @@ These products of differential forms represent moments of a product
 of scalar functions. The Euler representation in \eqref{eq:artin}
 uses a direct sum of degree-one representations.
 
-\section{Evaluating the quotient and detecting poles}\label{sec:shift}
+\section{Recovering the polar coefficients from the Euler factors}\label{sec:shift}
+
+The predicted order is encoded by a finite list of vanishing
+moments. We first express them by a reflection identity depending
+only on the local factors of \eqref{eq:motivicU} and the reference
+density. Then we describe a second procedure, valid for all signs,
+which uses positive integer twists.
+
 Work first with \(r\ge1\) and \(w(E)=(-1)^r\). In \(\Re s>3/2\)
 write
 \[
@@ -1905,7 +2951,7 @@ The identity \(u*a_-=a_+\) also provides a check on local factors.
 These bounds control approximation. A test of exact vanishing
 still needs an argument beyond an error interval containing zero.
 
-\section{Recovery of the principal part from positive integers}\label{sec:positive}
+\section{Positive twists and their motivic extensions}\label{sec:positive}
 
 We now give a second evaluation of the quotient. This one works
 without any sign assumption, includes \(r=0\), and determines the
@@ -1976,11 +3022,13 @@ the leading term is
 The finite sums can suffer severe cancellation. Formula
 \eqref{eq:tail} is often preferable for error control.
 
-\subsection{The different extension at a positive twist}
-For completeness, there is a motivic interpretation of the inputs
-to Theorem~\ref{thm:samples} if one uses the high-weight regulator
-results of \cite{OA,SACIII}. It has a different coefficient from
-the finite point comparison in Theorem~\ref{thm:sac}. In the rational
+\subsection{Which motive supplies a sample?}
+For \(n\ge2\), removing the two common Tate factors from
+\(L(\fM_\pm,n)\) gives the number \(\cL_\pm(1+n)\)
+in Theorem~\ref{thm:samples}. A regulator interpretation of
+each elliptic value changes the extension under consideration.
+We record the distinction explicitly, conditional on the
+high-weight results of \cite{OA,SACIII}. In the rational
 Nori realization of \cite{SACIII}, let \(n\ge1\),
 \(\xi\in H^2_{\cM}(C,\Q(n+1))\) for an elliptic curve \(C\), and set
 \[
@@ -2017,7 +3065,44 @@ centre are additional issues. In particular one cannot specialize
 the factorial identity at \(n=0\) or substitute the point sequence
 \eqref{eq:sac} for \eqref{eq:postwist}.
 
-\subsection{A single equality with the period lattices}
+\section{The comparison of the two realizations}\label{sec:master}
+
+For the same pair of motives we have constructed the analytic
+and arithmetic expressions
+\begin{equation}\label{eq:meeting}
+ \begin{aligned}
+ \mathcal J_r(z)&=
+ z^r\,\frac{L(\fM_+,z)}{L(\fM_-,z)}\pmod{z^{r+1}},\\
+ \mathcal T_r(z)&=B\,\frac{C_+}{C_-}
+ \frac{\nu_{A_+}}{\nu_{A_-}}\,
+ \frac{\covol\fP_+}{\covol\fP_-}\,z^r .
+ \end{aligned}
+\end{equation}
+The first is independent of the lifts by local splitting. The
+second uses a product of the point and dual point lattices.
+Their equality is precisely the comparison required by BSD
+when \(B=B_E\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ obj/.style={align=center,inner sep=3pt},arr/.style={->,line width=.5pt}]
+\node[obj] (a) at (0,0) {twists of \(E\)\\\(h^1(A_\pm)\)};
+\node[obj] (b) at (4.7,0) {local Euler factors\\\(U(1+z)\)};
+\node[obj] (c) at (10,0) {Laurent coefficients\\\([z^j]U,\ -r\le j\le0\)};
+\node[obj] (d) at (0,-2.05) {sections and paths\\\(\fM_{A_\pm}\)};
+\node[obj] (e) at (4.7,-2.05) {period determinants\\\(\covol\fP_\pm\)};
+\node[obj] (f) at (10,-2.05) {prescribed coefficients\\\(0,\ldots,0,\beta\)};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\draw[arr] (d)--(e);\draw[arr] (e)--node[above,font=\scriptsize]{calibration}(f);
+\draw[<->,dashed] (c)--node[right,font=\scriptsize]{comparison}(f);
+\end{tikzpicture}
+\caption{Two realizations of the pair of mixed motives. The dashed comparison
+includes both the vanishing of the principal part and the scale of the
+constant term.}\label{fig:two}
+\end{figure}
+
+\subsection{The prescribed determinant}
 Use full positive columns and the specified negative columns,
 of rank \(r\) on each side. On each product take the corresponding
 dual columns under its polarization. Use common \(a,q\) as in
@@ -2026,7 +3111,7 @@ Combining \eqref{eq:calibration}, \eqref{eq:volume} and
 \eqref{eq:samples} gives the following formulation of the reduction.
 
 \begin{corollary}\label{cor:period}
-For the lists of Section~\ref{sec:lists}, the two assertions on
+For the calibrated lists of Section~\ref{sec:quotient}, the two assertions on
 the right of \eqref{eq:main} are equivalent to
 \begin{equation}\label{eq:master}
  \boxed{\quad \lim_{X\to\infty}\mathcal Q_X(z)
@@ -2055,6 +3140,103 @@ chosen lattice enter at different steps. Equations
 \eqref{eq:master} and \eqref{eq:stokestarget} express the same
 conjectural equality. The error bound in \eqref{eq:samples}
 controls approximation to the analytic side alone.
+
+\subsection{Comparing the marked central terms}\label{sec:persyn}
+We return to the bifiltrations of \eqref{eq:twofil}. We describe
+precisely what gluing the two scalar determinants asks for.
+Take \(S=\R[[t]]\) and write \(P=\fP_E(a,q)\). The arithmetic
+deformation in the primitive component is obtained from the two
+steps of \eqref{eq:periodseq}. Put
+\[
+ \mathcal P(u)=\Gamma_E[[u]]+uP[[u]]
+                           \ \subseteq P[[u]] .
+\]
+Choose first a positive loop and then lifts of a basis of \(L_E\).
+In this module the point columns are multiplied by \(u\).
+In the real coordinates of Theorem~\ref{thm:period} the comparison
+has block matrix
+\[
+ \begin{pmatrix}
+ \Omega_E/\nu_E&u\,b\\
+ 0&2aq\,uH
+ \end{pmatrix},
+ \qquad H=(h_E(P_i,P_j))_{i,j}.
+\]
+Here \(b\) is the row of base logarithms. Changing lifts changes
+only the upper row by loop multiples. The coefficient of \(u\)
+on the point quotient is the height block. Thus the determinant
+is \(u^r C_E\) in positive orientations. Removing the connected
+period and \((2aq)^r\) and specializing \(u=t\) gives
+\(t^r R_E\). Multiplication by the prescribed arithmetic scalar
+\(B\) is an extra input.
+
+On the analytic side use the Mellin transform in
+\eqref{eq:laplace} for the distinguished factor. Its \(t\)-adic
+filtration is the moment filtration by \eqref{eq:moments}.
+Our two scalar differentials, each between copies of \(S\)
+with their chosen generators, are
+\begin{equation}\label{eq:twogerms}
+ f(t)=\Gamma(1+t)\left(\frac{\sqrt N}{2\pi}\right)^t
+                   \frac{L(E,1+t)}{\Omega_E},\qquad
+ g(t)=B R_E t^r .
+\end{equation}
+We use \(\mathrm{PerSyn}\) here for the following scalar
+comparison of marked determinants. It retains their common
+closed fibre. Put
+\[
+ \mathcal B_0=S[\xi]/(\xi(\xi-t))\simeq S\times_{\R} S,
+ \quad \xi\longmapsto(0,t).
+\]
+Indeed \(a+b\xi\mapsto(a,a+bt)\) identifies precisely the pairs
+of series with the same constant term.
+
+\begin{proposition}[Gluing criterion for the leading term]\label{prop:gluecentre}
+The equality \(\mathcal J_r=\mathcal T_r\) in \eqref{eq:meeting}
+is equivalent to each of
+\begin{equation}\label{eq:centralglue}
+ \frac{f}{g}\in1+tS,\qquad
+ (f,g)\in t^r\mathcal B_0,\qquad
+ (f,g)=g\eta,\quad \eta\in\mathcal B_0^\times,\quad
+                       \eta|_{\xi=t}=1.
+\end{equation}
+Here \(S\) acts diagonally on the two branches. The unit, when
+it exists, is unique.
+\end{proposition}
+\begin{proof}
+In the proof of Theorem~\ref{thm:quotient} the auxiliary unit
+\(P(t)/D(t)\) has value \(1/K\), where \(P(t)\) there denotes
+the positive auxiliary product. The gamma and conductor factor
+in \eqref{eq:twogerms} has value one. Consequently
+\[
+ \frac{U(1+t)}{\beta}
+   =\frac{f(t)}{g(t)}
+      \frac{K P(t)}{D(t)}
+      \left[\Gamma(1+t)
+            \left(\frac{\sqrt N}{2\pi}\right)^t\right]^{-1}.
+\]
+The last two factors together lie in \(1+tS\), proving the
+first equivalence even before regularity is known. In the fibre
+product one can divide both branches by \(t^r\) precisely when
+the resulting series are regular and have equal constant term.
+The second such series is the nonzero constant \(B R_E\).
+In this case
+\[
+       \eta=(f/g,1)=1+(t-\xi)\frac{f/g-1}{t}
+\]
+is a unit. Since multiplication by \(g\) is injective in both
+components, it is the unique one.
+\end{proof}
+
+In particular the two-term complex over \(\mathcal B_0\)
+with differential \((f,g)\) is identified with the one with
+differential \(g\) by multiplying the source by \(\eta\)
+and fixing the target. This fixes the arithmetic branch and the
+common central generator. Equality of the orders on the two
+branches would allow an arbitrary nonzero ratio of leading
+coefficients. The chosen generators require that ratio to be
+one. This criterion is a reformulation at the determinant level.
+It does not construct an equivalence of the full bifiltered
+complexes.
 
 \subsection{A rationality test for the principal part}
 Assume equal total signs and that \(b_\infty\ne1\) is algebraic,
@@ -2153,8 +3335,7 @@ Keeping these as explicit inputs gives
  \frac{H(U_0)H(V_0)}{7R_E}U_2(1)=\frac{A}{R_E}.
 \]
 Thus the scale in the six-point model is precisely the unknown
-normalized central value in this example. In the notation of
-Section~\ref{sec:motive}, put \(C_E=\covol\fP_E(a,q)\).
+normalized central value in this example. Recall \(C_E=\covol\fP_E(a,q)\) from \eqref{eq:singleperiod}.
 Equations \eqref{eq:volume} and \eqref{eq:stokes} give
 \[
  C_E=\tfrac12(2aq)^2\Omega_E R_E,\qquad
@@ -2326,8 +3507,38 @@ give extra geometric information. The scalar comparison in the
 next section can be formulated directly with arithmetic points
 as input.
 
-\section{The global comparison and the remaining assertion}\label{sec:comparison}
+\section{What remains of the global comparison}\label{sec:comparison}
 
+\subsection{The scope of the motivic construction}
+The marked sphere has given the arrows in
+\eqref{eq:relativeTriangle}. The logarithmic groupoid retains
+the two orders before passing to the point motive. The real
+period and the residue are related by the integral homomorphism
+of Corollary~\ref{cor:pathindex}. At finite level
+\eqref{eq:spherecoker} keeps the index of the actual columns
+separate from the torsors. The analytic construction in
+\eqref{eq:samples} starts from the Euler realization. We can
+therefore ask for the missing identification without making a
+choice of individual CM representatives.
+
+For example, take \(r\ge1\) and assume the polar coefficients
+have vanished. With full point columns and primitive positive
+residue \(\delta\), the homomorphism \(\mathcal H\) of
+Theorem~\ref{thm:stokes} is nonzero on \(\R\delta\). Consequently
+there is a unique real class \(v_{\rm an}\) on that line with
+\[
+ \mathcal H(v_{\rm an})=
+       \frac{d_\infty}{\nu_E}\frac K B\,U(1),\qquad
+ v_{\rm an}=\frac{K\,U(1)}{B\Omega_E R_E}\,\delta .
+\]
+This construction uses the inverse of a real linear map.
+The arithmetic assertion is \(v_{\rm an}=\delta\).
+Even integrality would only put the coefficient in \(\Z\).
+The period calculation cannot select that coefficient by itself.
+The finite-level sequences do not provide a specialization of the
+positive-twist regulators to this integral residue.
+
+\subsection{Conditional evaluation from the global arithmetic comparison}
 It is useful to separate the conclusions which result from importing
 the external comparison. In this section only, assume finiteness of
 the relevant Tate--Shafarevich groups and the following inputs from
@@ -2370,7 +3581,15 @@ leading coefficients cancels precisely \(M_0/M_-\), giving
 \eqref{eq:jet} and hence \eqref{eq:master}.
 \end{proof}
 
-Several logical distinctions are worth recording. The virtual
+\subsection{The extra geometric data}
+The pointed projector, its ordered tangent section and the
+morphisms \eqref{eq:rhomatrix} specify our geometric
+interpretation of the point columns. The finite comparison in
+\cite{SACII} enters only after Kummer realization and the choice of
+local conditions. In particular we do not identify the sphere
+\(S^{2,1}\) with an arithmetic surface or attribute the
+logarithmic presentation \eqref{eq:bifil} to the SAC papers.
+The virtual
 character \((1+\chi_5)(1-\chi_{-7})\) on \(E\times E_{-3}\)
 in rank four is covered by rational-character Artin formalism
 \cite{Artin}. The additional constructions here specify the common
@@ -2415,6 +3634,13 @@ conditional statements without an independent verification of
 those manuscripts in full.
 
 \begin{thebibliography}{99}
+
+\bibitem{BBHQW}
+V. Balch Barth, W. Hornslien, G. Quick and G. M. Wilson,
+\href{https://arxiv.org/abs/2306.00628}{\emph{Making the motivic
+group structure on the endomorphisms of the projective line
+explicit}}, arXiv:2306.00628.
+
 \bibitem{BCDT}
 C. Breuil, B. Conrad, F. Diamond and R. Taylor,
 \emph{On the modularity of elliptic curves over \(\Q\): wild
@@ -2482,12 +3708,28 @@ N\'eron models of generalized Jacobians}}, arXiv:2207.13203.
 P. Jossen, \href{https://arxiv.org/abs/1107.5259}{\emph{On the
 Mumford--Tate conjecture for 1-motives}}, arXiv:1107.5259.
 
+\bibitem{KS}
+K. Kato and T. Saito,
+\href{https://annals.math.princeton.edu/2008/168-1/p02}{\emph{Ramification
+theory for varieties over a perfect field}}, Ann. of Math. (2)
+\textbf{168} (2008), 33--96.
+
+\bibitem{KM}
+S. Kelly and H. Miyazaki,
+\href{https://arxiv.org/abs/2306.06864}{\emph{Hodge cohomology
+with a ramification filtration, II}}, arXiv:2306.06864.
+
 \bibitem{LMFDB}
 The LMFDB Collaboration, \emph{The \(L\)-functions and modular
 forms database}, elliptic curves
 \href{https://www.lmfdb.org/EllipticCurve/Q/389/a/1}{389.a1},
 \href{https://www.lmfdb.org/EllipticCurve/Q/5077/a/1}{5077.a1} and
 \href{https://www.lmfdb.org/EllipticCurve/Q/234446/a/1}{234446.a1}.
+
+\bibitem{Mathew}
+A. Mathew,
+\href{https://arxiv.org/abs/1404.2156}{\emph{The Galois group of a
+stable homotopy theory}}, arXiv:1404.2156.
 
 \bibitem{MVW}
 C. Mazza, V. Voevodsky and C. Weibel, \emph{Lecture Notes on
@@ -2504,9 +3746,18 @@ curves of analytic rank zero and one}}, LMS J. Comput. Math.
 J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/AVc.pdf}{\emph{Abelian
 Varieties}}, course notes, \S3.
 
+\bibitem{MilneJ}
+J. S. Milne, \href{https://www.jmilne.org/math/xnotes/JVs.pdf}{\emph{Jacobian
+Varieties}}, notes, \S6.
+
 \bibitem{MV}
 F. Morel and V. Voevodsky, \emph{\(\A^1\)-homotopy theory of
 schemes}, Publ. Math. IH\'ES \textbf{90} (1999), 45--143.
+
+\bibitem{Moulinos}
+T. Moulinos,
+\href{https://arxiv.org/abs/1907.13562}{\emph{The geometry of
+filtrations}}, arXiv:1907.13562.
 
 \bibitem{DLMF}
 NIST, \emph{Digital Library of Mathematical Functions},
